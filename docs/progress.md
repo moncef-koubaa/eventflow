@@ -1,0 +1,33 @@
+# Project checklist
+
+[Project overview](../README.md) · [INSAT assignment](https://insatunisia.github.io/TP-Urbanisation/projet/)
+
+## 1. Scope and architecture vision
+
+- [x] Define Sales and Finance responsibilities and the five planned services.
+- [x] Select ticket purchase and cancellation with refund as the two workflows.
+- [x] Draft [Chapter 1](report/01-introduction.md) and [Chapter 2](report/02-architecture-vision.md).
+- [ ] Create the first ArchiMate view linking stakeholders, drivers, goals and requirements.
+
+## 2. Architecture and migration
+
+- [ ] Model the current and target business processes and compare the manual steps.
+- [ ] Map applications, data ownership and shared identifiers across both departments.
+- [ ] Select the technology stack and model the gateway, two ESBs and workflow server.
+- [ ] Document the gaps, implementation work packages, migration sequence and change process.
+- [ ] Save the editable ArchiMate model, export Open Exchange XML and check that it imports correctly.
+
+## 3. Proof of concept
+
+- [ ] Implement three Sales services and two Finance services with sample data.
+- [ ] Configure the Sales and Finance buses and verify a monetary value conversion.
+- [ ] Implement both BPMN workflows and the gateway routes.
+- [ ] Add Docker Compose, example configuration and startup instructions.
+- [ ] Run the scenarios in [Chapter 2](report/02-architecture-vision.md#verification-plan) and record observed results.
+
+## 4. Submission
+
+- [ ] Add the remaining report chapters, diagrams, technical decisions and execution evidence.
+- [ ] Prepare and print the final English report.
+- [ ] Rehearse a 10-minute English presentation and demonstration for management and department representatives.
+- [ ] Verify that a fresh clone contains the model export and can run the demonstration.
