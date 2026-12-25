@@ -7,7 +7,8 @@
 - [x] Define Sales and Finance responsibilities and the five planned services.
 - [x] Select ticket purchase and cancellation with refund as the two workflows.
 - [x] Draft [Chapter 1](report/01-introduction.md) and [Chapter 2](report/02-architecture-vision.md).
-- [ ] Create the first ArchiMate view linking stakeholders, drivers, goals and requirements.
+- [x] Create the first [ArchiMate motivation view](../architecture/archimate/eventflow.xml) linking stakeholders, drivers, goals and requirements.
+- [ ] Confirm that Archi imports the first view and displays all five rows.
 
 ## 2. Architecture and migration
 

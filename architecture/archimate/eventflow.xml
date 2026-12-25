@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://www.opengroup.org/xsd/archimate/3.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" identifier="id-eventflow" xsi:schemaLocation="http://www.opengroup.org/xsd/archimate/3.0/ https://www.opengroup.org/xsd/archimate/3.1/archimate3_Diagram.xsd">
+  <name xml:lang="en">EventFlow</name>
+  <elements>
+    <element identifier="id-management-stakeholder" xsi:type="Stakeholder"><name xml:lang="en">Management</name></element>
+    <element identifier="id-management-driver" xsi:type="Driver"><name xml:lang="en">Repeated handoffs between departments</name></element>
+    <element identifier="id-management-goal" xsi:type="Goal"><name xml:lang="en">Reduce manual coordination</name></element>
+    <element identifier="id-management-requirement" xsi:type="Requirement"><name xml:lang="en">Route payment confirmations to Sales automatically</name></element>
+    <element identifier="id-sales-stakeholder" xsi:type="Stakeholder"><name xml:lang="en">Sales staff</name></element>
+    <element identifier="id-sales-driver" xsi:type="Driver"><name xml:lang="en">Unclear payment status</name></element>
+    <element identifier="id-sales-goal" xsi:type="Goal"><name xml:lang="en">Issue tickets only for paid reservations</name></element>
+    <element identifier="id-sales-requirement" xsi:type="Requirement"><name xml:lang="en">Check payment confirmation before issuing a ticket</name></element>
+    <element identifier="id-finance-stakeholder" xsi:type="Stakeholder"><name xml:lang="en">Finance staff</name></element>
+    <element identifier="id-finance-driver" xsi:type="Driver"><name xml:lang="en">Risk of unauthorized refunds</name></element>
+    <element identifier="id-finance-goal" xsi:type="Goal"><name xml:lang="en">Retain control over large refunds</name></element>
+    <element identifier="id-finance-requirement" xsi:type="Requirement"><name xml:lang="en">Require manager approval above €500</name></element>
+    <element identifier="id-customers-stakeholder" xsi:type="Stakeholder"><name xml:lang="en">Customers</name></element>
+    <element identifier="id-customers-driver" xsi:type="Driver"><name xml:lang="en">Delays after payment</name></element>
+    <element identifier="id-customers-goal" xsi:type="Goal"><name xml:lang="en">Shorten the wait for a ticket</name></element>
+    <element identifier="id-customers-requirement" xsi:type="Requirement"><name xml:lang="en">Issue the ticket automatically after payment confirmation</name></element>
+    <element identifier="id-it-stakeholder" xsi:type="Stakeholder"><name xml:lang="en">IT team</name></element>
+    <element identifier="id-it-driver" xsi:type="Driver"><name xml:lang="en">Incompatible data formats</name></element>
+    <element identifier="id-it-goal" xsi:type="Goal"><name xml:lang="en">Limit the impact of format changes</name></element>
+    <element identifier="id-it-requirement" xsi:type="Requirement"><name xml:lang="en">Convert local formats at each department’s integration boundary</name></element>
+  </elements>
+  <relationships>
+    <relationship identifier="id-management-association" source="id-management-stakeholder" target="id-management-driver" xsi:type="Association"/>
+    <relationship identifier="id-management-influence" source="id-management-driver" target="id-management-goal" xsi:type="Influence"/>
+    <relationship identifier="id-management-realization" source="id-management-requirement" target="id-management-goal" xsi:type="Realization"/>
+    <relationship identifier="id-sales-association" source="id-sales-stakeholder" target="id-sales-driver" xsi:type="Association"/>
+    <relationship identifier="id-sales-influence" source="id-sales-driver" target="id-sales-goal" xsi:type="Influence"/>
+    <relationship identifier="id-sales-realization" source="id-sales-requirement" target="id-sales-goal" xsi:type="Realization"/>
+    <relationship identifier="id-finance-association" source="id-finance-stakeholder" target="id-finance-driver" xsi:type="Association"/>
+    <relationship identifier="id-finance-influence" source="id-finance-driver" target="id-finance-goal" xsi:type="Influence"/>
+    <relationship identifier="id-finance-realization" source="id-finance-requirement" target="id-finance-goal" xsi:type="Realization"/>
+    <relationship identifier="id-customers-association" source="id-customers-stakeholder" target="id-customers-driver" xsi:type="Association"/>
+    <relationship identifier="id-customers-influence" source="id-customers-driver" target="id-customers-goal" xsi:type="Influence"/>
+    <relationship identifier="id-customers-realization" source="id-customers-requirement" target="id-customers-goal" xsi:type="Realization"/>
+    <relationship identifier="id-it-association" source="id-it-stakeholder" target="id-it-driver" xsi:type="Association"/>
+    <relationship identifier="id-it-influence" source="id-it-driver" target="id-it-goal" xsi:type="Influence"/>
+    <relationship identifier="id-it-realization" source="id-it-requirement" target="id-it-goal" xsi:type="Realization"/>
+  </relationships>
+  <views>
+    <diagrams>
+      <view identifier="id-motivation" xsi:type="Diagram">
+        <name xml:lang="en">01 - Motivation</name>
+        <documentation xml:lang="en">Read each row from stakeholder to driver to goal. The requirement on the right realizes the goal. The €500 threshold is a proposed business rule for this demonstration.</documentation>
+        <node identifier="id-management-stakeholder-node" elementRef="id-management-stakeholder" xsi:type="Element" x="20" y="20" w="165" h="84"/>
+        <node identifier="id-management-driver-node" elementRef="id-management-driver" xsi:type="Element" x="238" y="20" w="220" h="84"/>
+        <node identifier="id-management-goal-node" elementRef="id-management-goal" xsi:type="Element" x="510" y="20" w="222" h="84"/>
+        <node identifier="id-management-requirement-node" elementRef="id-management-requirement" xsi:type="Element" x="785" y="20" w="265" h="84"/>
+        <node identifier="id-sales-stakeholder-node" elementRef="id-sales-stakeholder" xsi:type="Element" x="20" y="135" w="165" h="84"/>
+        <node identifier="id-sales-driver-node" elementRef="id-sales-driver" xsi:type="Element" x="238" y="135" w="220" h="84"/>
+        <node identifier="id-sales-goal-node" elementRef="id-sales-goal" xsi:type="Element" x="510" y="135" w="222" h="84"/>
+        <node identifier="id-sales-requirement-node" elementRef="id-sales-requirement" xsi:type="Element" x="785" y="135" w="265" h="84"/>
+        <node identifier="id-finance-stakeholder-node" elementRef="id-finance-stakeholder" xsi:type="Element" x="20" y="250" w="165" h="84"/>
+        <node identifier="id-finance-driver-node" elementRef="id-finance-driver" xsi:type="Element" x="238" y="250" w="220" h="84"/>
+        <node identifier="id-finance-goal-node" elementRef="id-finance-goal" xsi:type="Element" x="510" y="250" w="222" h="84"/>
+        <node identifier="id-finance-requirement-node" elementRef="id-finance-requirement" xsi:type="Element" x="785" y="250" w="265" h="84"/>
+        <node identifier="id-customers-stakeholder-node" elementRef="id-customers-stakeholder" xsi:type="Element" x="20" y="365" w="165" h="84"/>
+        <node identifier="id-customers-driver-node" elementRef="id-customers-driver" xsi:type="Element" x="238" y="365" w="220" h="84"/>
+        <node identifier="id-customers-goal-node" elementRef="id-customers-goal" xsi:type="Element" x="510" y="365" w="222" h="84"/>
+        <node identifier="id-customers-requirement-node" elementRef="id-customers-requirement" xsi:type="Element" x="785" y="365" w="265" h="84"/>
+        <node identifier="id-it-stakeholder-node" elementRef="id-it-stakeholder" xsi:type="Element" x="20" y="480" w="165" h="84"/>
+        <node identifier="id-it-driver-node" elementRef="id-it-driver" xsi:type="Element" x="238" y="480" w="220" h="84"/>
+        <node identifier="id-it-goal-node" elementRef="id-it-goal" xsi:type="Element" x="510" y="480" w="222" h="84"/>
+        <node identifier="id-it-requirement-node" elementRef="id-it-requirement" xsi:type="Element" x="785" y="480" w="265" h="84"/>
+        <connection identifier="id-management-association-line" relationshipRef="id-management-association" source="id-management-stakeholder-node" target="id-management-driver-node" xsi:type="Relationship"/>
+        <connection identifier="id-management-influence-line" relationshipRef="id-management-influence" source="id-management-driver-node" target="id-management-goal-node" xsi:type="Relationship"/>
+        <connection identifier="id-management-realization-line" relationshipRef="id-management-realization" source="id-management-requirement-node" target="id-management-goal-node" xsi:type="Relationship"/>
+        <connection identifier="id-sales-association-line" relationshipRef="id-sales-association" source="id-sales-stakeholder-node" target="id-sales-driver-node" xsi:type="Relationship"/>
+        <connection identifier="id-sales-influence-line" relationshipRef="id-sales-influence" source="id-sales-driver-node" target="id-sales-goal-node" xsi:type="Relationship"/>
+        <connection identifier="id-sales-realization-line" relationshipRef="id-sales-realization" source="id-sales-requirement-node" target="id-sales-goal-node" xsi:type="Relationship"/>
+        <connection identifier="id-finance-association-line" relationshipRef="id-finance-association" source="id-finance-stakeholder-node" target="id-finance-driver-node" xsi:type="Relationship"/>
+        <connection identifier="id-finance-influence-line" relationshipRef="id-finance-influence" source="id-finance-driver-node" target="id-finance-goal-node" xsi:type="Relationship"/>
+        <connection identifier="id-finance-realization-line" relationshipRef="id-finance-realization" source="id-finance-requirement-node" target="id-finance-goal-node" xsi:type="Relationship"/>
+        <connection identifier="id-customers-association-line" relationshipRef="id-customers-association" source="id-customers-stakeholder-node" target="id-customers-driver-node" xsi:type="Relationship"/>
+        <connection identifier="id-customers-influence-line" relationshipRef="id-customers-influence" source="id-customers-driver-node" target="id-customers-goal-node" xsi:type="Relationship"/>
+        <connection identifier="id-customers-realization-line" relationshipRef="id-customers-realization" source="id-customers-requirement-node" target="id-customers-goal-node" xsi:type="Relationship"/>
+        <connection identifier="id-it-association-line" relationshipRef="id-it-association" source="id-it-stakeholder-node" target="id-it-driver-node" xsi:type="Relationship"/>
+        <connection identifier="id-it-influence-line" relationshipRef="id-it-influence" source="id-it-driver-node" target="id-it-goal-node" xsi:type="Relationship"/>
+        <connection identifier="id-it-realization-line" relationshipRef="id-it-realization" source="id-it-requirement-node" target="id-it-goal-node" xsi:type="Relationship"/>
+      </view>
+    </diagrams>
+  </views>
+</model>
