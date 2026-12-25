@@ -1,0 +1,28 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Dependencies and generated output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+*.log
+
+# Local runtime data
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+
+# Editors, OS metadata and temporary model backups
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.archimate.bak
+*.archimate.lock
