@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<archimate:model xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:archimate="http://www.archimatetool.com/archimate" name="EventFlow" id="id-eventflow" version="5.0.0">
+  <folder name="Strategy" id="id-a57d5c950be34271bc69ad7c7d0f3c6d" type="strategy"/>
+  <folder name="Business" id="id-99b898c5f10d438ba4719539a2e925d1" type="business">
+    <element xsi:type="archimate:BusinessRole" name="Sales" id="id-role-sales"/>
+    <element xsi:type="archimate:BusinessRole" name="Finance" id="id-role-finance"/>
+    <element xsi:type="archimate:BusinessProcess" name="Record reservation" id="id-as-is-purchase-1"/>
+    <element xsi:type="archimate:BusinessProcess" name="Email payment request" id="id-as-is-purchase-2"/>
+    <element xsi:type="archimate:BusinessProcess" name="Match payment manually" id="id-as-is-purchase-3"/>
+    <element xsi:type="archimate:BusinessProcess" name="Email confirmation" id="id-as-is-purchase-4"/>
+    <element xsi:type="archimate:BusinessProcess" name="Issue ticket manually" id="id-as-is-purchase-5"/>
+    <element xsi:type="archimate:BusinessProcess" name="Check ticket" id="id-as-is-refund-1"/>
+    <element xsi:type="archimate:BusinessProcess" name="Email refund request" id="id-as-is-refund-2"/>
+    <element xsi:type="archimate:BusinessProcess" name="Locate payment" id="id-as-is-refund-3"/>
+    <element xsi:type="archimate:BusinessProcess" name="Refund and notify Sales" id="id-as-is-refund-4"/>
+    <element xsi:type="archimate:BusinessProcess" name="Invalidate ticket and cancel booking" id="id-as-is-refund-5"/>
+    <element xsi:type="archimate:BusinessProcess" name="Reserve ticket" id="id-to-be-purchase-1"/>
+    <element xsi:type="archimate:BusinessProcess" name="Send payment details" id="id-to-be-purchase-2"/>
+    <element xsi:type="archimate:BusinessProcess" name="Process payment" id="id-to-be-purchase-3"/>
+    <element xsi:type="archimate:BusinessProcess" name="Return confirmed result" id="id-to-be-purchase-4"/>
+    <element xsi:type="archimate:BusinessProcess" name="Issue ticket automatically" id="id-to-be-purchase-5"/>
+    <element xsi:type="archimate:BusinessProcess" name="Check eligibility" id="id-to-be-refund-1"/>
+    <element xsi:type="archimate:BusinessProcess" name="Review refunds above €500" id="id-to-be-refund-2"/>
+    <element xsi:type="archimate:BusinessProcess" name="Suspend ticket" id="id-to-be-refund-3"/>
+    <element xsi:type="archimate:BusinessProcess" name="Execute refund" id="id-to-be-refund-4"/>
+    <element xsi:type="archimate:BusinessProcess" name="Mark refunded and cancel booking" id="id-to-be-refund-5"/>
+  </folder>
+  <folder name="Application" id="id-3c027ecb9bcd4ab9b4cf238242148e59" type="application"/>
+  <folder name="Technology &amp; Physical" id="id-a5657793686e44c3b990b4a43e267fe5" type="technology"/>
+  <folder name="Motivation" id="id-d98ac7124bd74dc2bb47d8669b5c6c77" type="motivation">
+    <element xsi:type="archimate:Stakeholder" name="Management" id="id-management-stakeholder"/>
+    <element xsi:type="archimate:Driver" name="Repeated handoffs between departments" id="id-management-driver"/>
+    <element xsi:type="archimate:Goal" name="Reduce manual coordination" id="id-management-goal"/>
+    <element xsi:type="archimate:Requirement" name="Route payment confirmations to Sales automatically" id="id-management-requirement"/>
+    <element xsi:type="archimate:Stakeholder" name="Sales staff" id="id-sales-stakeholder"/>
+    <element xsi:type="archimate:Driver" name="Unclear payment status" id="id-sales-driver"/>
+    <element xsi:type="archimate:Goal" name="Issue tickets only for paid reservations" id="id-sales-goal"/>
+    <element xsi:type="archimate:Requirement" name="Check payment confirmation before issuing a ticket" id="id-sales-requirement"/>
+    <element xsi:type="archimate:Stakeholder" name="Finance staff" id="id-finance-stakeholder"/>
+    <element xsi:type="archimate:Driver" name="Risk of unauthorized refunds" id="id-finance-driver"/>
+    <element xsi:type="archimate:Goal" name="Retain control over large refunds" id="id-finance-goal"/>
+    <element xsi:type="archimate:Requirement" name="Require manager approval above €500" id="id-finance-requirement"/>
+    <element xsi:type="archimate:Stakeholder" name="Customers" id="id-customers-stakeholder"/>
+    <element xsi:type="archimate:Driver" name="Delays after payment" id="id-customers-driver"/>
+    <element xsi:type="archimate:Goal" name="Shorten the wait for a ticket" id="id-customers-goal"/>
+    <element xsi:type="archimate:Requirement" name="Issue the ticket automatically after payment confirmation" id="id-customers-requirement"/>
+    <element xsi:type="archimate:Stakeholder" name="IT team" id="id-it-stakeholder"/>
+    <element xsi:type="archimate:Driver" name="Incompatible data formats" id="id-it-driver"/>
+    <element xsi:type="archimate:Goal" name="Limit the impact of format changes" id="id-it-goal"/>
+    <element xsi:type="archimate:Requirement" name="Convert local formats at each department’s integration boundary" id="id-it-requirement"/>
+  </folder>
+  <folder name="Implementation &amp; Migration" id="id-804187c807aa4c38a844ce2bbebe6423" type="implementation_migration"/>
+  <folder name="Other" id="id-35fb98924c384c97b3e0ad3b68a584fc" type="other"/>
+  <folder name="Relations" id="id-0368049c4d7746a28396593a2f1637aa" type="relations">
+    <element xsi:type="archimate:AssociationRelationship" id="id-management-association" source="id-management-stakeholder" target="id-management-driver"/>
+    <element xsi:type="archimate:InfluenceRelationship" id="id-management-influence" source="id-management-driver" target="id-management-goal"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-management-realization" source="id-management-requirement" target="id-management-goal"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-sales-association" source="id-sales-stakeholder" target="id-sales-driver"/>
+    <element xsi:type="archimate:InfluenceRelationship" id="id-sales-influence" source="id-sales-driver" target="id-sales-goal"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-sales-realization" source="id-sales-requirement" target="id-sales-goal"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-finance-association" source="id-finance-stakeholder" target="id-finance-driver"/>
+    <element xsi:type="archimate:InfluenceRelationship" id="id-finance-influence" source="id-finance-driver" target="id-finance-goal"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-finance-realization" source="id-finance-requirement" target="id-finance-goal"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-customers-association" source="id-customers-stakeholder" target="id-customers-driver"/>
+    <element xsi:type="archimate:InfluenceRelationship" id="id-customers-influence" source="id-customers-driver" target="id-customers-goal"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-customers-realization" source="id-customers-requirement" target="id-customers-goal"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-it-association" source="id-it-stakeholder" target="id-it-driver"/>
+    <element xsi:type="archimate:InfluenceRelationship" id="id-it-influence" source="id-it-driver" target="id-it-goal"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-it-realization" source="id-it-requirement" target="id-it-goal"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-as-is-purchase-1-Assignment" source="id-role-sales" target="id-as-is-purchase-1"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-as-is-purchase-2-Assignment" source="id-role-sales" target="id-as-is-purchase-2"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-as-is-purchase-2-Triggering" source="id-as-is-purchase-1" target="id-as-is-purchase-2"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-as-is-purchase-3-Assignment" source="id-role-finance" target="id-as-is-purchase-3"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-as-is-purchase-3-Triggering" source="id-as-is-purchase-2" target="id-as-is-purchase-3"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-as-is-purchase-4-Assignment" source="id-role-finance" target="id-as-is-purchase-4"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-as-is-purchase-4-Triggering" source="id-as-is-purchase-3" target="id-as-is-purchase-4"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-as-is-purchase-5-Assignment" source="id-role-sales" target="id-as-is-purchase-5"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-as-is-purchase-5-Triggering" source="id-as-is-purchase-4" target="id-as-is-purchase-5"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-as-is-refund-1-Assignment" source="id-role-sales" target="id-as-is-refund-1"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-as-is-refund-2-Assignment" source="id-role-sales" target="id-as-is-refund-2"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-as-is-refund-2-Triggering" source="id-as-is-refund-1" target="id-as-is-refund-2"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-as-is-refund-3-Assignment" source="id-role-finance" target="id-as-is-refund-3"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-as-is-refund-3-Triggering" source="id-as-is-refund-2" target="id-as-is-refund-3"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-as-is-refund-4-Assignment" source="id-role-finance" target="id-as-is-refund-4"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-as-is-refund-4-Triggering" source="id-as-is-refund-3" target="id-as-is-refund-4"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-as-is-refund-5-Assignment" source="id-role-sales" target="id-as-is-refund-5"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-as-is-refund-5-Triggering" source="id-as-is-refund-4" target="id-as-is-refund-5"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-to-be-purchase-1-Assignment" source="id-role-sales" target="id-to-be-purchase-1"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-to-be-purchase-2-Assignment" source="id-role-sales" target="id-to-be-purchase-2"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-to-be-purchase-2-Triggering" source="id-to-be-purchase-1" target="id-to-be-purchase-2"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-to-be-purchase-3-Assignment" source="id-role-finance" target="id-to-be-purchase-3"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-to-be-purchase-3-Triggering" source="id-to-be-purchase-2" target="id-to-be-purchase-3"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-to-be-purchase-4-Assignment" source="id-role-finance" target="id-to-be-purchase-4"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-to-be-purchase-4-Triggering" source="id-to-be-purchase-3" target="id-to-be-purchase-4"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-to-be-purchase-5-Assignment" source="id-role-sales" target="id-to-be-purchase-5"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-to-be-purchase-5-Triggering" source="id-to-be-purchase-4" target="id-to-be-purchase-5"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-to-be-refund-1-Assignment" source="id-role-sales" target="id-to-be-refund-1"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-to-be-refund-2-Assignment" source="id-role-finance" target="id-to-be-refund-2"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-to-be-refund-2-Triggering" source="id-to-be-refund-1" target="id-to-be-refund-2"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-to-be-refund-3-Assignment" source="id-role-sales" target="id-to-be-refund-3"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-to-be-refund-3-Triggering" source="id-to-be-refund-2" target="id-to-be-refund-3"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-to-be-refund-4-Assignment" source="id-role-finance" target="id-to-be-refund-4"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-to-be-refund-4-Triggering" source="id-to-be-refund-3" target="id-to-be-refund-4"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-to-be-refund-5-Assignment" source="id-role-sales" target="id-to-be-refund-5"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-to-be-refund-5-Triggering" source="id-to-be-refund-4" target="id-to-be-refund-5"/>
+  </folder>
+  <folder name="Views" id="id-150917964908468298c8a39807463219" type="diagrams">
+    <element xsi:type="archimate:ArchimateDiagramModel" name="01 - Motivation" id="id-motivation">
+      <child xsi:type="archimate:DiagramObject" id="id-management-stakeholder-node" archimateElement="id-management-stakeholder">
+        <bounds x="20" y="20" width="165" height="84"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-management-association-line" source="id-management-stakeholder-node" target="id-management-driver-node" archimateRelationship="id-management-association"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-management-driver-node" targetConnections="id-management-association-line" archimateElement="id-management-driver">
+        <bounds x="238" y="20" width="220" height="84"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-management-influence-line" source="id-management-driver-node" target="id-management-goal-node" archimateRelationship="id-management-influence"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-management-goal-node" targetConnections="id-management-influence-line id-management-realization-line" archimateElement="id-management-goal">
+        <bounds x="510" y="20" width="222" height="84"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-management-requirement-node" archimateElement="id-management-requirement">
+        <bounds x="785" y="20" width="265" height="84"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-management-realization-line" source="id-management-requirement-node" target="id-management-goal-node" archimateRelationship="id-management-realization"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-sales-stakeholder-node" archimateElement="id-sales-stakeholder">
+        <bounds x="20" y="135" width="165" height="84"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-sales-association-line" source="id-sales-stakeholder-node" target="id-sales-driver-node" archimateRelationship="id-sales-association"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-sales-driver-node" targetConnections="id-sales-association-line" archimateElement="id-sales-driver">
+        <bounds x="238" y="135" width="220" height="84"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-sales-influence-line" source="id-sales-driver-node" target="id-sales-goal-node" archimateRelationship="id-sales-influence"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-sales-goal-node" targetConnections="id-sales-influence-line id-sales-realization-line" archimateElement="id-sales-goal">
+        <bounds x="510" y="135" width="222" height="84"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-sales-requirement-node" archimateElement="id-sales-requirement">
+        <bounds x="785" y="135" width="265" height="84"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-sales-realization-line" source="id-sales-requirement-node" target="id-sales-goal-node" archimateRelationship="id-sales-realization"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-finance-stakeholder-node" archimateElement="id-finance-stakeholder">
+        <bounds x="20" y="250" width="165" height="84"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-finance-association-line" source="id-finance-stakeholder-node" target="id-finance-driver-node" archimateRelationship="id-finance-association"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-finance-driver-node" targetConnections="id-finance-association-line" archimateElement="id-finance-driver">
+        <bounds x="238" y="250" width="220" height="84"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-finance-influence-line" source="id-finance-driver-node" target="id-finance-goal-node" archimateRelationship="id-finance-influence"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-finance-goal-node" targetConnections="id-finance-influence-line id-finance-realization-line" archimateElement="id-finance-goal">
+        <bounds x="510" y="250" width="222" height="84"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-finance-requirement-node" archimateElement="id-finance-requirement">
+        <bounds x="785" y="250" width="265" height="84"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-finance-realization-line" source="id-finance-requirement-node" target="id-finance-goal-node" archimateRelationship="id-finance-realization"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-customers-stakeholder-node" archimateElement="id-customers-stakeholder">
+        <bounds x="20" y="365" width="165" height="84"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-customers-association-line" source="id-customers-stakeholder-node" target="id-customers-driver-node" archimateRelationship="id-customers-association"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-customers-driver-node" targetConnections="id-customers-association-line" archimateElement="id-customers-driver">
+        <bounds x="238" y="365" width="220" height="84"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-customers-influence-line" source="id-customers-driver-node" target="id-customers-goal-node" archimateRelationship="id-customers-influence"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-customers-goal-node" targetConnections="id-customers-influence-line id-customers-realization-line" archimateElement="id-customers-goal">
+        <bounds x="510" y="365" width="222" height="84"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-customers-requirement-node" archimateElement="id-customers-requirement">
+        <bounds x="785" y="365" width="265" height="84"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-customers-realization-line" source="id-customers-requirement-node" target="id-customers-goal-node" archimateRelationship="id-customers-realization"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-it-stakeholder-node" archimateElement="id-it-stakeholder">
+        <bounds x="20" y="480" width="165" height="84"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-it-association-line" source="id-it-stakeholder-node" target="id-it-driver-node" archimateRelationship="id-it-association"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-it-driver-node" targetConnections="id-it-association-line" archimateElement="id-it-driver">
+        <bounds x="238" y="480" width="220" height="84"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-it-influence-line" source="id-it-driver-node" target="id-it-goal-node" archimateRelationship="id-it-influence"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-it-goal-node" targetConnections="id-it-influence-line id-it-realization-line" archimateElement="id-it-goal">
+        <bounds x="510" y="480" width="222" height="84"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-it-requirement-node" archimateElement="id-it-requirement">
+        <bounds x="785" y="480" width="265" height="84"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-it-realization-line" source="id-it-requirement-node" target="id-it-goal-node" archimateRelationship="id-it-realization"/>
+      </child>
+      <documentation>Read each row from stakeholder to driver to goal. The requirement on the right realizes the goal. The €500 threshold is a proposed business rule for this demonstration.</documentation>
+    </element>
+    <element xsi:type="archimate:ArchimateDiagramModel" name="02 - Current business processes" id="id-as-is">
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-purchase-1-owner" archimateElement="id-role-sales">
+        <bounds x="30" y="20" width="188" height="42"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-purchase-1-Assignment-line" source="id-as-is-purchase-1-owner" target="id-as-is-purchase-1-step" archimateRelationship="id-as-is-purchase-1-Assignment"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-purchase-1-step" targetConnections="id-as-is-purchase-1-Assignment-line" archimateElement="id-as-is-purchase-1">
+        <bounds x="30" y="103" width="188" height="72"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-purchase-2-Triggering-line" source="id-as-is-purchase-1-step" target="id-as-is-purchase-2-step" archimateRelationship="id-as-is-purchase-2-Triggering"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-purchase-2-owner" archimateElement="id-role-sales">
+        <bounds x="261" y="20" width="188" height="42"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-purchase-2-Assignment-line" source="id-as-is-purchase-2-owner" target="id-as-is-purchase-2-step" archimateRelationship="id-as-is-purchase-2-Assignment"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-purchase-2-step" targetConnections="id-as-is-purchase-2-Assignment-line id-as-is-purchase-2-Triggering-line" archimateElement="id-as-is-purchase-2">
+        <bounds x="261" y="103" width="188" height="72"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-purchase-3-Triggering-line" source="id-as-is-purchase-2-step" target="id-as-is-purchase-3-step" archimateRelationship="id-as-is-purchase-3-Triggering"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-purchase-3-owner" archimateElement="id-role-finance">
+        <bounds x="492" y="20" width="188" height="42"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-purchase-3-Assignment-line" source="id-as-is-purchase-3-owner" target="id-as-is-purchase-3-step" archimateRelationship="id-as-is-purchase-3-Assignment"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-purchase-3-step" targetConnections="id-as-is-purchase-3-Assignment-line id-as-is-purchase-3-Triggering-line" archimateElement="id-as-is-purchase-3">
+        <bounds x="492" y="103" width="188" height="72"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-purchase-4-Triggering-line" source="id-as-is-purchase-3-step" target="id-as-is-purchase-4-step" archimateRelationship="id-as-is-purchase-4-Triggering"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-purchase-4-owner" archimateElement="id-role-finance">
+        <bounds x="723" y="20" width="188" height="42"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-purchase-4-Assignment-line" source="id-as-is-purchase-4-owner" target="id-as-is-purchase-4-step" archimateRelationship="id-as-is-purchase-4-Assignment"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-purchase-4-step" targetConnections="id-as-is-purchase-4-Assignment-line id-as-is-purchase-4-Triggering-line" archimateElement="id-as-is-purchase-4">
+        <bounds x="723" y="103" width="188" height="72"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-purchase-5-Triggering-line" source="id-as-is-purchase-4-step" target="id-as-is-purchase-5-step" archimateRelationship="id-as-is-purchase-5-Triggering"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-purchase-5-owner" archimateElement="id-role-sales">
+        <bounds x="954" y="20" width="188" height="42"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-purchase-5-Assignment-line" source="id-as-is-purchase-5-owner" target="id-as-is-purchase-5-step" archimateRelationship="id-as-is-purchase-5-Assignment"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-purchase-5-step" targetConnections="id-as-is-purchase-5-Assignment-line id-as-is-purchase-5-Triggering-line" archimateElement="id-as-is-purchase-5">
+        <bounds x="954" y="103" width="188" height="72"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-refund-1-owner" archimateElement="id-role-sales">
+        <bounds x="30" y="245" width="188" height="42"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-refund-1-Assignment-line" source="id-as-is-refund-1-owner" target="id-as-is-refund-1-step" archimateRelationship="id-as-is-refund-1-Assignment"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-refund-1-step" targetConnections="id-as-is-refund-1-Assignment-line" archimateElement="id-as-is-refund-1">
+        <bounds x="30" y="328" width="188" height="72"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-refund-2-Triggering-line" source="id-as-is-refund-1-step" target="id-as-is-refund-2-step" archimateRelationship="id-as-is-refund-2-Triggering"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-refund-2-owner" archimateElement="id-role-sales">
+        <bounds x="261" y="245" width="188" height="42"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-refund-2-Assignment-line" source="id-as-is-refund-2-owner" target="id-as-is-refund-2-step" archimateRelationship="id-as-is-refund-2-Assignment"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-refund-2-step" targetConnections="id-as-is-refund-2-Assignment-line id-as-is-refund-2-Triggering-line" archimateElement="id-as-is-refund-2">
+        <bounds x="261" y="328" width="188" height="72"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-refund-3-Triggering-line" source="id-as-is-refund-2-step" target="id-as-is-refund-3-step" archimateRelationship="id-as-is-refund-3-Triggering"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-refund-3-owner" archimateElement="id-role-finance">
+        <bounds x="492" y="245" width="188" height="42"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-refund-3-Assignment-line" source="id-as-is-refund-3-owner" target="id-as-is-refund-3-step" archimateRelationship="id-as-is-refund-3-Assignment"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-refund-3-step" targetConnections="id-as-is-refund-3-Assignment-line id-as-is-refund-3-Triggering-line" archimateElement="id-as-is-refund-3">
+        <bounds x="492" y="328" width="188" height="72"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-refund-4-Triggering-line" source="id-as-is-refund-3-step" target="id-as-is-refund-4-step" archimateRelationship="id-as-is-refund-4-Triggering"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-refund-4-owner" archimateElement="id-role-finance">
+        <bounds x="723" y="245" width="188" height="42"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-refund-4-Assignment-line" source="id-as-is-refund-4-owner" target="id-as-is-refund-4-step" archimateRelationship="id-as-is-refund-4-Assignment"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-refund-4-step" targetConnections="id-as-is-refund-4-Assignment-line id-as-is-refund-4-Triggering-line" archimateElement="id-as-is-refund-4">
+        <bounds x="723" y="328" width="188" height="72"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-refund-5-Triggering-line" source="id-as-is-refund-4-step" target="id-as-is-refund-5-step" archimateRelationship="id-as-is-refund-5-Triggering"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-refund-5-owner" archimateElement="id-role-sales">
+        <bounds x="954" y="245" width="188" height="42"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-refund-5-Assignment-line" source="id-as-is-refund-5-owner" target="id-as-is-refund-5-step" archimateRelationship="id-as-is-refund-5-Assignment"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-refund-5-step" targetConnections="id-as-is-refund-5-Assignment-line id-as-is-refund-5-Triggering-line" archimateElement="id-as-is-refund-5">
+        <bounds x="954" y="328" width="188" height="72"/>
+      </child>
+      <documentation>Top row: ticket purchase. Bottom row: refund. Each role owns the step below it. Read successful cases left to right. Sales and Finance coordinate by email.</documentation>
+    </element>
+    <element xsi:type="archimate:ArchimateDiagramModel" name="03 - Target business processes" id="id-to-be">
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-purchase-1-owner" archimateElement="id-role-sales">
+        <bounds x="30" y="20" width="188" height="42"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-purchase-1-Assignment-line" source="id-to-be-purchase-1-owner" target="id-to-be-purchase-1-step" archimateRelationship="id-to-be-purchase-1-Assignment"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-purchase-1-step" targetConnections="id-to-be-purchase-1-Assignment-line" archimateElement="id-to-be-purchase-1">
+        <bounds x="30" y="103" width="188" height="72"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-purchase-2-Triggering-line" source="id-to-be-purchase-1-step" target="id-to-be-purchase-2-step" archimateRelationship="id-to-be-purchase-2-Triggering"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-purchase-2-owner" archimateElement="id-role-sales">
+        <bounds x="261" y="20" width="188" height="42"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-purchase-2-Assignment-line" source="id-to-be-purchase-2-owner" target="id-to-be-purchase-2-step" archimateRelationship="id-to-be-purchase-2-Assignment"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-purchase-2-step" targetConnections="id-to-be-purchase-2-Assignment-line id-to-be-purchase-2-Triggering-line" archimateElement="id-to-be-purchase-2">
+        <bounds x="261" y="103" width="188" height="72"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-purchase-3-Triggering-line" source="id-to-be-purchase-2-step" target="id-to-be-purchase-3-step" archimateRelationship="id-to-be-purchase-3-Triggering"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-purchase-3-owner" archimateElement="id-role-finance">
+        <bounds x="492" y="20" width="188" height="42"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-purchase-3-Assignment-line" source="id-to-be-purchase-3-owner" target="id-to-be-purchase-3-step" archimateRelationship="id-to-be-purchase-3-Assignment"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-purchase-3-step" targetConnections="id-to-be-purchase-3-Assignment-line id-to-be-purchase-3-Triggering-line" archimateElement="id-to-be-purchase-3">
+        <bounds x="492" y="103" width="188" height="72"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-purchase-4-Triggering-line" source="id-to-be-purchase-3-step" target="id-to-be-purchase-4-step" archimateRelationship="id-to-be-purchase-4-Triggering"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-purchase-4-owner" archimateElement="id-role-finance">
+        <bounds x="723" y="20" width="188" height="42"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-purchase-4-Assignment-line" source="id-to-be-purchase-4-owner" target="id-to-be-purchase-4-step" archimateRelationship="id-to-be-purchase-4-Assignment"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-purchase-4-step" targetConnections="id-to-be-purchase-4-Assignment-line id-to-be-purchase-4-Triggering-line" archimateElement="id-to-be-purchase-4">
+        <bounds x="723" y="103" width="188" height="72"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-purchase-5-Triggering-line" source="id-to-be-purchase-4-step" target="id-to-be-purchase-5-step" archimateRelationship="id-to-be-purchase-5-Triggering"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-purchase-5-owner" archimateElement="id-role-sales">
+        <bounds x="954" y="20" width="188" height="42"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-purchase-5-Assignment-line" source="id-to-be-purchase-5-owner" target="id-to-be-purchase-5-step" archimateRelationship="id-to-be-purchase-5-Assignment"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-purchase-5-step" targetConnections="id-to-be-purchase-5-Assignment-line id-to-be-purchase-5-Triggering-line" archimateElement="id-to-be-purchase-5">
+        <bounds x="954" y="103" width="188" height="72"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-refund-1-owner" archimateElement="id-role-sales">
+        <bounds x="30" y="245" width="188" height="42"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-refund-1-Assignment-line" source="id-to-be-refund-1-owner" target="id-to-be-refund-1-step" archimateRelationship="id-to-be-refund-1-Assignment"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-refund-1-step" targetConnections="id-to-be-refund-1-Assignment-line" archimateElement="id-to-be-refund-1">
+        <bounds x="30" y="328" width="188" height="72"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-refund-2-Triggering-line" source="id-to-be-refund-1-step" target="id-to-be-refund-2-step" archimateRelationship="id-to-be-refund-2-Triggering"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-refund-2-owner" archimateElement="id-role-finance">
+        <bounds x="261" y="245" width="188" height="42"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-refund-2-Assignment-line" source="id-to-be-refund-2-owner" target="id-to-be-refund-2-step" archimateRelationship="id-to-be-refund-2-Assignment"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-refund-2-step" targetConnections="id-to-be-refund-2-Assignment-line id-to-be-refund-2-Triggering-line" archimateElement="id-to-be-refund-2">
+        <bounds x="261" y="328" width="188" height="72"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-refund-3-Triggering-line" source="id-to-be-refund-2-step" target="id-to-be-refund-3-step" archimateRelationship="id-to-be-refund-3-Triggering"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-refund-3-owner" archimateElement="id-role-sales">
+        <bounds x="492" y="245" width="188" height="42"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-refund-3-Assignment-line" source="id-to-be-refund-3-owner" target="id-to-be-refund-3-step" archimateRelationship="id-to-be-refund-3-Assignment"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-refund-3-step" targetConnections="id-to-be-refund-3-Assignment-line id-to-be-refund-3-Triggering-line" archimateElement="id-to-be-refund-3">
+        <bounds x="492" y="328" width="188" height="72"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-refund-4-Triggering-line" source="id-to-be-refund-3-step" target="id-to-be-refund-4-step" archimateRelationship="id-to-be-refund-4-Triggering"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-refund-4-owner" archimateElement="id-role-finance">
+        <bounds x="723" y="245" width="188" height="42"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-refund-4-Assignment-line" source="id-to-be-refund-4-owner" target="id-to-be-refund-4-step" archimateRelationship="id-to-be-refund-4-Assignment"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-refund-4-step" targetConnections="id-to-be-refund-4-Assignment-line id-to-be-refund-4-Triggering-line" archimateElement="id-to-be-refund-4">
+        <bounds x="723" y="328" width="188" height="72"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-refund-5-Triggering-line" source="id-to-be-refund-4-step" target="id-to-be-refund-5-step" archimateRelationship="id-to-be-refund-5-Triggering"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-refund-5-owner" archimateElement="id-role-sales">
+        <bounds x="954" y="245" width="188" height="42"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-refund-5-Assignment-line" source="id-to-be-refund-5-owner" target="id-to-be-refund-5-step" archimateRelationship="id-to-be-refund-5-Assignment"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-refund-5-step" targetConnections="id-to-be-refund-5-Assignment-line id-to-be-refund-5-Triggering-line" archimateElement="id-to-be-refund-5">
+        <bounds x="954" y="328" width="188" height="72"/>
+      </child>
+      <documentation>Top row: ticket purchase. Bottom row: refund. Each role owns the step below it. Read successful cases left to right. The refund example exceeds €500 and receives approval. Smaller refunds skip review.</documentation>
+    </element>
+  </folder>
+</archimate:model>

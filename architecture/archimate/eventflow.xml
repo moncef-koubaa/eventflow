@@ -1,227 +1,1148 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<model xmlns="http://www.opengroup.org/xsd/archimate/3.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" identifier="id-eventflow" xsi:schemaLocation="http://www.opengroup.org/xsd/archimate/3.0/ https://www.opengroup.org/xsd/archimate/3.1/archimate3_Diagram.xsd">
+<model xmlns="http://www.opengroup.org/xsd/archimate/3.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opengroup.org/xsd/archimate/3.0/ http://www.opengroup.org/xsd/archimate/3.1/archimate3_Diagram.xsd" identifier="id-eventflow">
   <name xml:lang="en">EventFlow</name>
   <elements>
-    <element identifier="id-management-stakeholder" xsi:type="Stakeholder"><name xml:lang="en">Management</name></element>
-    <element identifier="id-management-driver" xsi:type="Driver"><name xml:lang="en">Repeated handoffs between departments</name></element>
-    <element identifier="id-management-goal" xsi:type="Goal"><name xml:lang="en">Reduce manual coordination</name></element>
-    <element identifier="id-management-requirement" xsi:type="Requirement"><name xml:lang="en">Route payment confirmations to Sales automatically</name></element>
-    <element identifier="id-sales-stakeholder" xsi:type="Stakeholder"><name xml:lang="en">Sales staff</name></element>
-    <element identifier="id-sales-driver" xsi:type="Driver"><name xml:lang="en">Unclear payment status</name></element>
-    <element identifier="id-sales-goal" xsi:type="Goal"><name xml:lang="en">Issue tickets only for paid reservations</name></element>
-    <element identifier="id-sales-requirement" xsi:type="Requirement"><name xml:lang="en">Check payment confirmation before issuing a ticket</name></element>
-    <element identifier="id-finance-stakeholder" xsi:type="Stakeholder"><name xml:lang="en">Finance staff</name></element>
-    <element identifier="id-finance-driver" xsi:type="Driver"><name xml:lang="en">Risk of unauthorized refunds</name></element>
-    <element identifier="id-finance-goal" xsi:type="Goal"><name xml:lang="en">Retain control over large refunds</name></element>
-    <element identifier="id-finance-requirement" xsi:type="Requirement"><name xml:lang="en">Require manager approval above €500</name></element>
-    <element identifier="id-customers-stakeholder" xsi:type="Stakeholder"><name xml:lang="en">Customers</name></element>
-    <element identifier="id-customers-driver" xsi:type="Driver"><name xml:lang="en">Delays after payment</name></element>
-    <element identifier="id-customers-goal" xsi:type="Goal"><name xml:lang="en">Shorten the wait for a ticket</name></element>
-    <element identifier="id-customers-requirement" xsi:type="Requirement"><name xml:lang="en">Issue the ticket automatically after payment confirmation</name></element>
-    <element identifier="id-it-stakeholder" xsi:type="Stakeholder"><name xml:lang="en">IT team</name></element>
-    <element identifier="id-it-driver" xsi:type="Driver"><name xml:lang="en">Incompatible data formats</name></element>
-    <element identifier="id-it-goal" xsi:type="Goal"><name xml:lang="en">Limit the impact of format changes</name></element>
-    <element identifier="id-it-requirement" xsi:type="Requirement"><name xml:lang="en">Convert local formats at each department’s integration boundary</name></element>
-    <element identifier="id-role-sales" xsi:type="BusinessRole"><name xml:lang="en">Sales</name></element>
-    <element identifier="id-role-finance" xsi:type="BusinessRole"><name xml:lang="en">Finance</name></element>
-    <element identifier="id-as-is-purchase-1" xsi:type="BusinessProcess"><name xml:lang="en">Record reservation</name></element>
-    <element identifier="id-as-is-purchase-2" xsi:type="BusinessProcess"><name xml:lang="en">Email payment request</name></element>
-    <element identifier="id-as-is-purchase-3" xsi:type="BusinessProcess"><name xml:lang="en">Match payment manually</name></element>
-    <element identifier="id-as-is-purchase-4" xsi:type="BusinessProcess"><name xml:lang="en">Email confirmation</name></element>
-    <element identifier="id-as-is-purchase-5" xsi:type="BusinessProcess"><name xml:lang="en">Issue ticket manually</name></element>
-    <element identifier="id-as-is-refund-1" xsi:type="BusinessProcess"><name xml:lang="en">Check ticket</name></element>
-    <element identifier="id-as-is-refund-2" xsi:type="BusinessProcess"><name xml:lang="en">Email refund request</name></element>
-    <element identifier="id-as-is-refund-3" xsi:type="BusinessProcess"><name xml:lang="en">Locate payment</name></element>
-    <element identifier="id-as-is-refund-4" xsi:type="BusinessProcess"><name xml:lang="en">Refund and notify Sales</name></element>
-    <element identifier="id-as-is-refund-5" xsi:type="BusinessProcess"><name xml:lang="en">Invalidate ticket and cancel booking</name></element>
-    <element identifier="id-to-be-purchase-1" xsi:type="BusinessProcess"><name xml:lang="en">Reserve ticket</name></element>
-    <element identifier="id-to-be-purchase-2" xsi:type="BusinessProcess"><name xml:lang="en">Send payment details</name></element>
-    <element identifier="id-to-be-purchase-3" xsi:type="BusinessProcess"><name xml:lang="en">Process payment</name></element>
-    <element identifier="id-to-be-purchase-4" xsi:type="BusinessProcess"><name xml:lang="en">Return confirmed result</name></element>
-    <element identifier="id-to-be-purchase-5" xsi:type="BusinessProcess"><name xml:lang="en">Issue ticket automatically</name></element>
-    <element identifier="id-to-be-refund-1" xsi:type="BusinessProcess"><name xml:lang="en">Check eligibility</name></element>
-    <element identifier="id-to-be-refund-2" xsi:type="BusinessProcess"><name xml:lang="en">Review refunds above €500</name></element>
-    <element identifier="id-to-be-refund-3" xsi:type="BusinessProcess"><name xml:lang="en">Suspend ticket</name></element>
-    <element identifier="id-to-be-refund-4" xsi:type="BusinessProcess"><name xml:lang="en">Execute refund</name></element>
-    <element identifier="id-to-be-refund-5" xsi:type="BusinessProcess"><name xml:lang="en">Mark refunded and cancel booking</name></element>
+    <element identifier="id-role-sales" xsi:type="BusinessRole">
+      <name xml:lang="en">Sales</name>
+    </element>
+    <element identifier="id-role-finance" xsi:type="BusinessRole">
+      <name xml:lang="en">Finance</name>
+    </element>
+    <element identifier="id-as-is-purchase-1" xsi:type="BusinessProcess">
+      <name xml:lang="en">Record reservation</name>
+    </element>
+    <element identifier="id-as-is-purchase-2" xsi:type="BusinessProcess">
+      <name xml:lang="en">Email payment request</name>
+    </element>
+    <element identifier="id-as-is-purchase-3" xsi:type="BusinessProcess">
+      <name xml:lang="en">Match payment manually</name>
+    </element>
+    <element identifier="id-as-is-purchase-4" xsi:type="BusinessProcess">
+      <name xml:lang="en">Email confirmation</name>
+    </element>
+    <element identifier="id-as-is-purchase-5" xsi:type="BusinessProcess">
+      <name xml:lang="en">Issue ticket manually</name>
+    </element>
+    <element identifier="id-as-is-refund-1" xsi:type="BusinessProcess">
+      <name xml:lang="en">Check ticket</name>
+    </element>
+    <element identifier="id-as-is-refund-2" xsi:type="BusinessProcess">
+      <name xml:lang="en">Email refund request</name>
+    </element>
+    <element identifier="id-as-is-refund-3" xsi:type="BusinessProcess">
+      <name xml:lang="en">Locate payment</name>
+    </element>
+    <element identifier="id-as-is-refund-4" xsi:type="BusinessProcess">
+      <name xml:lang="en">Refund and notify Sales</name>
+    </element>
+    <element identifier="id-as-is-refund-5" xsi:type="BusinessProcess">
+      <name xml:lang="en">Invalidate ticket and cancel booking</name>
+    </element>
+    <element identifier="id-to-be-purchase-1" xsi:type="BusinessProcess">
+      <name xml:lang="en">Reserve ticket</name>
+    </element>
+    <element identifier="id-to-be-purchase-2" xsi:type="BusinessProcess">
+      <name xml:lang="en">Send payment details</name>
+    </element>
+    <element identifier="id-to-be-purchase-3" xsi:type="BusinessProcess">
+      <name xml:lang="en">Process payment</name>
+    </element>
+    <element identifier="id-to-be-purchase-4" xsi:type="BusinessProcess">
+      <name xml:lang="en">Return confirmed result</name>
+    </element>
+    <element identifier="id-to-be-purchase-5" xsi:type="BusinessProcess">
+      <name xml:lang="en">Issue ticket automatically</name>
+    </element>
+    <element identifier="id-to-be-refund-1" xsi:type="BusinessProcess">
+      <name xml:lang="en">Check eligibility</name>
+    </element>
+    <element identifier="id-to-be-refund-2" xsi:type="BusinessProcess">
+      <name xml:lang="en">Review refunds above €500</name>
+    </element>
+    <element identifier="id-to-be-refund-3" xsi:type="BusinessProcess">
+      <name xml:lang="en">Suspend ticket</name>
+    </element>
+    <element identifier="id-to-be-refund-4" xsi:type="BusinessProcess">
+      <name xml:lang="en">Execute refund</name>
+    </element>
+    <element identifier="id-to-be-refund-5" xsi:type="BusinessProcess">
+      <name xml:lang="en">Mark refunded and cancel booking</name>
+    </element>
+    <element identifier="id-management-stakeholder" xsi:type="Stakeholder">
+      <name xml:lang="en">Management</name>
+    </element>
+    <element identifier="id-management-driver" xsi:type="Driver">
+      <name xml:lang="en">Repeated handoffs between departments</name>
+    </element>
+    <element identifier="id-management-goal" xsi:type="Goal">
+      <name xml:lang="en">Reduce manual coordination</name>
+    </element>
+    <element identifier="id-management-requirement" xsi:type="Requirement">
+      <name xml:lang="en">Route payment confirmations to Sales automatically</name>
+    </element>
+    <element identifier="id-sales-stakeholder" xsi:type="Stakeholder">
+      <name xml:lang="en">Sales staff</name>
+    </element>
+    <element identifier="id-sales-driver" xsi:type="Driver">
+      <name xml:lang="en">Unclear payment status</name>
+    </element>
+    <element identifier="id-sales-goal" xsi:type="Goal">
+      <name xml:lang="en">Issue tickets only for paid reservations</name>
+    </element>
+    <element identifier="id-sales-requirement" xsi:type="Requirement">
+      <name xml:lang="en">Check payment confirmation before issuing a ticket</name>
+    </element>
+    <element identifier="id-finance-stakeholder" xsi:type="Stakeholder">
+      <name xml:lang="en">Finance staff</name>
+    </element>
+    <element identifier="id-finance-driver" xsi:type="Driver">
+      <name xml:lang="en">Risk of unauthorized refunds</name>
+    </element>
+    <element identifier="id-finance-goal" xsi:type="Goal">
+      <name xml:lang="en">Retain control over large refunds</name>
+    </element>
+    <element identifier="id-finance-requirement" xsi:type="Requirement">
+      <name xml:lang="en">Require manager approval above €500</name>
+    </element>
+    <element identifier="id-customers-stakeholder" xsi:type="Stakeholder">
+      <name xml:lang="en">Customers</name>
+    </element>
+    <element identifier="id-customers-driver" xsi:type="Driver">
+      <name xml:lang="en">Delays after payment</name>
+    </element>
+    <element identifier="id-customers-goal" xsi:type="Goal">
+      <name xml:lang="en">Shorten the wait for a ticket</name>
+    </element>
+    <element identifier="id-customers-requirement" xsi:type="Requirement">
+      <name xml:lang="en">Issue the ticket automatically after payment confirmation</name>
+    </element>
+    <element identifier="id-it-stakeholder" xsi:type="Stakeholder">
+      <name xml:lang="en">IT team</name>
+    </element>
+    <element identifier="id-it-driver" xsi:type="Driver">
+      <name xml:lang="en">Incompatible data formats</name>
+    </element>
+    <element identifier="id-it-goal" xsi:type="Goal">
+      <name xml:lang="en">Limit the impact of format changes</name>
+    </element>
+    <element identifier="id-it-requirement" xsi:type="Requirement">
+      <name xml:lang="en">Convert local formats at each department’s integration boundary</name>
+    </element>
   </elements>
   <relationships>
-    <relationship identifier="id-management-association" source="id-management-stakeholder" target="id-management-driver" xsi:type="Association"/>
-    <relationship identifier="id-management-influence" source="id-management-driver" target="id-management-goal" xsi:type="Influence"/>
-    <relationship identifier="id-management-realization" source="id-management-requirement" target="id-management-goal" xsi:type="Realization"/>
-    <relationship identifier="id-sales-association" source="id-sales-stakeholder" target="id-sales-driver" xsi:type="Association"/>
-    <relationship identifier="id-sales-influence" source="id-sales-driver" target="id-sales-goal" xsi:type="Influence"/>
-    <relationship identifier="id-sales-realization" source="id-sales-requirement" target="id-sales-goal" xsi:type="Realization"/>
-    <relationship identifier="id-finance-association" source="id-finance-stakeholder" target="id-finance-driver" xsi:type="Association"/>
-    <relationship identifier="id-finance-influence" source="id-finance-driver" target="id-finance-goal" xsi:type="Influence"/>
-    <relationship identifier="id-finance-realization" source="id-finance-requirement" target="id-finance-goal" xsi:type="Realization"/>
-    <relationship identifier="id-customers-association" source="id-customers-stakeholder" target="id-customers-driver" xsi:type="Association"/>
-    <relationship identifier="id-customers-influence" source="id-customers-driver" target="id-customers-goal" xsi:type="Influence"/>
-    <relationship identifier="id-customers-realization" source="id-customers-requirement" target="id-customers-goal" xsi:type="Realization"/>
-    <relationship identifier="id-it-association" source="id-it-stakeholder" target="id-it-driver" xsi:type="Association"/>
-    <relationship identifier="id-it-influence" source="id-it-driver" target="id-it-goal" xsi:type="Influence"/>
-    <relationship identifier="id-it-realization" source="id-it-requirement" target="id-it-goal" xsi:type="Realization"/>
-    <relationship identifier="id-as-is-purchase-1-Assignment" source="id-role-sales" target="id-as-is-purchase-1" xsi:type="Assignment"/>
-    <relationship identifier="id-as-is-purchase-2-Assignment" source="id-role-sales" target="id-as-is-purchase-2" xsi:type="Assignment"/>
-    <relationship identifier="id-as-is-purchase-2-Triggering" source="id-as-is-purchase-1" target="id-as-is-purchase-2" xsi:type="Triggering"/>
-    <relationship identifier="id-as-is-purchase-3-Assignment" source="id-role-finance" target="id-as-is-purchase-3" xsi:type="Assignment"/>
-    <relationship identifier="id-as-is-purchase-3-Triggering" source="id-as-is-purchase-2" target="id-as-is-purchase-3" xsi:type="Triggering"/>
-    <relationship identifier="id-as-is-purchase-4-Assignment" source="id-role-finance" target="id-as-is-purchase-4" xsi:type="Assignment"/>
-    <relationship identifier="id-as-is-purchase-4-Triggering" source="id-as-is-purchase-3" target="id-as-is-purchase-4" xsi:type="Triggering"/>
-    <relationship identifier="id-as-is-purchase-5-Assignment" source="id-role-sales" target="id-as-is-purchase-5" xsi:type="Assignment"/>
-    <relationship identifier="id-as-is-purchase-5-Triggering" source="id-as-is-purchase-4" target="id-as-is-purchase-5" xsi:type="Triggering"/>
-    <relationship identifier="id-as-is-refund-1-Assignment" source="id-role-sales" target="id-as-is-refund-1" xsi:type="Assignment"/>
-    <relationship identifier="id-as-is-refund-2-Assignment" source="id-role-sales" target="id-as-is-refund-2" xsi:type="Assignment"/>
-    <relationship identifier="id-as-is-refund-2-Triggering" source="id-as-is-refund-1" target="id-as-is-refund-2" xsi:type="Triggering"/>
-    <relationship identifier="id-as-is-refund-3-Assignment" source="id-role-finance" target="id-as-is-refund-3" xsi:type="Assignment"/>
-    <relationship identifier="id-as-is-refund-3-Triggering" source="id-as-is-refund-2" target="id-as-is-refund-3" xsi:type="Triggering"/>
-    <relationship identifier="id-as-is-refund-4-Assignment" source="id-role-finance" target="id-as-is-refund-4" xsi:type="Assignment"/>
-    <relationship identifier="id-as-is-refund-4-Triggering" source="id-as-is-refund-3" target="id-as-is-refund-4" xsi:type="Triggering"/>
-    <relationship identifier="id-as-is-refund-5-Assignment" source="id-role-sales" target="id-as-is-refund-5" xsi:type="Assignment"/>
-    <relationship identifier="id-as-is-refund-5-Triggering" source="id-as-is-refund-4" target="id-as-is-refund-5" xsi:type="Triggering"/>
-    <relationship identifier="id-to-be-purchase-1-Assignment" source="id-role-sales" target="id-to-be-purchase-1" xsi:type="Assignment"/>
-    <relationship identifier="id-to-be-purchase-2-Assignment" source="id-role-sales" target="id-to-be-purchase-2" xsi:type="Assignment"/>
-    <relationship identifier="id-to-be-purchase-2-Triggering" source="id-to-be-purchase-1" target="id-to-be-purchase-2" xsi:type="Triggering"/>
-    <relationship identifier="id-to-be-purchase-3-Assignment" source="id-role-finance" target="id-to-be-purchase-3" xsi:type="Assignment"/>
-    <relationship identifier="id-to-be-purchase-3-Triggering" source="id-to-be-purchase-2" target="id-to-be-purchase-3" xsi:type="Triggering"/>
-    <relationship identifier="id-to-be-purchase-4-Assignment" source="id-role-finance" target="id-to-be-purchase-4" xsi:type="Assignment"/>
-    <relationship identifier="id-to-be-purchase-4-Triggering" source="id-to-be-purchase-3" target="id-to-be-purchase-4" xsi:type="Triggering"/>
-    <relationship identifier="id-to-be-purchase-5-Assignment" source="id-role-sales" target="id-to-be-purchase-5" xsi:type="Assignment"/>
-    <relationship identifier="id-to-be-purchase-5-Triggering" source="id-to-be-purchase-4" target="id-to-be-purchase-5" xsi:type="Triggering"/>
-    <relationship identifier="id-to-be-refund-1-Assignment" source="id-role-sales" target="id-to-be-refund-1" xsi:type="Assignment"/>
-    <relationship identifier="id-to-be-refund-2-Assignment" source="id-role-finance" target="id-to-be-refund-2" xsi:type="Assignment"/>
-    <relationship identifier="id-to-be-refund-2-Triggering" source="id-to-be-refund-1" target="id-to-be-refund-2" xsi:type="Triggering"/>
-    <relationship identifier="id-to-be-refund-3-Assignment" source="id-role-sales" target="id-to-be-refund-3" xsi:type="Assignment"/>
-    <relationship identifier="id-to-be-refund-3-Triggering" source="id-to-be-refund-2" target="id-to-be-refund-3" xsi:type="Triggering"/>
-    <relationship identifier="id-to-be-refund-4-Assignment" source="id-role-finance" target="id-to-be-refund-4" xsi:type="Assignment"/>
-    <relationship identifier="id-to-be-refund-4-Triggering" source="id-to-be-refund-3" target="id-to-be-refund-4" xsi:type="Triggering"/>
-    <relationship identifier="id-to-be-refund-5-Assignment" source="id-role-sales" target="id-to-be-refund-5" xsi:type="Assignment"/>
-    <relationship identifier="id-to-be-refund-5-Triggering" source="id-to-be-refund-4" target="id-to-be-refund-5" xsi:type="Triggering"/>
+    <relationship identifier="id-management-association" source="id-management-stakeholder" target="id-management-driver" xsi:type="Association" />
+    <relationship identifier="id-management-influence" source="id-management-driver" target="id-management-goal" xsi:type="Influence" />
+    <relationship identifier="id-management-realization" source="id-management-requirement" target="id-management-goal" xsi:type="Realization" />
+    <relationship identifier="id-sales-association" source="id-sales-stakeholder" target="id-sales-driver" xsi:type="Association" />
+    <relationship identifier="id-sales-influence" source="id-sales-driver" target="id-sales-goal" xsi:type="Influence" />
+    <relationship identifier="id-sales-realization" source="id-sales-requirement" target="id-sales-goal" xsi:type="Realization" />
+    <relationship identifier="id-finance-association" source="id-finance-stakeholder" target="id-finance-driver" xsi:type="Association" />
+    <relationship identifier="id-finance-influence" source="id-finance-driver" target="id-finance-goal" xsi:type="Influence" />
+    <relationship identifier="id-finance-realization" source="id-finance-requirement" target="id-finance-goal" xsi:type="Realization" />
+    <relationship identifier="id-customers-association" source="id-customers-stakeholder" target="id-customers-driver" xsi:type="Association" />
+    <relationship identifier="id-customers-influence" source="id-customers-driver" target="id-customers-goal" xsi:type="Influence" />
+    <relationship identifier="id-customers-realization" source="id-customers-requirement" target="id-customers-goal" xsi:type="Realization" />
+    <relationship identifier="id-it-association" source="id-it-stakeholder" target="id-it-driver" xsi:type="Association" />
+    <relationship identifier="id-it-influence" source="id-it-driver" target="id-it-goal" xsi:type="Influence" />
+    <relationship identifier="id-it-realization" source="id-it-requirement" target="id-it-goal" xsi:type="Realization" />
+    <relationship identifier="id-as-is-purchase-1-Assignment" source="id-role-sales" target="id-as-is-purchase-1" xsi:type="Assignment" />
+    <relationship identifier="id-as-is-purchase-2-Assignment" source="id-role-sales" target="id-as-is-purchase-2" xsi:type="Assignment" />
+    <relationship identifier="id-as-is-purchase-2-Triggering" source="id-as-is-purchase-1" target="id-as-is-purchase-2" xsi:type="Triggering" />
+    <relationship identifier="id-as-is-purchase-3-Assignment" source="id-role-finance" target="id-as-is-purchase-3" xsi:type="Assignment" />
+    <relationship identifier="id-as-is-purchase-3-Triggering" source="id-as-is-purchase-2" target="id-as-is-purchase-3" xsi:type="Triggering" />
+    <relationship identifier="id-as-is-purchase-4-Assignment" source="id-role-finance" target="id-as-is-purchase-4" xsi:type="Assignment" />
+    <relationship identifier="id-as-is-purchase-4-Triggering" source="id-as-is-purchase-3" target="id-as-is-purchase-4" xsi:type="Triggering" />
+    <relationship identifier="id-as-is-purchase-5-Assignment" source="id-role-sales" target="id-as-is-purchase-5" xsi:type="Assignment" />
+    <relationship identifier="id-as-is-purchase-5-Triggering" source="id-as-is-purchase-4" target="id-as-is-purchase-5" xsi:type="Triggering" />
+    <relationship identifier="id-as-is-refund-1-Assignment" source="id-role-sales" target="id-as-is-refund-1" xsi:type="Assignment" />
+    <relationship identifier="id-as-is-refund-2-Assignment" source="id-role-sales" target="id-as-is-refund-2" xsi:type="Assignment" />
+    <relationship identifier="id-as-is-refund-2-Triggering" source="id-as-is-refund-1" target="id-as-is-refund-2" xsi:type="Triggering" />
+    <relationship identifier="id-as-is-refund-3-Assignment" source="id-role-finance" target="id-as-is-refund-3" xsi:type="Assignment" />
+    <relationship identifier="id-as-is-refund-3-Triggering" source="id-as-is-refund-2" target="id-as-is-refund-3" xsi:type="Triggering" />
+    <relationship identifier="id-as-is-refund-4-Assignment" source="id-role-finance" target="id-as-is-refund-4" xsi:type="Assignment" />
+    <relationship identifier="id-as-is-refund-4-Triggering" source="id-as-is-refund-3" target="id-as-is-refund-4" xsi:type="Triggering" />
+    <relationship identifier="id-as-is-refund-5-Assignment" source="id-role-sales" target="id-as-is-refund-5" xsi:type="Assignment" />
+    <relationship identifier="id-as-is-refund-5-Triggering" source="id-as-is-refund-4" target="id-as-is-refund-5" xsi:type="Triggering" />
+    <relationship identifier="id-to-be-purchase-1-Assignment" source="id-role-sales" target="id-to-be-purchase-1" xsi:type="Assignment" />
+    <relationship identifier="id-to-be-purchase-2-Assignment" source="id-role-sales" target="id-to-be-purchase-2" xsi:type="Assignment" />
+    <relationship identifier="id-to-be-purchase-2-Triggering" source="id-to-be-purchase-1" target="id-to-be-purchase-2" xsi:type="Triggering" />
+    <relationship identifier="id-to-be-purchase-3-Assignment" source="id-role-finance" target="id-to-be-purchase-3" xsi:type="Assignment" />
+    <relationship identifier="id-to-be-purchase-3-Triggering" source="id-to-be-purchase-2" target="id-to-be-purchase-3" xsi:type="Triggering" />
+    <relationship identifier="id-to-be-purchase-4-Assignment" source="id-role-finance" target="id-to-be-purchase-4" xsi:type="Assignment" />
+    <relationship identifier="id-to-be-purchase-4-Triggering" source="id-to-be-purchase-3" target="id-to-be-purchase-4" xsi:type="Triggering" />
+    <relationship identifier="id-to-be-purchase-5-Assignment" source="id-role-sales" target="id-to-be-purchase-5" xsi:type="Assignment" />
+    <relationship identifier="id-to-be-purchase-5-Triggering" source="id-to-be-purchase-4" target="id-to-be-purchase-5" xsi:type="Triggering" />
+    <relationship identifier="id-to-be-refund-1-Assignment" source="id-role-sales" target="id-to-be-refund-1" xsi:type="Assignment" />
+    <relationship identifier="id-to-be-refund-2-Assignment" source="id-role-finance" target="id-to-be-refund-2" xsi:type="Assignment" />
+    <relationship identifier="id-to-be-refund-2-Triggering" source="id-to-be-refund-1" target="id-to-be-refund-2" xsi:type="Triggering" />
+    <relationship identifier="id-to-be-refund-3-Assignment" source="id-role-sales" target="id-to-be-refund-3" xsi:type="Assignment" />
+    <relationship identifier="id-to-be-refund-3-Triggering" source="id-to-be-refund-2" target="id-to-be-refund-3" xsi:type="Triggering" />
+    <relationship identifier="id-to-be-refund-4-Assignment" source="id-role-finance" target="id-to-be-refund-4" xsi:type="Assignment" />
+    <relationship identifier="id-to-be-refund-4-Triggering" source="id-to-be-refund-3" target="id-to-be-refund-4" xsi:type="Triggering" />
+    <relationship identifier="id-to-be-refund-5-Assignment" source="id-role-sales" target="id-to-be-refund-5" xsi:type="Assignment" />
+    <relationship identifier="id-to-be-refund-5-Triggering" source="id-to-be-refund-4" target="id-to-be-refund-5" xsi:type="Triggering" />
   </relationships>
   <views>
     <diagrams>
       <view identifier="id-motivation" xsi:type="Diagram">
         <name xml:lang="en">01 - Motivation</name>
         <documentation xml:lang="en">Read each row from stakeholder to driver to goal. The requirement on the right realizes the goal. The €500 threshold is a proposed business rule for this demonstration.</documentation>
-        <node identifier="id-management-stakeholder-node" elementRef="id-management-stakeholder" xsi:type="Element" x="20" y="20" w="165" h="84"/>
-        <node identifier="id-management-driver-node" elementRef="id-management-driver" xsi:type="Element" x="238" y="20" w="220" h="84"/>
-        <node identifier="id-management-goal-node" elementRef="id-management-goal" xsi:type="Element" x="510" y="20" w="222" h="84"/>
-        <node identifier="id-management-requirement-node" elementRef="id-management-requirement" xsi:type="Element" x="785" y="20" w="265" h="84"/>
-        <node identifier="id-sales-stakeholder-node" elementRef="id-sales-stakeholder" xsi:type="Element" x="20" y="135" w="165" h="84"/>
-        <node identifier="id-sales-driver-node" elementRef="id-sales-driver" xsi:type="Element" x="238" y="135" w="220" h="84"/>
-        <node identifier="id-sales-goal-node" elementRef="id-sales-goal" xsi:type="Element" x="510" y="135" w="222" h="84"/>
-        <node identifier="id-sales-requirement-node" elementRef="id-sales-requirement" xsi:type="Element" x="785" y="135" w="265" h="84"/>
-        <node identifier="id-finance-stakeholder-node" elementRef="id-finance-stakeholder" xsi:type="Element" x="20" y="250" w="165" h="84"/>
-        <node identifier="id-finance-driver-node" elementRef="id-finance-driver" xsi:type="Element" x="238" y="250" w="220" h="84"/>
-        <node identifier="id-finance-goal-node" elementRef="id-finance-goal" xsi:type="Element" x="510" y="250" w="222" h="84"/>
-        <node identifier="id-finance-requirement-node" elementRef="id-finance-requirement" xsi:type="Element" x="785" y="250" w="265" h="84"/>
-        <node identifier="id-customers-stakeholder-node" elementRef="id-customers-stakeholder" xsi:type="Element" x="20" y="365" w="165" h="84"/>
-        <node identifier="id-customers-driver-node" elementRef="id-customers-driver" xsi:type="Element" x="238" y="365" w="220" h="84"/>
-        <node identifier="id-customers-goal-node" elementRef="id-customers-goal" xsi:type="Element" x="510" y="365" w="222" h="84"/>
-        <node identifier="id-customers-requirement-node" elementRef="id-customers-requirement" xsi:type="Element" x="785" y="365" w="265" h="84"/>
-        <node identifier="id-it-stakeholder-node" elementRef="id-it-stakeholder" xsi:type="Element" x="20" y="480" w="165" h="84"/>
-        <node identifier="id-it-driver-node" elementRef="id-it-driver" xsi:type="Element" x="238" y="480" w="220" h="84"/>
-        <node identifier="id-it-goal-node" elementRef="id-it-goal" xsi:type="Element" x="510" y="480" w="222" h="84"/>
-        <node identifier="id-it-requirement-node" elementRef="id-it-requirement" xsi:type="Element" x="785" y="480" w="265" h="84"/>
-        <connection identifier="id-management-association-line" relationshipRef="id-management-association" source="id-management-stakeholder-node" target="id-management-driver-node" xsi:type="Relationship"/>
-        <connection identifier="id-management-influence-line" relationshipRef="id-management-influence" source="id-management-driver-node" target="id-management-goal-node" xsi:type="Relationship"/>
-        <connection identifier="id-management-realization-line" relationshipRef="id-management-realization" source="id-management-requirement-node" target="id-management-goal-node" xsi:type="Relationship"/>
-        <connection identifier="id-sales-association-line" relationshipRef="id-sales-association" source="id-sales-stakeholder-node" target="id-sales-driver-node" xsi:type="Relationship"/>
-        <connection identifier="id-sales-influence-line" relationshipRef="id-sales-influence" source="id-sales-driver-node" target="id-sales-goal-node" xsi:type="Relationship"/>
-        <connection identifier="id-sales-realization-line" relationshipRef="id-sales-realization" source="id-sales-requirement-node" target="id-sales-goal-node" xsi:type="Relationship"/>
-        <connection identifier="id-finance-association-line" relationshipRef="id-finance-association" source="id-finance-stakeholder-node" target="id-finance-driver-node" xsi:type="Relationship"/>
-        <connection identifier="id-finance-influence-line" relationshipRef="id-finance-influence" source="id-finance-driver-node" target="id-finance-goal-node" xsi:type="Relationship"/>
-        <connection identifier="id-finance-realization-line" relationshipRef="id-finance-realization" source="id-finance-requirement-node" target="id-finance-goal-node" xsi:type="Relationship"/>
-        <connection identifier="id-customers-association-line" relationshipRef="id-customers-association" source="id-customers-stakeholder-node" target="id-customers-driver-node" xsi:type="Relationship"/>
-        <connection identifier="id-customers-influence-line" relationshipRef="id-customers-influence" source="id-customers-driver-node" target="id-customers-goal-node" xsi:type="Relationship"/>
-        <connection identifier="id-customers-realization-line" relationshipRef="id-customers-realization" source="id-customers-requirement-node" target="id-customers-goal-node" xsi:type="Relationship"/>
-        <connection identifier="id-it-association-line" relationshipRef="id-it-association" source="id-it-stakeholder-node" target="id-it-driver-node" xsi:type="Relationship"/>
-        <connection identifier="id-it-influence-line" relationshipRef="id-it-influence" source="id-it-driver-node" target="id-it-goal-node" xsi:type="Relationship"/>
-        <connection identifier="id-it-realization-line" relationshipRef="id-it-realization" source="id-it-requirement-node" target="id-it-goal-node" xsi:type="Relationship"/>
+        <node identifier="id-management-stakeholder-node" elementRef="id-management-stakeholder" xsi:type="Element" x="20" y="20" w="165" h="84">
+          <style>
+            <fillColor r="204" g="204" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-management-driver-node" elementRef="id-management-driver" xsi:type="Element" x="238" y="20" w="220" h="84">
+          <style>
+            <fillColor r="204" g="204" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-management-goal-node" elementRef="id-management-goal" xsi:type="Element" x="510" y="20" w="222" h="84">
+          <style>
+            <fillColor r="204" g="204" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-management-requirement-node" elementRef="id-management-requirement" xsi:type="Element" x="785" y="20" w="265" h="84">
+          <style>
+            <fillColor r="204" g="204" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-sales-stakeholder-node" elementRef="id-sales-stakeholder" xsi:type="Element" x="20" y="135" w="165" h="84">
+          <style>
+            <fillColor r="204" g="204" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-sales-driver-node" elementRef="id-sales-driver" xsi:type="Element" x="238" y="135" w="220" h="84">
+          <style>
+            <fillColor r="204" g="204" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-sales-goal-node" elementRef="id-sales-goal" xsi:type="Element" x="510" y="135" w="222" h="84">
+          <style>
+            <fillColor r="204" g="204" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-sales-requirement-node" elementRef="id-sales-requirement" xsi:type="Element" x="785" y="135" w="265" h="84">
+          <style>
+            <fillColor r="204" g="204" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-finance-stakeholder-node" elementRef="id-finance-stakeholder" xsi:type="Element" x="20" y="250" w="165" h="84">
+          <style>
+            <fillColor r="204" g="204" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-finance-driver-node" elementRef="id-finance-driver" xsi:type="Element" x="238" y="250" w="220" h="84">
+          <style>
+            <fillColor r="204" g="204" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-finance-goal-node" elementRef="id-finance-goal" xsi:type="Element" x="510" y="250" w="222" h="84">
+          <style>
+            <fillColor r="204" g="204" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-finance-requirement-node" elementRef="id-finance-requirement" xsi:type="Element" x="785" y="250" w="265" h="84">
+          <style>
+            <fillColor r="204" g="204" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-customers-stakeholder-node" elementRef="id-customers-stakeholder" xsi:type="Element" x="20" y="365" w="165" h="84">
+          <style>
+            <fillColor r="204" g="204" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-customers-driver-node" elementRef="id-customers-driver" xsi:type="Element" x="238" y="365" w="220" h="84">
+          <style>
+            <fillColor r="204" g="204" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-customers-goal-node" elementRef="id-customers-goal" xsi:type="Element" x="510" y="365" w="222" h="84">
+          <style>
+            <fillColor r="204" g="204" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-customers-requirement-node" elementRef="id-customers-requirement" xsi:type="Element" x="785" y="365" w="265" h="84">
+          <style>
+            <fillColor r="204" g="204" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-it-stakeholder-node" elementRef="id-it-stakeholder" xsi:type="Element" x="20" y="480" w="165" h="84">
+          <style>
+            <fillColor r="204" g="204" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-it-driver-node" elementRef="id-it-driver" xsi:type="Element" x="238" y="480" w="220" h="84">
+          <style>
+            <fillColor r="204" g="204" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-it-goal-node" elementRef="id-it-goal" xsi:type="Element" x="510" y="480" w="222" h="84">
+          <style>
+            <fillColor r="204" g="204" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-it-requirement-node" elementRef="id-it-requirement" xsi:type="Element" x="785" y="480" w="265" h="84">
+          <style>
+            <fillColor r="204" g="204" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <connection identifier="id-management-association-line" relationshipRef="id-management-association" xsi:type="Relationship" source="id-management-stakeholder-node" target="id-management-driver-node">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-management-influence-line" relationshipRef="id-management-influence" xsi:type="Relationship" source="id-management-driver-node" target="id-management-goal-node">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-management-realization-line" relationshipRef="id-management-realization" xsi:type="Relationship" source="id-management-requirement-node" target="id-management-goal-node">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-sales-association-line" relationshipRef="id-sales-association" xsi:type="Relationship" source="id-sales-stakeholder-node" target="id-sales-driver-node">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-sales-influence-line" relationshipRef="id-sales-influence" xsi:type="Relationship" source="id-sales-driver-node" target="id-sales-goal-node">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-sales-realization-line" relationshipRef="id-sales-realization" xsi:type="Relationship" source="id-sales-requirement-node" target="id-sales-goal-node">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-finance-association-line" relationshipRef="id-finance-association" xsi:type="Relationship" source="id-finance-stakeholder-node" target="id-finance-driver-node">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-finance-influence-line" relationshipRef="id-finance-influence" xsi:type="Relationship" source="id-finance-driver-node" target="id-finance-goal-node">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-finance-realization-line" relationshipRef="id-finance-realization" xsi:type="Relationship" source="id-finance-requirement-node" target="id-finance-goal-node">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-customers-association-line" relationshipRef="id-customers-association" xsi:type="Relationship" source="id-customers-stakeholder-node" target="id-customers-driver-node">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-customers-influence-line" relationshipRef="id-customers-influence" xsi:type="Relationship" source="id-customers-driver-node" target="id-customers-goal-node">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-customers-realization-line" relationshipRef="id-customers-realization" xsi:type="Relationship" source="id-customers-requirement-node" target="id-customers-goal-node">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-it-association-line" relationshipRef="id-it-association" xsi:type="Relationship" source="id-it-stakeholder-node" target="id-it-driver-node">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-it-influence-line" relationshipRef="id-it-influence" xsi:type="Relationship" source="id-it-driver-node" target="id-it-goal-node">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-it-realization-line" relationshipRef="id-it-realization" xsi:type="Relationship" source="id-it-requirement-node" target="id-it-goal-node">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
       </view>
       <view identifier="id-as-is" xsi:type="Diagram">
         <name xml:lang="en">02 - Current business processes</name>
         <documentation xml:lang="en">Top row: ticket purchase. Bottom row: refund. Each role owns the step below it. Read successful cases left to right. Sales and Finance coordinate by email.</documentation>
-        <node identifier="id-as-is-purchase-1-owner" elementRef="id-role-sales" xsi:type="Element" x="30" y="20" w="188" h="42"/>
-        <node identifier="id-as-is-purchase-1-step" elementRef="id-as-is-purchase-1" xsi:type="Element" x="30" y="103" w="188" h="72"/>
-        <node identifier="id-as-is-purchase-2-owner" elementRef="id-role-sales" xsi:type="Element" x="261" y="20" w="188" h="42"/>
-        <node identifier="id-as-is-purchase-2-step" elementRef="id-as-is-purchase-2" xsi:type="Element" x="261" y="103" w="188" h="72"/>
-        <node identifier="id-as-is-purchase-3-owner" elementRef="id-role-finance" xsi:type="Element" x="492" y="20" w="188" h="42"/>
-        <node identifier="id-as-is-purchase-3-step" elementRef="id-as-is-purchase-3" xsi:type="Element" x="492" y="103" w="188" h="72"/>
-        <node identifier="id-as-is-purchase-4-owner" elementRef="id-role-finance" xsi:type="Element" x="723" y="20" w="188" h="42"/>
-        <node identifier="id-as-is-purchase-4-step" elementRef="id-as-is-purchase-4" xsi:type="Element" x="723" y="103" w="188" h="72"/>
-        <node identifier="id-as-is-purchase-5-owner" elementRef="id-role-sales" xsi:type="Element" x="954" y="20" w="188" h="42"/>
-        <node identifier="id-as-is-purchase-5-step" elementRef="id-as-is-purchase-5" xsi:type="Element" x="954" y="103" w="188" h="72"/>
-        <node identifier="id-as-is-refund-1-owner" elementRef="id-role-sales" xsi:type="Element" x="30" y="245" w="188" h="42"/>
-        <node identifier="id-as-is-refund-1-step" elementRef="id-as-is-refund-1" xsi:type="Element" x="30" y="328" w="188" h="72"/>
-        <node identifier="id-as-is-refund-2-owner" elementRef="id-role-sales" xsi:type="Element" x="261" y="245" w="188" h="42"/>
-        <node identifier="id-as-is-refund-2-step" elementRef="id-as-is-refund-2" xsi:type="Element" x="261" y="328" w="188" h="72"/>
-        <node identifier="id-as-is-refund-3-owner" elementRef="id-role-finance" xsi:type="Element" x="492" y="245" w="188" h="42"/>
-        <node identifier="id-as-is-refund-3-step" elementRef="id-as-is-refund-3" xsi:type="Element" x="492" y="328" w="188" h="72"/>
-        <node identifier="id-as-is-refund-4-owner" elementRef="id-role-finance" xsi:type="Element" x="723" y="245" w="188" h="42"/>
-        <node identifier="id-as-is-refund-4-step" elementRef="id-as-is-refund-4" xsi:type="Element" x="723" y="328" w="188" h="72"/>
-        <node identifier="id-as-is-refund-5-owner" elementRef="id-role-sales" xsi:type="Element" x="954" y="245" w="188" h="42"/>
-        <node identifier="id-as-is-refund-5-step" elementRef="id-as-is-refund-5" xsi:type="Element" x="954" y="328" w="188" h="72"/>
-        <connection identifier="id-as-is-purchase-1-Assignment-line" relationshipRef="id-as-is-purchase-1-Assignment" source="id-as-is-purchase-1-owner" target="id-as-is-purchase-1-step" xsi:type="Relationship"/>
-        <connection identifier="id-as-is-purchase-2-Assignment-line" relationshipRef="id-as-is-purchase-2-Assignment" source="id-as-is-purchase-2-owner" target="id-as-is-purchase-2-step" xsi:type="Relationship"/>
-        <connection identifier="id-as-is-purchase-2-Triggering-line" relationshipRef="id-as-is-purchase-2-Triggering" source="id-as-is-purchase-1-step" target="id-as-is-purchase-2-step" xsi:type="Relationship"/>
-        <connection identifier="id-as-is-purchase-3-Assignment-line" relationshipRef="id-as-is-purchase-3-Assignment" source="id-as-is-purchase-3-owner" target="id-as-is-purchase-3-step" xsi:type="Relationship"/>
-        <connection identifier="id-as-is-purchase-3-Triggering-line" relationshipRef="id-as-is-purchase-3-Triggering" source="id-as-is-purchase-2-step" target="id-as-is-purchase-3-step" xsi:type="Relationship"/>
-        <connection identifier="id-as-is-purchase-4-Assignment-line" relationshipRef="id-as-is-purchase-4-Assignment" source="id-as-is-purchase-4-owner" target="id-as-is-purchase-4-step" xsi:type="Relationship"/>
-        <connection identifier="id-as-is-purchase-4-Triggering-line" relationshipRef="id-as-is-purchase-4-Triggering" source="id-as-is-purchase-3-step" target="id-as-is-purchase-4-step" xsi:type="Relationship"/>
-        <connection identifier="id-as-is-purchase-5-Assignment-line" relationshipRef="id-as-is-purchase-5-Assignment" source="id-as-is-purchase-5-owner" target="id-as-is-purchase-5-step" xsi:type="Relationship"/>
-        <connection identifier="id-as-is-purchase-5-Triggering-line" relationshipRef="id-as-is-purchase-5-Triggering" source="id-as-is-purchase-4-step" target="id-as-is-purchase-5-step" xsi:type="Relationship"/>
-        <connection identifier="id-as-is-refund-1-Assignment-line" relationshipRef="id-as-is-refund-1-Assignment" source="id-as-is-refund-1-owner" target="id-as-is-refund-1-step" xsi:type="Relationship"/>
-        <connection identifier="id-as-is-refund-2-Assignment-line" relationshipRef="id-as-is-refund-2-Assignment" source="id-as-is-refund-2-owner" target="id-as-is-refund-2-step" xsi:type="Relationship"/>
-        <connection identifier="id-as-is-refund-2-Triggering-line" relationshipRef="id-as-is-refund-2-Triggering" source="id-as-is-refund-1-step" target="id-as-is-refund-2-step" xsi:type="Relationship"/>
-        <connection identifier="id-as-is-refund-3-Assignment-line" relationshipRef="id-as-is-refund-3-Assignment" source="id-as-is-refund-3-owner" target="id-as-is-refund-3-step" xsi:type="Relationship"/>
-        <connection identifier="id-as-is-refund-3-Triggering-line" relationshipRef="id-as-is-refund-3-Triggering" source="id-as-is-refund-2-step" target="id-as-is-refund-3-step" xsi:type="Relationship"/>
-        <connection identifier="id-as-is-refund-4-Assignment-line" relationshipRef="id-as-is-refund-4-Assignment" source="id-as-is-refund-4-owner" target="id-as-is-refund-4-step" xsi:type="Relationship"/>
-        <connection identifier="id-as-is-refund-4-Triggering-line" relationshipRef="id-as-is-refund-4-Triggering" source="id-as-is-refund-3-step" target="id-as-is-refund-4-step" xsi:type="Relationship"/>
-        <connection identifier="id-as-is-refund-5-Assignment-line" relationshipRef="id-as-is-refund-5-Assignment" source="id-as-is-refund-5-owner" target="id-as-is-refund-5-step" xsi:type="Relationship"/>
-        <connection identifier="id-as-is-refund-5-Triggering-line" relationshipRef="id-as-is-refund-5-Triggering" source="id-as-is-refund-4-step" target="id-as-is-refund-5-step" xsi:type="Relationship"/>
+        <node identifier="id-as-is-purchase-1-owner" elementRef="id-role-sales" xsi:type="Element" x="30" y="20" w="188" h="42">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-as-is-purchase-1-step" elementRef="id-as-is-purchase-1" xsi:type="Element" x="30" y="103" w="188" h="72">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-as-is-purchase-2-owner" elementRef="id-role-sales" xsi:type="Element" x="261" y="20" w="188" h="42">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-as-is-purchase-2-step" elementRef="id-as-is-purchase-2" xsi:type="Element" x="261" y="103" w="188" h="72">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-as-is-purchase-3-owner" elementRef="id-role-finance" xsi:type="Element" x="492" y="20" w="188" h="42">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-as-is-purchase-3-step" elementRef="id-as-is-purchase-3" xsi:type="Element" x="492" y="103" w="188" h="72">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-as-is-purchase-4-owner" elementRef="id-role-finance" xsi:type="Element" x="723" y="20" w="188" h="42">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-as-is-purchase-4-step" elementRef="id-as-is-purchase-4" xsi:type="Element" x="723" y="103" w="188" h="72">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-as-is-purchase-5-owner" elementRef="id-role-sales" xsi:type="Element" x="954" y="20" w="188" h="42">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-as-is-purchase-5-step" elementRef="id-as-is-purchase-5" xsi:type="Element" x="954" y="103" w="188" h="72">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-as-is-refund-1-owner" elementRef="id-role-sales" xsi:type="Element" x="30" y="245" w="188" h="42">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-as-is-refund-1-step" elementRef="id-as-is-refund-1" xsi:type="Element" x="30" y="328" w="188" h="72">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-as-is-refund-2-owner" elementRef="id-role-sales" xsi:type="Element" x="261" y="245" w="188" h="42">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-as-is-refund-2-step" elementRef="id-as-is-refund-2" xsi:type="Element" x="261" y="328" w="188" h="72">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-as-is-refund-3-owner" elementRef="id-role-finance" xsi:type="Element" x="492" y="245" w="188" h="42">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-as-is-refund-3-step" elementRef="id-as-is-refund-3" xsi:type="Element" x="492" y="328" w="188" h="72">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-as-is-refund-4-owner" elementRef="id-role-finance" xsi:type="Element" x="723" y="245" w="188" h="42">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-as-is-refund-4-step" elementRef="id-as-is-refund-4" xsi:type="Element" x="723" y="328" w="188" h="72">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-as-is-refund-5-owner" elementRef="id-role-sales" xsi:type="Element" x="954" y="245" w="188" h="42">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-as-is-refund-5-step" elementRef="id-as-is-refund-5" xsi:type="Element" x="954" y="328" w="188" h="72">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <connection identifier="id-as-is-purchase-1-Assignment-line" relationshipRef="id-as-is-purchase-1-Assignment" xsi:type="Relationship" source="id-as-is-purchase-1-owner" target="id-as-is-purchase-1-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-as-is-purchase-2-Triggering-line" relationshipRef="id-as-is-purchase-2-Triggering" xsi:type="Relationship" source="id-as-is-purchase-1-step" target="id-as-is-purchase-2-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-as-is-purchase-2-Assignment-line" relationshipRef="id-as-is-purchase-2-Assignment" xsi:type="Relationship" source="id-as-is-purchase-2-owner" target="id-as-is-purchase-2-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-as-is-purchase-3-Triggering-line" relationshipRef="id-as-is-purchase-3-Triggering" xsi:type="Relationship" source="id-as-is-purchase-2-step" target="id-as-is-purchase-3-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-as-is-purchase-3-Assignment-line" relationshipRef="id-as-is-purchase-3-Assignment" xsi:type="Relationship" source="id-as-is-purchase-3-owner" target="id-as-is-purchase-3-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-as-is-purchase-4-Triggering-line" relationshipRef="id-as-is-purchase-4-Triggering" xsi:type="Relationship" source="id-as-is-purchase-3-step" target="id-as-is-purchase-4-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-as-is-purchase-4-Assignment-line" relationshipRef="id-as-is-purchase-4-Assignment" xsi:type="Relationship" source="id-as-is-purchase-4-owner" target="id-as-is-purchase-4-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-as-is-purchase-5-Triggering-line" relationshipRef="id-as-is-purchase-5-Triggering" xsi:type="Relationship" source="id-as-is-purchase-4-step" target="id-as-is-purchase-5-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-as-is-purchase-5-Assignment-line" relationshipRef="id-as-is-purchase-5-Assignment" xsi:type="Relationship" source="id-as-is-purchase-5-owner" target="id-as-is-purchase-5-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-as-is-refund-1-Assignment-line" relationshipRef="id-as-is-refund-1-Assignment" xsi:type="Relationship" source="id-as-is-refund-1-owner" target="id-as-is-refund-1-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-as-is-refund-2-Triggering-line" relationshipRef="id-as-is-refund-2-Triggering" xsi:type="Relationship" source="id-as-is-refund-1-step" target="id-as-is-refund-2-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-as-is-refund-2-Assignment-line" relationshipRef="id-as-is-refund-2-Assignment" xsi:type="Relationship" source="id-as-is-refund-2-owner" target="id-as-is-refund-2-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-as-is-refund-3-Triggering-line" relationshipRef="id-as-is-refund-3-Triggering" xsi:type="Relationship" source="id-as-is-refund-2-step" target="id-as-is-refund-3-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-as-is-refund-3-Assignment-line" relationshipRef="id-as-is-refund-3-Assignment" xsi:type="Relationship" source="id-as-is-refund-3-owner" target="id-as-is-refund-3-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-as-is-refund-4-Triggering-line" relationshipRef="id-as-is-refund-4-Triggering" xsi:type="Relationship" source="id-as-is-refund-3-step" target="id-as-is-refund-4-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-as-is-refund-4-Assignment-line" relationshipRef="id-as-is-refund-4-Assignment" xsi:type="Relationship" source="id-as-is-refund-4-owner" target="id-as-is-refund-4-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-as-is-refund-5-Triggering-line" relationshipRef="id-as-is-refund-5-Triggering" xsi:type="Relationship" source="id-as-is-refund-4-step" target="id-as-is-refund-5-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-as-is-refund-5-Assignment-line" relationshipRef="id-as-is-refund-5-Assignment" xsi:type="Relationship" source="id-as-is-refund-5-owner" target="id-as-is-refund-5-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
       </view>
       <view identifier="id-to-be" xsi:type="Diagram">
         <name xml:lang="en">03 - Target business processes</name>
         <documentation xml:lang="en">Top row: ticket purchase. Bottom row: refund. Each role owns the step below it. Read successful cases left to right. The refund example exceeds €500 and receives approval. Smaller refunds skip review.</documentation>
-        <node identifier="id-to-be-purchase-1-owner" elementRef="id-role-sales" xsi:type="Element" x="30" y="20" w="188" h="42"/>
-        <node identifier="id-to-be-purchase-1-step" elementRef="id-to-be-purchase-1" xsi:type="Element" x="30" y="103" w="188" h="72"/>
-        <node identifier="id-to-be-purchase-2-owner" elementRef="id-role-sales" xsi:type="Element" x="261" y="20" w="188" h="42"/>
-        <node identifier="id-to-be-purchase-2-step" elementRef="id-to-be-purchase-2" xsi:type="Element" x="261" y="103" w="188" h="72"/>
-        <node identifier="id-to-be-purchase-3-owner" elementRef="id-role-finance" xsi:type="Element" x="492" y="20" w="188" h="42"/>
-        <node identifier="id-to-be-purchase-3-step" elementRef="id-to-be-purchase-3" xsi:type="Element" x="492" y="103" w="188" h="72"/>
-        <node identifier="id-to-be-purchase-4-owner" elementRef="id-role-finance" xsi:type="Element" x="723" y="20" w="188" h="42"/>
-        <node identifier="id-to-be-purchase-4-step" elementRef="id-to-be-purchase-4" xsi:type="Element" x="723" y="103" w="188" h="72"/>
-        <node identifier="id-to-be-purchase-5-owner" elementRef="id-role-sales" xsi:type="Element" x="954" y="20" w="188" h="42"/>
-        <node identifier="id-to-be-purchase-5-step" elementRef="id-to-be-purchase-5" xsi:type="Element" x="954" y="103" w="188" h="72"/>
-        <node identifier="id-to-be-refund-1-owner" elementRef="id-role-sales" xsi:type="Element" x="30" y="245" w="188" h="42"/>
-        <node identifier="id-to-be-refund-1-step" elementRef="id-to-be-refund-1" xsi:type="Element" x="30" y="328" w="188" h="72"/>
-        <node identifier="id-to-be-refund-2-owner" elementRef="id-role-finance" xsi:type="Element" x="261" y="245" w="188" h="42"/>
-        <node identifier="id-to-be-refund-2-step" elementRef="id-to-be-refund-2" xsi:type="Element" x="261" y="328" w="188" h="72"/>
-        <node identifier="id-to-be-refund-3-owner" elementRef="id-role-sales" xsi:type="Element" x="492" y="245" w="188" h="42"/>
-        <node identifier="id-to-be-refund-3-step" elementRef="id-to-be-refund-3" xsi:type="Element" x="492" y="328" w="188" h="72"/>
-        <node identifier="id-to-be-refund-4-owner" elementRef="id-role-finance" xsi:type="Element" x="723" y="245" w="188" h="42"/>
-        <node identifier="id-to-be-refund-4-step" elementRef="id-to-be-refund-4" xsi:type="Element" x="723" y="328" w="188" h="72"/>
-        <node identifier="id-to-be-refund-5-owner" elementRef="id-role-sales" xsi:type="Element" x="954" y="245" w="188" h="42"/>
-        <node identifier="id-to-be-refund-5-step" elementRef="id-to-be-refund-5" xsi:type="Element" x="954" y="328" w="188" h="72"/>
-        <connection identifier="id-to-be-purchase-1-Assignment-line" relationshipRef="id-to-be-purchase-1-Assignment" source="id-to-be-purchase-1-owner" target="id-to-be-purchase-1-step" xsi:type="Relationship"/>
-        <connection identifier="id-to-be-purchase-2-Assignment-line" relationshipRef="id-to-be-purchase-2-Assignment" source="id-to-be-purchase-2-owner" target="id-to-be-purchase-2-step" xsi:type="Relationship"/>
-        <connection identifier="id-to-be-purchase-2-Triggering-line" relationshipRef="id-to-be-purchase-2-Triggering" source="id-to-be-purchase-1-step" target="id-to-be-purchase-2-step" xsi:type="Relationship"/>
-        <connection identifier="id-to-be-purchase-3-Assignment-line" relationshipRef="id-to-be-purchase-3-Assignment" source="id-to-be-purchase-3-owner" target="id-to-be-purchase-3-step" xsi:type="Relationship"/>
-        <connection identifier="id-to-be-purchase-3-Triggering-line" relationshipRef="id-to-be-purchase-3-Triggering" source="id-to-be-purchase-2-step" target="id-to-be-purchase-3-step" xsi:type="Relationship"/>
-        <connection identifier="id-to-be-purchase-4-Assignment-line" relationshipRef="id-to-be-purchase-4-Assignment" source="id-to-be-purchase-4-owner" target="id-to-be-purchase-4-step" xsi:type="Relationship"/>
-        <connection identifier="id-to-be-purchase-4-Triggering-line" relationshipRef="id-to-be-purchase-4-Triggering" source="id-to-be-purchase-3-step" target="id-to-be-purchase-4-step" xsi:type="Relationship"/>
-        <connection identifier="id-to-be-purchase-5-Assignment-line" relationshipRef="id-to-be-purchase-5-Assignment" source="id-to-be-purchase-5-owner" target="id-to-be-purchase-5-step" xsi:type="Relationship"/>
-        <connection identifier="id-to-be-purchase-5-Triggering-line" relationshipRef="id-to-be-purchase-5-Triggering" source="id-to-be-purchase-4-step" target="id-to-be-purchase-5-step" xsi:type="Relationship"/>
-        <connection identifier="id-to-be-refund-1-Assignment-line" relationshipRef="id-to-be-refund-1-Assignment" source="id-to-be-refund-1-owner" target="id-to-be-refund-1-step" xsi:type="Relationship"/>
-        <connection identifier="id-to-be-refund-2-Assignment-line" relationshipRef="id-to-be-refund-2-Assignment" source="id-to-be-refund-2-owner" target="id-to-be-refund-2-step" xsi:type="Relationship"/>
-        <connection identifier="id-to-be-refund-2-Triggering-line" relationshipRef="id-to-be-refund-2-Triggering" source="id-to-be-refund-1-step" target="id-to-be-refund-2-step" xsi:type="Relationship"/>
-        <connection identifier="id-to-be-refund-3-Assignment-line" relationshipRef="id-to-be-refund-3-Assignment" source="id-to-be-refund-3-owner" target="id-to-be-refund-3-step" xsi:type="Relationship"/>
-        <connection identifier="id-to-be-refund-3-Triggering-line" relationshipRef="id-to-be-refund-3-Triggering" source="id-to-be-refund-2-step" target="id-to-be-refund-3-step" xsi:type="Relationship"/>
-        <connection identifier="id-to-be-refund-4-Assignment-line" relationshipRef="id-to-be-refund-4-Assignment" source="id-to-be-refund-4-owner" target="id-to-be-refund-4-step" xsi:type="Relationship"/>
-        <connection identifier="id-to-be-refund-4-Triggering-line" relationshipRef="id-to-be-refund-4-Triggering" source="id-to-be-refund-3-step" target="id-to-be-refund-4-step" xsi:type="Relationship"/>
-        <connection identifier="id-to-be-refund-5-Assignment-line" relationshipRef="id-to-be-refund-5-Assignment" source="id-to-be-refund-5-owner" target="id-to-be-refund-5-step" xsi:type="Relationship"/>
-        <connection identifier="id-to-be-refund-5-Triggering-line" relationshipRef="id-to-be-refund-5-Triggering" source="id-to-be-refund-4-step" target="id-to-be-refund-5-step" xsi:type="Relationship"/>
+        <node identifier="id-to-be-purchase-1-owner" elementRef="id-role-sales" xsi:type="Element" x="30" y="20" w="188" h="42">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-to-be-purchase-1-step" elementRef="id-to-be-purchase-1" xsi:type="Element" x="30" y="103" w="188" h="72">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-to-be-purchase-2-owner" elementRef="id-role-sales" xsi:type="Element" x="261" y="20" w="188" h="42">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-to-be-purchase-2-step" elementRef="id-to-be-purchase-2" xsi:type="Element" x="261" y="103" w="188" h="72">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-to-be-purchase-3-owner" elementRef="id-role-finance" xsi:type="Element" x="492" y="20" w="188" h="42">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-to-be-purchase-3-step" elementRef="id-to-be-purchase-3" xsi:type="Element" x="492" y="103" w="188" h="72">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-to-be-purchase-4-owner" elementRef="id-role-finance" xsi:type="Element" x="723" y="20" w="188" h="42">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-to-be-purchase-4-step" elementRef="id-to-be-purchase-4" xsi:type="Element" x="723" y="103" w="188" h="72">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-to-be-purchase-5-owner" elementRef="id-role-sales" xsi:type="Element" x="954" y="20" w="188" h="42">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-to-be-purchase-5-step" elementRef="id-to-be-purchase-5" xsi:type="Element" x="954" y="103" w="188" h="72">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-to-be-refund-1-owner" elementRef="id-role-sales" xsi:type="Element" x="30" y="245" w="188" h="42">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-to-be-refund-1-step" elementRef="id-to-be-refund-1" xsi:type="Element" x="30" y="328" w="188" h="72">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-to-be-refund-2-owner" elementRef="id-role-finance" xsi:type="Element" x="261" y="245" w="188" h="42">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-to-be-refund-2-step" elementRef="id-to-be-refund-2" xsi:type="Element" x="261" y="328" w="188" h="72">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-to-be-refund-3-owner" elementRef="id-role-sales" xsi:type="Element" x="492" y="245" w="188" h="42">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-to-be-refund-3-step" elementRef="id-to-be-refund-3" xsi:type="Element" x="492" y="328" w="188" h="72">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-to-be-refund-4-owner" elementRef="id-role-finance" xsi:type="Element" x="723" y="245" w="188" h="42">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-to-be-refund-4-step" elementRef="id-to-be-refund-4" xsi:type="Element" x="723" y="328" w="188" h="72">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-to-be-refund-5-owner" elementRef="id-role-sales" xsi:type="Element" x="954" y="245" w="188" h="42">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-to-be-refund-5-step" elementRef="id-to-be-refund-5" xsi:type="Element" x="954" y="328" w="188" h="72">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <connection identifier="id-to-be-purchase-1-Assignment-line" relationshipRef="id-to-be-purchase-1-Assignment" xsi:type="Relationship" source="id-to-be-purchase-1-owner" target="id-to-be-purchase-1-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-to-be-purchase-2-Triggering-line" relationshipRef="id-to-be-purchase-2-Triggering" xsi:type="Relationship" source="id-to-be-purchase-1-step" target="id-to-be-purchase-2-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-to-be-purchase-2-Assignment-line" relationshipRef="id-to-be-purchase-2-Assignment" xsi:type="Relationship" source="id-to-be-purchase-2-owner" target="id-to-be-purchase-2-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-to-be-purchase-3-Triggering-line" relationshipRef="id-to-be-purchase-3-Triggering" xsi:type="Relationship" source="id-to-be-purchase-2-step" target="id-to-be-purchase-3-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-to-be-purchase-3-Assignment-line" relationshipRef="id-to-be-purchase-3-Assignment" xsi:type="Relationship" source="id-to-be-purchase-3-owner" target="id-to-be-purchase-3-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-to-be-purchase-4-Triggering-line" relationshipRef="id-to-be-purchase-4-Triggering" xsi:type="Relationship" source="id-to-be-purchase-3-step" target="id-to-be-purchase-4-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-to-be-purchase-4-Assignment-line" relationshipRef="id-to-be-purchase-4-Assignment" xsi:type="Relationship" source="id-to-be-purchase-4-owner" target="id-to-be-purchase-4-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-to-be-purchase-5-Triggering-line" relationshipRef="id-to-be-purchase-5-Triggering" xsi:type="Relationship" source="id-to-be-purchase-4-step" target="id-to-be-purchase-5-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-to-be-purchase-5-Assignment-line" relationshipRef="id-to-be-purchase-5-Assignment" xsi:type="Relationship" source="id-to-be-purchase-5-owner" target="id-to-be-purchase-5-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-to-be-refund-1-Assignment-line" relationshipRef="id-to-be-refund-1-Assignment" xsi:type="Relationship" source="id-to-be-refund-1-owner" target="id-to-be-refund-1-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-to-be-refund-2-Triggering-line" relationshipRef="id-to-be-refund-2-Triggering" xsi:type="Relationship" source="id-to-be-refund-1-step" target="id-to-be-refund-2-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-to-be-refund-2-Assignment-line" relationshipRef="id-to-be-refund-2-Assignment" xsi:type="Relationship" source="id-to-be-refund-2-owner" target="id-to-be-refund-2-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-to-be-refund-3-Triggering-line" relationshipRef="id-to-be-refund-3-Triggering" xsi:type="Relationship" source="id-to-be-refund-2-step" target="id-to-be-refund-3-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-to-be-refund-3-Assignment-line" relationshipRef="id-to-be-refund-3-Assignment" xsi:type="Relationship" source="id-to-be-refund-3-owner" target="id-to-be-refund-3-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-to-be-refund-4-Triggering-line" relationshipRef="id-to-be-refund-4-Triggering" xsi:type="Relationship" source="id-to-be-refund-3-step" target="id-to-be-refund-4-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-to-be-refund-4-Assignment-line" relationshipRef="id-to-be-refund-4-Assignment" xsi:type="Relationship" source="id-to-be-refund-4-owner" target="id-to-be-refund-4-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-to-be-refund-5-Triggering-line" relationshipRef="id-to-be-refund-5-Triggering" xsi:type="Relationship" source="id-to-be-refund-4-step" target="id-to-be-refund-5-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-to-be-refund-5-Assignment-line" relationshipRef="id-to-be-refund-5-Assignment" xsi:type="Relationship" source="id-to-be-refund-5-owner" target="id-to-be-refund-5-step">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
       </view>
     </diagrams>
   </views>
