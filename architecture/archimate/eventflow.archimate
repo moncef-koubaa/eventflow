@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <archimate:model xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:archimate="http://www.archimatetool.com/archimate" name="EventFlow" id="id-eventflow" version="5.0.0">
-  <folder name="Strategy" id="id-a57d5c950be34271bc69ad7c7d0f3c6d" type="strategy"/>
-  <folder name="Business" id="id-99b898c5f10d438ba4719539a2e925d1" type="business">
+  <folder name="Strategy" id="id-7e70dc4c33d44decaea5c209ba72fdf0" type="strategy"/>
+  <folder name="Business" id="id-620009148c90421c829dae4563978ce3" type="business">
     <element xsi:type="archimate:BusinessRole" name="Sales" id="id-role-sales"/>
     <element xsi:type="archimate:BusinessRole" name="Finance" id="id-role-finance"/>
     <element xsi:type="archimate:BusinessProcess" name="Record reservation" id="id-as-is-purchase-1"/>
@@ -25,9 +25,29 @@
     <element xsi:type="archimate:BusinessProcess" name="Execute refund" id="id-to-be-refund-4"/>
     <element xsi:type="archimate:BusinessProcess" name="Mark refunded and cancel booking" id="id-to-be-refund-5"/>
   </folder>
-  <folder name="Application" id="id-3c027ecb9bcd4ab9b4cf238242148e59" type="application"/>
-  <folder name="Technology &amp; Physical" id="id-a5657793686e44c3b990b4a43e267fe5" type="technology"/>
-  <folder name="Motivation" id="id-d98ac7124bd74dc2bb47d8669b5c6c77" type="motivation">
+  <folder name="Application" id="id-e8cc1be199ab49de936b953f8efbf730" type="application">
+    <element xsi:type="archimate:DataObject" name="Customer record" id="id-record0"/>
+    <element xsi:type="archimate:ApplicationComponent" name="Customer spreadsheet tool" id="id-old0"/>
+    <element xsi:type="archimate:ApplicationComponent" name="Customer Service" id="id-svc0"/>
+    <element xsi:type="archimate:DataObject" name="Reservation record" id="id-record1"/>
+    <element xsi:type="archimate:ApplicationComponent" name="Reservation application" id="id-old1"/>
+    <element xsi:type="archimate:ApplicationComponent" name="Reservation Service" id="id-svc1"/>
+    <element xsi:type="archimate:DataObject" name="Ticket record" id="id-record2"/>
+    <element xsi:type="archimate:ApplicationComponent" name="Ticket application" id="id-old2"/>
+    <element xsi:type="archimate:ApplicationComponent" name="Ticket Service" id="id-svc2"/>
+    <element xsi:type="archimate:DataObject" name="Payment record" id="id-record3"/>
+    <element xsi:type="archimate:ApplicationComponent" name="Accounting software" id="id-old3"/>
+    <element xsi:type="archimate:ApplicationComponent" name="Payment Service" id="id-svc3"/>
+    <element xsi:type="archimate:DataObject" name="Refund record" id="id-record4"/>
+    <element xsi:type="archimate:ApplicationComponent" name="Refund application" id="id-old4"/>
+    <element xsi:type="archimate:ApplicationComponent" name="Refund Service" id="id-svc4"/>
+    <element xsi:type="archimate:ApplicationComponent" name="API Gateway" id="id-gateway"/>
+    <element xsi:type="archimate:ApplicationComponent" name="Workflow Engine" id="id-engine"/>
+    <element xsi:type="archimate:ApplicationComponent" name="Sales ESB" id="id-salesbus"/>
+    <element xsi:type="archimate:ApplicationComponent" name="Finance ESB" id="id-financebus"/>
+  </folder>
+  <folder name="Technology &amp; Physical" id="id-df4cf81556ef4453ac0cdf44d3cc75dc" type="technology"/>
+  <folder name="Motivation" id="id-3cd0ad7fd108434b99804774512b5bcc" type="motivation">
     <element xsi:type="archimate:Stakeholder" name="Management" id="id-management-stakeholder"/>
     <element xsi:type="archimate:Driver" name="Repeated handoffs between departments" id="id-management-driver"/>
     <element xsi:type="archimate:Goal" name="Reduce manual coordination" id="id-management-goal"/>
@@ -49,9 +69,9 @@
     <element xsi:type="archimate:Goal" name="Limit the impact of format changes" id="id-it-goal"/>
     <element xsi:type="archimate:Requirement" name="Convert local formats at each department’s integration boundary" id="id-it-requirement"/>
   </folder>
-  <folder name="Implementation &amp; Migration" id="id-804187c807aa4c38a844ce2bbebe6423" type="implementation_migration"/>
-  <folder name="Other" id="id-35fb98924c384c97b3e0ad3b68a584fc" type="other"/>
-  <folder name="Relations" id="id-0368049c4d7746a28396593a2f1637aa" type="relations">
+  <folder name="Implementation &amp; Migration" id="id-a8581566075a4ff0aef4b008827597d2" type="implementation_migration"/>
+  <folder name="Other" id="id-b07d713e99d247039917e20060fc2557" type="other"/>
+  <folder name="Relations" id="id-a1d437b87ca247389636e8de1a3039e4" type="relations">
     <element xsi:type="archimate:AssociationRelationship" id="id-management-association" source="id-management-stakeholder" target="id-management-driver"/>
     <element xsi:type="archimate:InfluenceRelationship" id="id-management-influence" source="id-management-driver" target="id-management-goal"/>
     <element xsi:type="archimate:RealizationRelationship" id="id-management-realization" source="id-management-requirement" target="id-management-goal"/>
@@ -103,247 +123,377 @@
     <element xsi:type="archimate:TriggeringRelationship" id="id-to-be-refund-4-Triggering" source="id-to-be-refund-3" target="id-to-be-refund-4"/>
     <element xsi:type="archimate:AssignmentRelationship" id="id-to-be-refund-5-Assignment" source="id-role-sales" target="id-to-be-refund-5"/>
     <element xsi:type="archimate:TriggeringRelationship" id="id-to-be-refund-5-Triggering" source="id-to-be-refund-4" target="id-to-be-refund-5"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-app-current-old0-to-role-sales" source="id-old0" target="id-role-sales"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-app-current-old0-to-record0" source="id-old0" target="id-record0" accessType="3"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-app-current-old1-to-role-sales" source="id-old1" target="id-role-sales"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-app-current-old1-to-record1" source="id-old1" target="id-record1" accessType="3"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-app-current-old2-to-role-sales" source="id-old2" target="id-role-sales"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-app-current-old2-to-record2" source="id-old2" target="id-record2" accessType="3"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-app-current-old3-to-role-finance" source="id-old3" target="id-role-finance"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-app-current-old3-to-record3" source="id-old3" target="id-record3" accessType="3"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-app-current-old4-to-role-finance" source="id-old4" target="id-role-finance"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-app-current-old4-to-record4" source="id-old4" target="id-record4" accessType="3"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-app-target-engine-to-gateway" source="id-engine" target="id-gateway"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-app-target-salesbus-to-engine" source="id-salesbus" target="id-engine"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-app-target-financebus-to-engine" source="id-financebus" target="id-engine"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-app-target-svc0-to-salesbus" source="id-svc0" target="id-salesbus"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-app-target-svc0-to-record0" source="id-svc0" target="id-record0" accessType="3"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-app-target-svc1-to-salesbus" source="id-svc1" target="id-salesbus"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-app-target-svc1-to-record1" source="id-svc1" target="id-record1" accessType="3"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-app-target-svc2-to-salesbus" source="id-svc2" target="id-salesbus"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-app-target-svc2-to-record2" source="id-svc2" target="id-record2" accessType="3"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-app-target-svc3-to-financebus" source="id-svc3" target="id-financebus"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-app-target-svc3-to-record3" source="id-svc3" target="id-record3" accessType="3"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-app-target-svc4-to-financebus" source="id-svc4" target="id-financebus"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-app-target-svc4-to-record4" source="id-svc4" target="id-record4" accessType="3"/>
   </folder>
-  <folder name="Views" id="id-150917964908468298c8a39807463219" type="diagrams">
+  <folder name="Views" id="id-6ff15c9f96a7484da5040c144bc1e49c" type="diagrams">
     <element xsi:type="archimate:ArchimateDiagramModel" name="01 - Motivation" id="id-motivation">
-      <child xsi:type="archimate:DiagramObject" id="id-management-stakeholder-node" archimateElement="id-management-stakeholder">
+      <child xsi:type="archimate:DiagramObject" id="id-management-stakeholder-node" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ccccff" archimateElement="id-management-stakeholder">
         <bounds x="20" y="20" width="165" height="84"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-management-association-line" source="id-management-stakeholder-node" target="id-management-driver-node" archimateRelationship="id-management-association"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-management-association-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-management-stakeholder-node" target="id-management-driver-node" archimateRelationship="id-management-association"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-management-driver-node" targetConnections="id-management-association-line" archimateElement="id-management-driver">
+      <child xsi:type="archimate:DiagramObject" id="id-management-driver-node" targetConnections="id-management-association-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ccccff" archimateElement="id-management-driver">
         <bounds x="238" y="20" width="220" height="84"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-management-influence-line" source="id-management-driver-node" target="id-management-goal-node" archimateRelationship="id-management-influence"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-management-influence-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-management-driver-node" target="id-management-goal-node" archimateRelationship="id-management-influence"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-management-goal-node" targetConnections="id-management-influence-line id-management-realization-line" archimateElement="id-management-goal">
+      <child xsi:type="archimate:DiagramObject" id="id-management-goal-node" targetConnections="id-management-influence-line id-management-realization-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ccccff" archimateElement="id-management-goal">
         <bounds x="510" y="20" width="222" height="84"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-management-requirement-node" archimateElement="id-management-requirement">
+      <child xsi:type="archimate:DiagramObject" id="id-management-requirement-node" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ccccff" archimateElement="id-management-requirement">
         <bounds x="785" y="20" width="265" height="84"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-management-realization-line" source="id-management-requirement-node" target="id-management-goal-node" archimateRelationship="id-management-realization"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-management-realization-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-management-requirement-node" target="id-management-goal-node" archimateRelationship="id-management-realization"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-sales-stakeholder-node" archimateElement="id-sales-stakeholder">
+      <child xsi:type="archimate:DiagramObject" id="id-sales-stakeholder-node" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ccccff" archimateElement="id-sales-stakeholder">
         <bounds x="20" y="135" width="165" height="84"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-sales-association-line" source="id-sales-stakeholder-node" target="id-sales-driver-node" archimateRelationship="id-sales-association"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-sales-association-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-sales-stakeholder-node" target="id-sales-driver-node" archimateRelationship="id-sales-association"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-sales-driver-node" targetConnections="id-sales-association-line" archimateElement="id-sales-driver">
+      <child xsi:type="archimate:DiagramObject" id="id-sales-driver-node" targetConnections="id-sales-association-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ccccff" archimateElement="id-sales-driver">
         <bounds x="238" y="135" width="220" height="84"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-sales-influence-line" source="id-sales-driver-node" target="id-sales-goal-node" archimateRelationship="id-sales-influence"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-sales-influence-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-sales-driver-node" target="id-sales-goal-node" archimateRelationship="id-sales-influence"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-sales-goal-node" targetConnections="id-sales-influence-line id-sales-realization-line" archimateElement="id-sales-goal">
+      <child xsi:type="archimate:DiagramObject" id="id-sales-goal-node" targetConnections="id-sales-influence-line id-sales-realization-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ccccff" archimateElement="id-sales-goal">
         <bounds x="510" y="135" width="222" height="84"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-sales-requirement-node" archimateElement="id-sales-requirement">
+      <child xsi:type="archimate:DiagramObject" id="id-sales-requirement-node" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ccccff" archimateElement="id-sales-requirement">
         <bounds x="785" y="135" width="265" height="84"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-sales-realization-line" source="id-sales-requirement-node" target="id-sales-goal-node" archimateRelationship="id-sales-realization"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-sales-realization-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-sales-requirement-node" target="id-sales-goal-node" archimateRelationship="id-sales-realization"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-finance-stakeholder-node" archimateElement="id-finance-stakeholder">
+      <child xsi:type="archimate:DiagramObject" id="id-finance-stakeholder-node" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ccccff" archimateElement="id-finance-stakeholder">
         <bounds x="20" y="250" width="165" height="84"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-finance-association-line" source="id-finance-stakeholder-node" target="id-finance-driver-node" archimateRelationship="id-finance-association"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-finance-association-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-finance-stakeholder-node" target="id-finance-driver-node" archimateRelationship="id-finance-association"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-finance-driver-node" targetConnections="id-finance-association-line" archimateElement="id-finance-driver">
+      <child xsi:type="archimate:DiagramObject" id="id-finance-driver-node" targetConnections="id-finance-association-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ccccff" archimateElement="id-finance-driver">
         <bounds x="238" y="250" width="220" height="84"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-finance-influence-line" source="id-finance-driver-node" target="id-finance-goal-node" archimateRelationship="id-finance-influence"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-finance-influence-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-finance-driver-node" target="id-finance-goal-node" archimateRelationship="id-finance-influence"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-finance-goal-node" targetConnections="id-finance-influence-line id-finance-realization-line" archimateElement="id-finance-goal">
+      <child xsi:type="archimate:DiagramObject" id="id-finance-goal-node" targetConnections="id-finance-influence-line id-finance-realization-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ccccff" archimateElement="id-finance-goal">
         <bounds x="510" y="250" width="222" height="84"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-finance-requirement-node" archimateElement="id-finance-requirement">
+      <child xsi:type="archimate:DiagramObject" id="id-finance-requirement-node" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ccccff" archimateElement="id-finance-requirement">
         <bounds x="785" y="250" width="265" height="84"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-finance-realization-line" source="id-finance-requirement-node" target="id-finance-goal-node" archimateRelationship="id-finance-realization"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-finance-realization-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-finance-requirement-node" target="id-finance-goal-node" archimateRelationship="id-finance-realization"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-customers-stakeholder-node" archimateElement="id-customers-stakeholder">
+      <child xsi:type="archimate:DiagramObject" id="id-customers-stakeholder-node" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ccccff" archimateElement="id-customers-stakeholder">
         <bounds x="20" y="365" width="165" height="84"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-customers-association-line" source="id-customers-stakeholder-node" target="id-customers-driver-node" archimateRelationship="id-customers-association"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-customers-association-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-customers-stakeholder-node" target="id-customers-driver-node" archimateRelationship="id-customers-association"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-customers-driver-node" targetConnections="id-customers-association-line" archimateElement="id-customers-driver">
+      <child xsi:type="archimate:DiagramObject" id="id-customers-driver-node" targetConnections="id-customers-association-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ccccff" archimateElement="id-customers-driver">
         <bounds x="238" y="365" width="220" height="84"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-customers-influence-line" source="id-customers-driver-node" target="id-customers-goal-node" archimateRelationship="id-customers-influence"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-customers-influence-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-customers-driver-node" target="id-customers-goal-node" archimateRelationship="id-customers-influence"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-customers-goal-node" targetConnections="id-customers-influence-line id-customers-realization-line" archimateElement="id-customers-goal">
+      <child xsi:type="archimate:DiagramObject" id="id-customers-goal-node" targetConnections="id-customers-influence-line id-customers-realization-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ccccff" archimateElement="id-customers-goal">
         <bounds x="510" y="365" width="222" height="84"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-customers-requirement-node" archimateElement="id-customers-requirement">
+      <child xsi:type="archimate:DiagramObject" id="id-customers-requirement-node" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ccccff" archimateElement="id-customers-requirement">
         <bounds x="785" y="365" width="265" height="84"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-customers-realization-line" source="id-customers-requirement-node" target="id-customers-goal-node" archimateRelationship="id-customers-realization"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-customers-realization-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-customers-requirement-node" target="id-customers-goal-node" archimateRelationship="id-customers-realization"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-it-stakeholder-node" archimateElement="id-it-stakeholder">
+      <child xsi:type="archimate:DiagramObject" id="id-it-stakeholder-node" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ccccff" archimateElement="id-it-stakeholder">
         <bounds x="20" y="480" width="165" height="84"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-it-association-line" source="id-it-stakeholder-node" target="id-it-driver-node" archimateRelationship="id-it-association"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-it-association-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-it-stakeholder-node" target="id-it-driver-node" archimateRelationship="id-it-association"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-it-driver-node" targetConnections="id-it-association-line" archimateElement="id-it-driver">
+      <child xsi:type="archimate:DiagramObject" id="id-it-driver-node" targetConnections="id-it-association-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ccccff" archimateElement="id-it-driver">
         <bounds x="238" y="480" width="220" height="84"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-it-influence-line" source="id-it-driver-node" target="id-it-goal-node" archimateRelationship="id-it-influence"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-it-influence-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-it-driver-node" target="id-it-goal-node" archimateRelationship="id-it-influence"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-it-goal-node" targetConnections="id-it-influence-line id-it-realization-line" archimateElement="id-it-goal">
+      <child xsi:type="archimate:DiagramObject" id="id-it-goal-node" targetConnections="id-it-influence-line id-it-realization-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ccccff" archimateElement="id-it-goal">
         <bounds x="510" y="480" width="222" height="84"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-it-requirement-node" archimateElement="id-it-requirement">
+      <child xsi:type="archimate:DiagramObject" id="id-it-requirement-node" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ccccff" archimateElement="id-it-requirement">
         <bounds x="785" y="480" width="265" height="84"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-it-realization-line" source="id-it-requirement-node" target="id-it-goal-node" archimateRelationship="id-it-realization"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-it-realization-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-it-requirement-node" target="id-it-goal-node" archimateRelationship="id-it-realization"/>
       </child>
       <documentation>Read each row from stakeholder to driver to goal. The requirement on the right realizes the goal. The €500 threshold is a proposed business rule for this demonstration.</documentation>
     </element>
     <element xsi:type="archimate:ArchimateDiagramModel" name="02 - Current business processes" id="id-as-is">
-      <child xsi:type="archimate:DiagramObject" id="id-as-is-purchase-1-owner" archimateElement="id-role-sales">
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-purchase-1-owner" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-role-sales">
         <bounds x="30" y="20" width="188" height="42"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-purchase-1-Assignment-line" source="id-as-is-purchase-1-owner" target="id-as-is-purchase-1-step" archimateRelationship="id-as-is-purchase-1-Assignment"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-purchase-1-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-as-is-purchase-1-owner" target="id-as-is-purchase-1-step" archimateRelationship="id-as-is-purchase-1-Assignment"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-as-is-purchase-1-step" targetConnections="id-as-is-purchase-1-Assignment-line" archimateElement="id-as-is-purchase-1">
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-purchase-1-step" targetConnections="id-as-is-purchase-1-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-as-is-purchase-1">
         <bounds x="30" y="103" width="188" height="72"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-purchase-2-Triggering-line" source="id-as-is-purchase-1-step" target="id-as-is-purchase-2-step" archimateRelationship="id-as-is-purchase-2-Triggering"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-purchase-2-Triggering-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-as-is-purchase-1-step" target="id-as-is-purchase-2-step" archimateRelationship="id-as-is-purchase-2-Triggering"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-as-is-purchase-2-owner" archimateElement="id-role-sales">
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-purchase-2-owner" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-role-sales">
         <bounds x="261" y="20" width="188" height="42"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-purchase-2-Assignment-line" source="id-as-is-purchase-2-owner" target="id-as-is-purchase-2-step" archimateRelationship="id-as-is-purchase-2-Assignment"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-purchase-2-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-as-is-purchase-2-owner" target="id-as-is-purchase-2-step" archimateRelationship="id-as-is-purchase-2-Assignment"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-as-is-purchase-2-step" targetConnections="id-as-is-purchase-2-Assignment-line id-as-is-purchase-2-Triggering-line" archimateElement="id-as-is-purchase-2">
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-purchase-2-step" targetConnections="id-as-is-purchase-2-Triggering-line id-as-is-purchase-2-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-as-is-purchase-2">
         <bounds x="261" y="103" width="188" height="72"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-purchase-3-Triggering-line" source="id-as-is-purchase-2-step" target="id-as-is-purchase-3-step" archimateRelationship="id-as-is-purchase-3-Triggering"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-purchase-3-Triggering-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-as-is-purchase-2-step" target="id-as-is-purchase-3-step" archimateRelationship="id-as-is-purchase-3-Triggering"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-as-is-purchase-3-owner" archimateElement="id-role-finance">
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-purchase-3-owner" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-role-finance">
         <bounds x="492" y="20" width="188" height="42"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-purchase-3-Assignment-line" source="id-as-is-purchase-3-owner" target="id-as-is-purchase-3-step" archimateRelationship="id-as-is-purchase-3-Assignment"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-purchase-3-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-as-is-purchase-3-owner" target="id-as-is-purchase-3-step" archimateRelationship="id-as-is-purchase-3-Assignment"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-as-is-purchase-3-step" targetConnections="id-as-is-purchase-3-Assignment-line id-as-is-purchase-3-Triggering-line" archimateElement="id-as-is-purchase-3">
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-purchase-3-step" targetConnections="id-as-is-purchase-3-Triggering-line id-as-is-purchase-3-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-as-is-purchase-3">
         <bounds x="492" y="103" width="188" height="72"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-purchase-4-Triggering-line" source="id-as-is-purchase-3-step" target="id-as-is-purchase-4-step" archimateRelationship="id-as-is-purchase-4-Triggering"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-purchase-4-Triggering-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-as-is-purchase-3-step" target="id-as-is-purchase-4-step" archimateRelationship="id-as-is-purchase-4-Triggering"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-as-is-purchase-4-owner" archimateElement="id-role-finance">
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-purchase-4-owner" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-role-finance">
         <bounds x="723" y="20" width="188" height="42"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-purchase-4-Assignment-line" source="id-as-is-purchase-4-owner" target="id-as-is-purchase-4-step" archimateRelationship="id-as-is-purchase-4-Assignment"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-purchase-4-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-as-is-purchase-4-owner" target="id-as-is-purchase-4-step" archimateRelationship="id-as-is-purchase-4-Assignment"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-as-is-purchase-4-step" targetConnections="id-as-is-purchase-4-Assignment-line id-as-is-purchase-4-Triggering-line" archimateElement="id-as-is-purchase-4">
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-purchase-4-step" targetConnections="id-as-is-purchase-4-Triggering-line id-as-is-purchase-4-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-as-is-purchase-4">
         <bounds x="723" y="103" width="188" height="72"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-purchase-5-Triggering-line" source="id-as-is-purchase-4-step" target="id-as-is-purchase-5-step" archimateRelationship="id-as-is-purchase-5-Triggering"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-purchase-5-Triggering-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-as-is-purchase-4-step" target="id-as-is-purchase-5-step" archimateRelationship="id-as-is-purchase-5-Triggering"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-as-is-purchase-5-owner" archimateElement="id-role-sales">
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-purchase-5-owner" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-role-sales">
         <bounds x="954" y="20" width="188" height="42"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-purchase-5-Assignment-line" source="id-as-is-purchase-5-owner" target="id-as-is-purchase-5-step" archimateRelationship="id-as-is-purchase-5-Assignment"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-purchase-5-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-as-is-purchase-5-owner" target="id-as-is-purchase-5-step" archimateRelationship="id-as-is-purchase-5-Assignment"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-as-is-purchase-5-step" targetConnections="id-as-is-purchase-5-Assignment-line id-as-is-purchase-5-Triggering-line" archimateElement="id-as-is-purchase-5">
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-purchase-5-step" targetConnections="id-as-is-purchase-5-Triggering-line id-as-is-purchase-5-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-as-is-purchase-5">
         <bounds x="954" y="103" width="188" height="72"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-as-is-refund-1-owner" archimateElement="id-role-sales">
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-refund-1-owner" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-role-sales">
         <bounds x="30" y="245" width="188" height="42"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-refund-1-Assignment-line" source="id-as-is-refund-1-owner" target="id-as-is-refund-1-step" archimateRelationship="id-as-is-refund-1-Assignment"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-refund-1-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-as-is-refund-1-owner" target="id-as-is-refund-1-step" archimateRelationship="id-as-is-refund-1-Assignment"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-as-is-refund-1-step" targetConnections="id-as-is-refund-1-Assignment-line" archimateElement="id-as-is-refund-1">
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-refund-1-step" targetConnections="id-as-is-refund-1-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-as-is-refund-1">
         <bounds x="30" y="328" width="188" height="72"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-refund-2-Triggering-line" source="id-as-is-refund-1-step" target="id-as-is-refund-2-step" archimateRelationship="id-as-is-refund-2-Triggering"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-refund-2-Triggering-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-as-is-refund-1-step" target="id-as-is-refund-2-step" archimateRelationship="id-as-is-refund-2-Triggering"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-as-is-refund-2-owner" archimateElement="id-role-sales">
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-refund-2-owner" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-role-sales">
         <bounds x="261" y="245" width="188" height="42"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-refund-2-Assignment-line" source="id-as-is-refund-2-owner" target="id-as-is-refund-2-step" archimateRelationship="id-as-is-refund-2-Assignment"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-refund-2-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-as-is-refund-2-owner" target="id-as-is-refund-2-step" archimateRelationship="id-as-is-refund-2-Assignment"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-as-is-refund-2-step" targetConnections="id-as-is-refund-2-Assignment-line id-as-is-refund-2-Triggering-line" archimateElement="id-as-is-refund-2">
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-refund-2-step" targetConnections="id-as-is-refund-2-Triggering-line id-as-is-refund-2-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-as-is-refund-2">
         <bounds x="261" y="328" width="188" height="72"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-refund-3-Triggering-line" source="id-as-is-refund-2-step" target="id-as-is-refund-3-step" archimateRelationship="id-as-is-refund-3-Triggering"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-refund-3-Triggering-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-as-is-refund-2-step" target="id-as-is-refund-3-step" archimateRelationship="id-as-is-refund-3-Triggering"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-as-is-refund-3-owner" archimateElement="id-role-finance">
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-refund-3-owner" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-role-finance">
         <bounds x="492" y="245" width="188" height="42"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-refund-3-Assignment-line" source="id-as-is-refund-3-owner" target="id-as-is-refund-3-step" archimateRelationship="id-as-is-refund-3-Assignment"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-refund-3-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-as-is-refund-3-owner" target="id-as-is-refund-3-step" archimateRelationship="id-as-is-refund-3-Assignment"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-as-is-refund-3-step" targetConnections="id-as-is-refund-3-Assignment-line id-as-is-refund-3-Triggering-line" archimateElement="id-as-is-refund-3">
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-refund-3-step" targetConnections="id-as-is-refund-3-Triggering-line id-as-is-refund-3-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-as-is-refund-3">
         <bounds x="492" y="328" width="188" height="72"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-refund-4-Triggering-line" source="id-as-is-refund-3-step" target="id-as-is-refund-4-step" archimateRelationship="id-as-is-refund-4-Triggering"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-refund-4-Triggering-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-as-is-refund-3-step" target="id-as-is-refund-4-step" archimateRelationship="id-as-is-refund-4-Triggering"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-as-is-refund-4-owner" archimateElement="id-role-finance">
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-refund-4-owner" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-role-finance">
         <bounds x="723" y="245" width="188" height="42"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-refund-4-Assignment-line" source="id-as-is-refund-4-owner" target="id-as-is-refund-4-step" archimateRelationship="id-as-is-refund-4-Assignment"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-refund-4-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-as-is-refund-4-owner" target="id-as-is-refund-4-step" archimateRelationship="id-as-is-refund-4-Assignment"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-as-is-refund-4-step" targetConnections="id-as-is-refund-4-Assignment-line id-as-is-refund-4-Triggering-line" archimateElement="id-as-is-refund-4">
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-refund-4-step" targetConnections="id-as-is-refund-4-Triggering-line id-as-is-refund-4-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-as-is-refund-4">
         <bounds x="723" y="328" width="188" height="72"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-refund-5-Triggering-line" source="id-as-is-refund-4-step" target="id-as-is-refund-5-step" archimateRelationship="id-as-is-refund-5-Triggering"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-refund-5-Triggering-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-as-is-refund-4-step" target="id-as-is-refund-5-step" archimateRelationship="id-as-is-refund-5-Triggering"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-as-is-refund-5-owner" archimateElement="id-role-sales">
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-refund-5-owner" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-role-sales">
         <bounds x="954" y="245" width="188" height="42"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-refund-5-Assignment-line" source="id-as-is-refund-5-owner" target="id-as-is-refund-5-step" archimateRelationship="id-as-is-refund-5-Assignment"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-as-is-refund-5-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-as-is-refund-5-owner" target="id-as-is-refund-5-step" archimateRelationship="id-as-is-refund-5-Assignment"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-as-is-refund-5-step" targetConnections="id-as-is-refund-5-Assignment-line id-as-is-refund-5-Triggering-line" archimateElement="id-as-is-refund-5">
+      <child xsi:type="archimate:DiagramObject" id="id-as-is-refund-5-step" targetConnections="id-as-is-refund-5-Triggering-line id-as-is-refund-5-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-as-is-refund-5">
         <bounds x="954" y="328" width="188" height="72"/>
       </child>
       <documentation>Top row: ticket purchase. Bottom row: refund. Each role owns the step below it. Read successful cases left to right. Sales and Finance coordinate by email.</documentation>
     </element>
     <element xsi:type="archimate:ArchimateDiagramModel" name="03 - Target business processes" id="id-to-be">
-      <child xsi:type="archimate:DiagramObject" id="id-to-be-purchase-1-owner" archimateElement="id-role-sales">
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-purchase-1-owner" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-role-sales">
         <bounds x="30" y="20" width="188" height="42"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-purchase-1-Assignment-line" source="id-to-be-purchase-1-owner" target="id-to-be-purchase-1-step" archimateRelationship="id-to-be-purchase-1-Assignment"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-purchase-1-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-to-be-purchase-1-owner" target="id-to-be-purchase-1-step" archimateRelationship="id-to-be-purchase-1-Assignment"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-to-be-purchase-1-step" targetConnections="id-to-be-purchase-1-Assignment-line" archimateElement="id-to-be-purchase-1">
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-purchase-1-step" targetConnections="id-to-be-purchase-1-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-to-be-purchase-1">
         <bounds x="30" y="103" width="188" height="72"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-purchase-2-Triggering-line" source="id-to-be-purchase-1-step" target="id-to-be-purchase-2-step" archimateRelationship="id-to-be-purchase-2-Triggering"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-purchase-2-Triggering-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-to-be-purchase-1-step" target="id-to-be-purchase-2-step" archimateRelationship="id-to-be-purchase-2-Triggering"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-to-be-purchase-2-owner" archimateElement="id-role-sales">
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-purchase-2-owner" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-role-sales">
         <bounds x="261" y="20" width="188" height="42"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-purchase-2-Assignment-line" source="id-to-be-purchase-2-owner" target="id-to-be-purchase-2-step" archimateRelationship="id-to-be-purchase-2-Assignment"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-purchase-2-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-to-be-purchase-2-owner" target="id-to-be-purchase-2-step" archimateRelationship="id-to-be-purchase-2-Assignment"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-to-be-purchase-2-step" targetConnections="id-to-be-purchase-2-Assignment-line id-to-be-purchase-2-Triggering-line" archimateElement="id-to-be-purchase-2">
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-purchase-2-step" targetConnections="id-to-be-purchase-2-Triggering-line id-to-be-purchase-2-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-to-be-purchase-2">
         <bounds x="261" y="103" width="188" height="72"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-purchase-3-Triggering-line" source="id-to-be-purchase-2-step" target="id-to-be-purchase-3-step" archimateRelationship="id-to-be-purchase-3-Triggering"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-purchase-3-Triggering-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-to-be-purchase-2-step" target="id-to-be-purchase-3-step" archimateRelationship="id-to-be-purchase-3-Triggering"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-to-be-purchase-3-owner" archimateElement="id-role-finance">
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-purchase-3-owner" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-role-finance">
         <bounds x="492" y="20" width="188" height="42"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-purchase-3-Assignment-line" source="id-to-be-purchase-3-owner" target="id-to-be-purchase-3-step" archimateRelationship="id-to-be-purchase-3-Assignment"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-purchase-3-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-to-be-purchase-3-owner" target="id-to-be-purchase-3-step" archimateRelationship="id-to-be-purchase-3-Assignment"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-to-be-purchase-3-step" targetConnections="id-to-be-purchase-3-Assignment-line id-to-be-purchase-3-Triggering-line" archimateElement="id-to-be-purchase-3">
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-purchase-3-step" targetConnections="id-to-be-purchase-3-Triggering-line id-to-be-purchase-3-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-to-be-purchase-3">
         <bounds x="492" y="103" width="188" height="72"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-purchase-4-Triggering-line" source="id-to-be-purchase-3-step" target="id-to-be-purchase-4-step" archimateRelationship="id-to-be-purchase-4-Triggering"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-purchase-4-Triggering-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-to-be-purchase-3-step" target="id-to-be-purchase-4-step" archimateRelationship="id-to-be-purchase-4-Triggering"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-to-be-purchase-4-owner" archimateElement="id-role-finance">
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-purchase-4-owner" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-role-finance">
         <bounds x="723" y="20" width="188" height="42"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-purchase-4-Assignment-line" source="id-to-be-purchase-4-owner" target="id-to-be-purchase-4-step" archimateRelationship="id-to-be-purchase-4-Assignment"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-purchase-4-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-to-be-purchase-4-owner" target="id-to-be-purchase-4-step" archimateRelationship="id-to-be-purchase-4-Assignment"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-to-be-purchase-4-step" targetConnections="id-to-be-purchase-4-Assignment-line id-to-be-purchase-4-Triggering-line" archimateElement="id-to-be-purchase-4">
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-purchase-4-step" targetConnections="id-to-be-purchase-4-Triggering-line id-to-be-purchase-4-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-to-be-purchase-4">
         <bounds x="723" y="103" width="188" height="72"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-purchase-5-Triggering-line" source="id-to-be-purchase-4-step" target="id-to-be-purchase-5-step" archimateRelationship="id-to-be-purchase-5-Triggering"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-purchase-5-Triggering-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-to-be-purchase-4-step" target="id-to-be-purchase-5-step" archimateRelationship="id-to-be-purchase-5-Triggering"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-to-be-purchase-5-owner" archimateElement="id-role-sales">
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-purchase-5-owner" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-role-sales">
         <bounds x="954" y="20" width="188" height="42"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-purchase-5-Assignment-line" source="id-to-be-purchase-5-owner" target="id-to-be-purchase-5-step" archimateRelationship="id-to-be-purchase-5-Assignment"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-purchase-5-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-to-be-purchase-5-owner" target="id-to-be-purchase-5-step" archimateRelationship="id-to-be-purchase-5-Assignment"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-to-be-purchase-5-step" targetConnections="id-to-be-purchase-5-Assignment-line id-to-be-purchase-5-Triggering-line" archimateElement="id-to-be-purchase-5">
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-purchase-5-step" targetConnections="id-to-be-purchase-5-Triggering-line id-to-be-purchase-5-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-to-be-purchase-5">
         <bounds x="954" y="103" width="188" height="72"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-to-be-refund-1-owner" archimateElement="id-role-sales">
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-refund-1-owner" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-role-sales">
         <bounds x="30" y="245" width="188" height="42"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-refund-1-Assignment-line" source="id-to-be-refund-1-owner" target="id-to-be-refund-1-step" archimateRelationship="id-to-be-refund-1-Assignment"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-refund-1-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-to-be-refund-1-owner" target="id-to-be-refund-1-step" archimateRelationship="id-to-be-refund-1-Assignment"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-to-be-refund-1-step" targetConnections="id-to-be-refund-1-Assignment-line" archimateElement="id-to-be-refund-1">
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-refund-1-step" targetConnections="id-to-be-refund-1-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-to-be-refund-1">
         <bounds x="30" y="328" width="188" height="72"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-refund-2-Triggering-line" source="id-to-be-refund-1-step" target="id-to-be-refund-2-step" archimateRelationship="id-to-be-refund-2-Triggering"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-refund-2-Triggering-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-to-be-refund-1-step" target="id-to-be-refund-2-step" archimateRelationship="id-to-be-refund-2-Triggering"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-to-be-refund-2-owner" archimateElement="id-role-finance">
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-refund-2-owner" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-role-finance">
         <bounds x="261" y="245" width="188" height="42"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-refund-2-Assignment-line" source="id-to-be-refund-2-owner" target="id-to-be-refund-2-step" archimateRelationship="id-to-be-refund-2-Assignment"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-refund-2-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-to-be-refund-2-owner" target="id-to-be-refund-2-step" archimateRelationship="id-to-be-refund-2-Assignment"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-to-be-refund-2-step" targetConnections="id-to-be-refund-2-Assignment-line id-to-be-refund-2-Triggering-line" archimateElement="id-to-be-refund-2">
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-refund-2-step" targetConnections="id-to-be-refund-2-Triggering-line id-to-be-refund-2-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-to-be-refund-2">
         <bounds x="261" y="328" width="188" height="72"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-refund-3-Triggering-line" source="id-to-be-refund-2-step" target="id-to-be-refund-3-step" archimateRelationship="id-to-be-refund-3-Triggering"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-refund-3-Triggering-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-to-be-refund-2-step" target="id-to-be-refund-3-step" archimateRelationship="id-to-be-refund-3-Triggering"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-to-be-refund-3-owner" archimateElement="id-role-sales">
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-refund-3-owner" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-role-sales">
         <bounds x="492" y="245" width="188" height="42"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-refund-3-Assignment-line" source="id-to-be-refund-3-owner" target="id-to-be-refund-3-step" archimateRelationship="id-to-be-refund-3-Assignment"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-refund-3-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-to-be-refund-3-owner" target="id-to-be-refund-3-step" archimateRelationship="id-to-be-refund-3-Assignment"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-to-be-refund-3-step" targetConnections="id-to-be-refund-3-Assignment-line id-to-be-refund-3-Triggering-line" archimateElement="id-to-be-refund-3">
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-refund-3-step" targetConnections="id-to-be-refund-3-Triggering-line id-to-be-refund-3-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-to-be-refund-3">
         <bounds x="492" y="328" width="188" height="72"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-refund-4-Triggering-line" source="id-to-be-refund-3-step" target="id-to-be-refund-4-step" archimateRelationship="id-to-be-refund-4-Triggering"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-refund-4-Triggering-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-to-be-refund-3-step" target="id-to-be-refund-4-step" archimateRelationship="id-to-be-refund-4-Triggering"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-to-be-refund-4-owner" archimateElement="id-role-finance">
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-refund-4-owner" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-role-finance">
         <bounds x="723" y="245" width="188" height="42"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-refund-4-Assignment-line" source="id-to-be-refund-4-owner" target="id-to-be-refund-4-step" archimateRelationship="id-to-be-refund-4-Assignment"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-refund-4-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-to-be-refund-4-owner" target="id-to-be-refund-4-step" archimateRelationship="id-to-be-refund-4-Assignment"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-to-be-refund-4-step" targetConnections="id-to-be-refund-4-Assignment-line id-to-be-refund-4-Triggering-line" archimateElement="id-to-be-refund-4">
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-refund-4-step" targetConnections="id-to-be-refund-4-Triggering-line id-to-be-refund-4-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-to-be-refund-4">
         <bounds x="723" y="328" width="188" height="72"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-refund-5-Triggering-line" source="id-to-be-refund-4-step" target="id-to-be-refund-5-step" archimateRelationship="id-to-be-refund-5-Triggering"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-refund-5-Triggering-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-to-be-refund-4-step" target="id-to-be-refund-5-step" archimateRelationship="id-to-be-refund-5-Triggering"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-to-be-refund-5-owner" archimateElement="id-role-sales">
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-refund-5-owner" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-role-sales">
         <bounds x="954" y="245" width="188" height="42"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-refund-5-Assignment-line" source="id-to-be-refund-5-owner" target="id-to-be-refund-5-step" archimateRelationship="id-to-be-refund-5-Assignment"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-to-be-refund-5-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#000000" source="id-to-be-refund-5-owner" target="id-to-be-refund-5-step" archimateRelationship="id-to-be-refund-5-Assignment"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-to-be-refund-5-step" targetConnections="id-to-be-refund-5-Assignment-line id-to-be-refund-5-Triggering-line" archimateElement="id-to-be-refund-5">
+      <child xsi:type="archimate:DiagramObject" id="id-to-be-refund-5-step" targetConnections="id-to-be-refund-5-Triggering-line id-to-be-refund-5-Assignment-line" font="1|Sans|9.0|0|GTK|1|" fontColor="#000000" lineColor="#5c5c5c" fillColor="#ffffb5" archimateElement="id-to-be-refund-5">
         <bounds x="954" y="328" width="188" height="72"/>
       </child>
       <documentation>Top row: ticket purchase. Bottom row: refund. Each role owns the step below it. Read successful cases left to right. The refund example exceeds €500 and receives approval. Smaller refunds skip review.</documentation>
+    </element>
+    <element xsi:type="archimate:ArchimateDiagramModel" name="04 - Current applications and data" id="id-app-current">
+      <child xsi:type="archimate:DiagramObject" id="id-app-current-role-sales" targetConnections="id-app-current-old0-to-role-sales-line id-app-current-old1-to-role-sales-line id-app-current-old2-to-role-sales-line" archimateElement="id-role-sales">
+        <bounds x="245" y="20" width="190" height="66"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-app-current-role-finance" targetConnections="id-app-current-old3-to-role-finance-line id-app-current-old4-to-role-finance-line" archimateElement="id-role-finance">
+        <bounds x="835" y="20" width="190" height="66"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-app-current-old0" archimateElement="id-old0">
+        <bounds x="25" y="170" width="190" height="66"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-app-current-old0-to-role-sales-line" source="id-app-current-old0" target="id-app-current-role-sales" archimateRelationship="id-app-current-old0-to-role-sales"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-app-current-old0-to-record0-line" source="id-app-current-old0" target="id-app-current-record0" archimateRelationship="id-app-current-old0-to-record0"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-app-current-record0" targetConnections="id-app-current-old0-to-record0-line" archimateElement="id-record0">
+        <bounds x="25" y="302" width="190" height="66"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-app-current-old1" archimateElement="id-old1">
+        <bounds x="245" y="170" width="190" height="66"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-app-current-old1-to-role-sales-line" source="id-app-current-old1" target="id-app-current-role-sales" archimateRelationship="id-app-current-old1-to-role-sales"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-app-current-old1-to-record1-line" source="id-app-current-old1" target="id-app-current-record1" archimateRelationship="id-app-current-old1-to-record1"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-app-current-record1" targetConnections="id-app-current-old1-to-record1-line" archimateElement="id-record1">
+        <bounds x="245" y="302" width="190" height="66"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-app-current-old2" archimateElement="id-old2">
+        <bounds x="465" y="170" width="190" height="66"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-app-current-old2-to-role-sales-line" source="id-app-current-old2" target="id-app-current-role-sales" archimateRelationship="id-app-current-old2-to-role-sales"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-app-current-old2-to-record2-line" source="id-app-current-old2" target="id-app-current-record2" archimateRelationship="id-app-current-old2-to-record2"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-app-current-record2" targetConnections="id-app-current-old2-to-record2-line" archimateElement="id-record2">
+        <bounds x="465" y="302" width="190" height="66"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-app-current-old3" archimateElement="id-old3">
+        <bounds x="725" y="170" width="190" height="66"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-app-current-old3-to-role-finance-line" source="id-app-current-old3" target="id-app-current-role-finance" archimateRelationship="id-app-current-old3-to-role-finance"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-app-current-old3-to-record3-line" source="id-app-current-old3" target="id-app-current-record3" archimateRelationship="id-app-current-old3-to-record3"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-app-current-record3" targetConnections="id-app-current-old3-to-record3-line" archimateElement="id-record3">
+        <bounds x="725" y="302" width="190" height="66"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-app-current-old4" archimateElement="id-old4">
+        <bounds x="945" y="170" width="190" height="66"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-app-current-old4-to-role-finance-line" source="id-app-current-old4" target="id-app-current-role-finance" archimateRelationship="id-app-current-old4-to-role-finance"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-app-current-old4-to-record4-line" source="id-app-current-old4" target="id-app-current-record4" archimateRelationship="id-app-current-old4-to-record4"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-app-current-record4" targetConnections="id-app-current-old4-to-record4-line" archimateElement="id-record4">
+        <bounds x="945" y="302" width="190" height="66"/>
+      </child>
+      <documentation>Employees transfer references and confirmations manually between the applications.</documentation>
+    </element>
+    <element xsi:type="archimate:ArchimateDiagramModel" name="05 - Target applications and data" id="id-app-target">
+      <child xsi:type="archimate:DiagramObject" id="id-app-target-gateway" targetConnections="id-app-target-engine-to-gateway-line" archimateElement="id-gateway">
+        <bounds x="540" y="20" width="190" height="66"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-app-target-engine" targetConnections="id-app-target-salesbus-to-engine-line id-app-target-financebus-to-engine-line" archimateElement="id-engine">
+        <bounds x="540" y="140" width="190" height="66"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-app-target-engine-to-gateway-line" source="id-app-target-engine" target="id-app-target-gateway" archimateRelationship="id-app-target-engine-to-gateway"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-app-target-salesbus" targetConnections="id-app-target-svc0-to-salesbus-line id-app-target-svc1-to-salesbus-line id-app-target-svc2-to-salesbus-line" archimateElement="id-salesbus">
+        <bounds x="245" y="270" width="190" height="66"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-app-target-salesbus-to-engine-line" source="id-app-target-salesbus" target="id-app-target-engine" archimateRelationship="id-app-target-salesbus-to-engine"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-app-target-financebus" targetConnections="id-app-target-svc3-to-financebus-line id-app-target-svc4-to-financebus-line" archimateElement="id-financebus">
+        <bounds x="835" y="270" width="190" height="66"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-app-target-financebus-to-engine-line" source="id-app-target-financebus" target="id-app-target-engine" archimateRelationship="id-app-target-financebus-to-engine"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-app-target-svc0" archimateElement="id-svc0">
+        <bounds x="25" y="410" width="190" height="66"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-app-target-svc0-to-salesbus-line" source="id-app-target-svc0" target="id-app-target-salesbus" archimateRelationship="id-app-target-svc0-to-salesbus"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-app-target-svc0-to-record0-line" source="id-app-target-svc0" target="id-app-target-record0" archimateRelationship="id-app-target-svc0-to-record0"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-app-target-record0" targetConnections="id-app-target-svc0-to-record0-line" archimateElement="id-record0">
+        <bounds x="25" y="534" width="190" height="66"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-app-target-svc1" archimateElement="id-svc1">
+        <bounds x="245" y="410" width="190" height="66"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-app-target-svc1-to-salesbus-line" source="id-app-target-svc1" target="id-app-target-salesbus" archimateRelationship="id-app-target-svc1-to-salesbus"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-app-target-svc1-to-record1-line" source="id-app-target-svc1" target="id-app-target-record1" archimateRelationship="id-app-target-svc1-to-record1"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-app-target-record1" targetConnections="id-app-target-svc1-to-record1-line" archimateElement="id-record1">
+        <bounds x="245" y="534" width="190" height="66"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-app-target-svc2" archimateElement="id-svc2">
+        <bounds x="465" y="410" width="190" height="66"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-app-target-svc2-to-salesbus-line" source="id-app-target-svc2" target="id-app-target-salesbus" archimateRelationship="id-app-target-svc2-to-salesbus"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-app-target-svc2-to-record2-line" source="id-app-target-svc2" target="id-app-target-record2" archimateRelationship="id-app-target-svc2-to-record2"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-app-target-record2" targetConnections="id-app-target-svc2-to-record2-line" archimateElement="id-record2">
+        <bounds x="465" y="534" width="190" height="66"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-app-target-svc3" archimateElement="id-svc3">
+        <bounds x="725" y="410" width="190" height="66"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-app-target-svc3-to-financebus-line" source="id-app-target-svc3" target="id-app-target-financebus" archimateRelationship="id-app-target-svc3-to-financebus"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-app-target-svc3-to-record3-line" source="id-app-target-svc3" target="id-app-target-record3" archimateRelationship="id-app-target-svc3-to-record3"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-app-target-record3" targetConnections="id-app-target-svc3-to-record3-line" archimateElement="id-record3">
+        <bounds x="725" y="534" width="190" height="66"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-app-target-svc4" archimateElement="id-svc4">
+        <bounds x="945" y="410" width="190" height="66"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-app-target-svc4-to-financebus-line" source="id-app-target-svc4" target="id-app-target-financebus" archimateRelationship="id-app-target-svc4-to-financebus"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-app-target-svc4-to-record4-line" source="id-app-target-svc4" target="id-app-target-record4" archimateRelationship="id-app-target-svc4-to-record4"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-app-target-record4" targetConnections="id-app-target-svc4-to-record4-line" archimateElement="id-record4">
+        <bounds x="945" y="534" width="190" height="66"/>
+      </child>
+      <documentation>The five components simulate the capabilities of existing tools. Serving arrows point to consumers. Data access stays with the responsible service.</documentation>
     </element>
   </folder>
 </archimate:model>

@@ -8,17 +8,17 @@
 - [x] Select ticket purchase and cancellation with refund as the two workflows.
 - [x] Draft [Chapter 1](report/01-introduction.md) and [Chapter 2](report/02-architecture-vision.md).
 - [x] Create the first [ArchiMate motivation view](../architecture/archimate/eventflow.xml) linking stakeholders, drivers, goals and requirements.
-- [x] Confirm that Archi imports all three views and displays all five stakeholder rows.
+- [x] Confirm that Archi imports all five views and displays all five stakeholder rows.
 
 ## 2. Architecture and migration
 
 - [x] Model the [current and target business processes](report/03-business-architecture.md) and compare the manual steps.
-- [ ] Map applications, data ownership and shared identifiers across both departments.
+- [x] Map [applications, data ownership and shared identifiers](report/04-information-systems.md) across both departments.
 - [ ] Select the technology stack and model the gateway, two ESBs and workflow server.
 - [ ] Document the gaps, implementation work packages, migration sequence and change process.
 - [x] Save the [editable model](../architecture/archimate/eventflow.archimate), export [Open Exchange XML](../architecture/archimate/eventflow.xml) and check that it imports correctly.
 
-Archi 5.12.1 rendered identical images before and after export and reimport for the first three views. See [Motivation](../architecture/diagrams/motivation.png), [Current processes](../architecture/diagrams/as-is/archi.png) and [Target processes](../architecture/diagrams/to-be/archi.png).
+Archi 5.12.1 rendered identical images before and after export and reimport for all five views. Chapter 4 includes the two application views. See [Motivation](../architecture/diagrams/motivation.png), [Current processes](../architecture/diagrams/as-is/archi.png) and [Target processes](../architecture/diagrams/to-be/archi.png).
 
 ## 3. Proof of concept
 
