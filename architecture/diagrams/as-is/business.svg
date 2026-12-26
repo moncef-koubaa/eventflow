@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="462" viewBox="0 0 1200 462" font-family="DejaVu Sans, sans-serif"><rect width="1200" height="462" rx="16" fill="#f5f7fa"/>
+<text x="30" y="39" font-size="26" font-weight="700" text-anchor="start" fill="#132c43">Current business processes</text>
+<text x="1170" y="37" font-size="14" font-weight="700" text-anchor="end" fill="#496276">SUCCESSFUL CASES    /    READ LEFT TO RIGHT</text>
+<text x="30" y="87" font-size="15" font-weight="700" text-anchor="start" fill="#496276">01   TICKET PURCHASE</text>
+<rect x="30" y="99" width="216" height="118" fill="white" stroke="#c8d4dd" rx="9"/><rect x="31" y="100" width="214" height="32" rx="8" fill="#046859"/>
+<text x="138" y="122" font-size="14" font-weight="700" text-anchor="middle" fill="white">SALES</text>
+<text x="138" y="180.0" font-size="17" font-weight="400" text-anchor="middle" fill="#132c43">Record reservation</text>
+<rect x="261" y="99" width="216" height="118" fill="white" stroke="#c8d4dd" rx="9"/><rect x="262" y="100" width="214" height="32" rx="8" fill="#046859"/>
+<text x="369" y="122" font-size="14" font-weight="700" text-anchor="middle" fill="white">SALES</text>
+<text x="369" y="169.5" font-size="17" font-weight="400" text-anchor="middle" fill="#132c43">Email payment</text>
+<text x="369" y="190.5" font-size="17" font-weight="400" text-anchor="middle" fill="#132c43">request</text>
+<path d="M249 152l9 6 -9 6Z" fill="#496276"/>
+<rect x="492" y="99" width="216" height="118" fill="white" stroke="#c8d4dd" rx="9"/><rect x="493" y="100" width="214" height="32" rx="8" fill="#62418d"/>
+<text x="600" y="122" font-size="14" font-weight="700" text-anchor="middle" fill="white">FINANCE</text>
+<text x="600" y="169.5" font-size="17" font-weight="400" text-anchor="middle" fill="#132c43">Match payment</text>
+<text x="600" y="190.5" font-size="17" font-weight="400" text-anchor="middle" fill="#132c43">manually</text>
+<path d="M480 152l9 6 -9 6Z" fill="#496276"/>
+<rect x="723" y="99" width="216" height="118" fill="white" stroke="#c8d4dd" rx="9"/><rect x="724" y="100" width="214" height="32" rx="8" fill="#62418d"/>
+<text x="831" y="122" font-size="14" font-weight="700" text-anchor="middle" fill="white">FINANCE</text>
+<text x="831" y="180.0" font-size="17" font-weight="400" text-anchor="middle" fill="#132c43">Email confirmation</text>
+<path d="M711 152l9 6 -9 6Z" fill="#496276"/>
+<rect x="954" y="99" width="216" height="118" fill="white" stroke="#c8d4dd" rx="9"/><rect x="955" y="100" width="214" height="32" rx="8" fill="#046859"/>
+<text x="1062" y="122" font-size="14" font-weight="700" text-anchor="middle" fill="white">SALES</text>
+<text x="1062" y="169.5" font-size="17" font-weight="400" text-anchor="middle" fill="#132c43">Issue ticket</text>
+<text x="1062" y="190.5" font-size="17" font-weight="400" text-anchor="middle" fill="#132c43">manually</text>
+<path d="M942 152l9 6 -9 6Z" fill="#496276"/>
+<text x="30" y="265" font-size="15" font-weight="700" text-anchor="start" fill="#496276">02   CANCELLATION AND REFUND</text>
+<rect x="30" y="277" width="216" height="118" fill="white" stroke="#c8d4dd" rx="9"/><rect x="31" y="278" width="214" height="32" rx="8" fill="#046859"/>
+<text x="138" y="300" font-size="14" font-weight="700" text-anchor="middle" fill="white">SALES</text>
+<text x="138" y="358.0" font-size="17" font-weight="400" text-anchor="middle" fill="#132c43">Check ticket</text>
+<rect x="261" y="277" width="216" height="118" fill="white" stroke="#c8d4dd" rx="9"/><rect x="262" y="278" width="214" height="32" rx="8" fill="#046859"/>
+<text x="369" y="300" font-size="14" font-weight="700" text-anchor="middle" fill="white">SALES</text>
+<text x="369" y="358.0" font-size="17" font-weight="400" text-anchor="middle" fill="#132c43">Email refund request</text>
+<path d="M249 330l9 6 -9 6Z" fill="#496276"/>
+<rect x="492" y="277" width="216" height="118" fill="white" stroke="#c8d4dd" rx="9"/><rect x="493" y="278" width="214" height="32" rx="8" fill="#62418d"/>
+<text x="600" y="300" font-size="14" font-weight="700" text-anchor="middle" fill="white">FINANCE</text>
+<text x="600" y="358.0" font-size="17" font-weight="400" text-anchor="middle" fill="#132c43">Locate payment</text>
+<path d="M480 330l9 6 -9 6Z" fill="#496276"/>
+<rect x="723" y="277" width="216" height="118" fill="white" stroke="#c8d4dd" rx="9"/><rect x="724" y="278" width="214" height="32" rx="8" fill="#62418d"/>
+<text x="831" y="300" font-size="14" font-weight="700" text-anchor="middle" fill="white">FINANCE</text>
+<text x="831" y="347.5" font-size="17" font-weight="400" text-anchor="middle" fill="#132c43">Refund and notify</text>
+<text x="831" y="368.5" font-size="17" font-weight="400" text-anchor="middle" fill="#132c43">Sales</text>
+<path d="M711 330l9 6 -9 6Z" fill="#496276"/>
+<rect x="954" y="277" width="216" height="118" fill="white" stroke="#c8d4dd" rx="9"/><rect x="955" y="278" width="214" height="32" rx="8" fill="#046859"/>
+<text x="1062" y="300" font-size="14" font-weight="700" text-anchor="middle" fill="white">SALES</text>
+<text x="1062" y="347.5" font-size="17" font-weight="400" text-anchor="middle" fill="#132c43">Invalidate ticket</text>
+<text x="1062" y="368.5" font-size="17" font-weight="400" text-anchor="middle" fill="#132c43">and cancel booking</text>
+<path d="M942 330l9 6 -9 6Z" fill="#496276"/>
+<text x="30" y="437" font-size="16" font-weight="400" text-anchor="start" fill="#38526b">Sales and Finance exchange payment and refund information by email.</text>
+</svg>

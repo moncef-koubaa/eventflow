@@ -22,6 +22,28 @@
     <element identifier="id-it-driver" xsi:type="Driver"><name xml:lang="en">Incompatible data formats</name></element>
     <element identifier="id-it-goal" xsi:type="Goal"><name xml:lang="en">Limit the impact of format changes</name></element>
     <element identifier="id-it-requirement" xsi:type="Requirement"><name xml:lang="en">Convert local formats at each department’s integration boundary</name></element>
+    <element identifier="id-role-sales" xsi:type="BusinessRole"><name xml:lang="en">Sales</name></element>
+    <element identifier="id-role-finance" xsi:type="BusinessRole"><name xml:lang="en">Finance</name></element>
+    <element identifier="id-as-is-purchase-1" xsi:type="BusinessProcess"><name xml:lang="en">Record reservation</name></element>
+    <element identifier="id-as-is-purchase-2" xsi:type="BusinessProcess"><name xml:lang="en">Email payment request</name></element>
+    <element identifier="id-as-is-purchase-3" xsi:type="BusinessProcess"><name xml:lang="en">Match payment manually</name></element>
+    <element identifier="id-as-is-purchase-4" xsi:type="BusinessProcess"><name xml:lang="en">Email confirmation</name></element>
+    <element identifier="id-as-is-purchase-5" xsi:type="BusinessProcess"><name xml:lang="en">Issue ticket manually</name></element>
+    <element identifier="id-as-is-refund-1" xsi:type="BusinessProcess"><name xml:lang="en">Check ticket</name></element>
+    <element identifier="id-as-is-refund-2" xsi:type="BusinessProcess"><name xml:lang="en">Email refund request</name></element>
+    <element identifier="id-as-is-refund-3" xsi:type="BusinessProcess"><name xml:lang="en">Locate payment</name></element>
+    <element identifier="id-as-is-refund-4" xsi:type="BusinessProcess"><name xml:lang="en">Refund and notify Sales</name></element>
+    <element identifier="id-as-is-refund-5" xsi:type="BusinessProcess"><name xml:lang="en">Invalidate ticket and cancel booking</name></element>
+    <element identifier="id-to-be-purchase-1" xsi:type="BusinessProcess"><name xml:lang="en">Reserve ticket</name></element>
+    <element identifier="id-to-be-purchase-2" xsi:type="BusinessProcess"><name xml:lang="en">Send payment details</name></element>
+    <element identifier="id-to-be-purchase-3" xsi:type="BusinessProcess"><name xml:lang="en">Process payment</name></element>
+    <element identifier="id-to-be-purchase-4" xsi:type="BusinessProcess"><name xml:lang="en">Return confirmed result</name></element>
+    <element identifier="id-to-be-purchase-5" xsi:type="BusinessProcess"><name xml:lang="en">Issue ticket automatically</name></element>
+    <element identifier="id-to-be-refund-1" xsi:type="BusinessProcess"><name xml:lang="en">Check eligibility</name></element>
+    <element identifier="id-to-be-refund-2" xsi:type="BusinessProcess"><name xml:lang="en">Review refunds above €500</name></element>
+    <element identifier="id-to-be-refund-3" xsi:type="BusinessProcess"><name xml:lang="en">Suspend ticket</name></element>
+    <element identifier="id-to-be-refund-4" xsi:type="BusinessProcess"><name xml:lang="en">Execute refund</name></element>
+    <element identifier="id-to-be-refund-5" xsi:type="BusinessProcess"><name xml:lang="en">Mark refunded and cancel booking</name></element>
   </elements>
   <relationships>
     <relationship identifier="id-management-association" source="id-management-stakeholder" target="id-management-driver" xsi:type="Association"/>
@@ -39,6 +61,42 @@
     <relationship identifier="id-it-association" source="id-it-stakeholder" target="id-it-driver" xsi:type="Association"/>
     <relationship identifier="id-it-influence" source="id-it-driver" target="id-it-goal" xsi:type="Influence"/>
     <relationship identifier="id-it-realization" source="id-it-requirement" target="id-it-goal" xsi:type="Realization"/>
+    <relationship identifier="id-as-is-purchase-1-Assignment" source="id-role-sales" target="id-as-is-purchase-1" xsi:type="Assignment"/>
+    <relationship identifier="id-as-is-purchase-2-Assignment" source="id-role-sales" target="id-as-is-purchase-2" xsi:type="Assignment"/>
+    <relationship identifier="id-as-is-purchase-2-Triggering" source="id-as-is-purchase-1" target="id-as-is-purchase-2" xsi:type="Triggering"/>
+    <relationship identifier="id-as-is-purchase-3-Assignment" source="id-role-finance" target="id-as-is-purchase-3" xsi:type="Assignment"/>
+    <relationship identifier="id-as-is-purchase-3-Triggering" source="id-as-is-purchase-2" target="id-as-is-purchase-3" xsi:type="Triggering"/>
+    <relationship identifier="id-as-is-purchase-4-Assignment" source="id-role-finance" target="id-as-is-purchase-4" xsi:type="Assignment"/>
+    <relationship identifier="id-as-is-purchase-4-Triggering" source="id-as-is-purchase-3" target="id-as-is-purchase-4" xsi:type="Triggering"/>
+    <relationship identifier="id-as-is-purchase-5-Assignment" source="id-role-sales" target="id-as-is-purchase-5" xsi:type="Assignment"/>
+    <relationship identifier="id-as-is-purchase-5-Triggering" source="id-as-is-purchase-4" target="id-as-is-purchase-5" xsi:type="Triggering"/>
+    <relationship identifier="id-as-is-refund-1-Assignment" source="id-role-sales" target="id-as-is-refund-1" xsi:type="Assignment"/>
+    <relationship identifier="id-as-is-refund-2-Assignment" source="id-role-sales" target="id-as-is-refund-2" xsi:type="Assignment"/>
+    <relationship identifier="id-as-is-refund-2-Triggering" source="id-as-is-refund-1" target="id-as-is-refund-2" xsi:type="Triggering"/>
+    <relationship identifier="id-as-is-refund-3-Assignment" source="id-role-finance" target="id-as-is-refund-3" xsi:type="Assignment"/>
+    <relationship identifier="id-as-is-refund-3-Triggering" source="id-as-is-refund-2" target="id-as-is-refund-3" xsi:type="Triggering"/>
+    <relationship identifier="id-as-is-refund-4-Assignment" source="id-role-finance" target="id-as-is-refund-4" xsi:type="Assignment"/>
+    <relationship identifier="id-as-is-refund-4-Triggering" source="id-as-is-refund-3" target="id-as-is-refund-4" xsi:type="Triggering"/>
+    <relationship identifier="id-as-is-refund-5-Assignment" source="id-role-sales" target="id-as-is-refund-5" xsi:type="Assignment"/>
+    <relationship identifier="id-as-is-refund-5-Triggering" source="id-as-is-refund-4" target="id-as-is-refund-5" xsi:type="Triggering"/>
+    <relationship identifier="id-to-be-purchase-1-Assignment" source="id-role-sales" target="id-to-be-purchase-1" xsi:type="Assignment"/>
+    <relationship identifier="id-to-be-purchase-2-Assignment" source="id-role-sales" target="id-to-be-purchase-2" xsi:type="Assignment"/>
+    <relationship identifier="id-to-be-purchase-2-Triggering" source="id-to-be-purchase-1" target="id-to-be-purchase-2" xsi:type="Triggering"/>
+    <relationship identifier="id-to-be-purchase-3-Assignment" source="id-role-finance" target="id-to-be-purchase-3" xsi:type="Assignment"/>
+    <relationship identifier="id-to-be-purchase-3-Triggering" source="id-to-be-purchase-2" target="id-to-be-purchase-3" xsi:type="Triggering"/>
+    <relationship identifier="id-to-be-purchase-4-Assignment" source="id-role-finance" target="id-to-be-purchase-4" xsi:type="Assignment"/>
+    <relationship identifier="id-to-be-purchase-4-Triggering" source="id-to-be-purchase-3" target="id-to-be-purchase-4" xsi:type="Triggering"/>
+    <relationship identifier="id-to-be-purchase-5-Assignment" source="id-role-sales" target="id-to-be-purchase-5" xsi:type="Assignment"/>
+    <relationship identifier="id-to-be-purchase-5-Triggering" source="id-to-be-purchase-4" target="id-to-be-purchase-5" xsi:type="Triggering"/>
+    <relationship identifier="id-to-be-refund-1-Assignment" source="id-role-sales" target="id-to-be-refund-1" xsi:type="Assignment"/>
+    <relationship identifier="id-to-be-refund-2-Assignment" source="id-role-finance" target="id-to-be-refund-2" xsi:type="Assignment"/>
+    <relationship identifier="id-to-be-refund-2-Triggering" source="id-to-be-refund-1" target="id-to-be-refund-2" xsi:type="Triggering"/>
+    <relationship identifier="id-to-be-refund-3-Assignment" source="id-role-sales" target="id-to-be-refund-3" xsi:type="Assignment"/>
+    <relationship identifier="id-to-be-refund-3-Triggering" source="id-to-be-refund-2" target="id-to-be-refund-3" xsi:type="Triggering"/>
+    <relationship identifier="id-to-be-refund-4-Assignment" source="id-role-finance" target="id-to-be-refund-4" xsi:type="Assignment"/>
+    <relationship identifier="id-to-be-refund-4-Triggering" source="id-to-be-refund-3" target="id-to-be-refund-4" xsi:type="Triggering"/>
+    <relationship identifier="id-to-be-refund-5-Assignment" source="id-role-sales" target="id-to-be-refund-5" xsi:type="Assignment"/>
+    <relationship identifier="id-to-be-refund-5-Triggering" source="id-to-be-refund-4" target="id-to-be-refund-5" xsi:type="Triggering"/>
   </relationships>
   <views>
     <diagrams>
@@ -80,6 +138,90 @@
         <connection identifier="id-it-association-line" relationshipRef="id-it-association" source="id-it-stakeholder-node" target="id-it-driver-node" xsi:type="Relationship"/>
         <connection identifier="id-it-influence-line" relationshipRef="id-it-influence" source="id-it-driver-node" target="id-it-goal-node" xsi:type="Relationship"/>
         <connection identifier="id-it-realization-line" relationshipRef="id-it-realization" source="id-it-requirement-node" target="id-it-goal-node" xsi:type="Relationship"/>
+      </view>
+      <view identifier="id-as-is" xsi:type="Diagram">
+        <name xml:lang="en">02 - Current business processes</name>
+        <documentation xml:lang="en">Top row: ticket purchase. Bottom row: refund. Each role owns the step below it. Read successful cases left to right. Sales and Finance coordinate by email.</documentation>
+        <node identifier="id-as-is-purchase-1-owner" elementRef="id-role-sales" xsi:type="Element" x="30" y="20" w="188" h="42"/>
+        <node identifier="id-as-is-purchase-1-step" elementRef="id-as-is-purchase-1" xsi:type="Element" x="30" y="103" w="188" h="72"/>
+        <node identifier="id-as-is-purchase-2-owner" elementRef="id-role-sales" xsi:type="Element" x="261" y="20" w="188" h="42"/>
+        <node identifier="id-as-is-purchase-2-step" elementRef="id-as-is-purchase-2" xsi:type="Element" x="261" y="103" w="188" h="72"/>
+        <node identifier="id-as-is-purchase-3-owner" elementRef="id-role-finance" xsi:type="Element" x="492" y="20" w="188" h="42"/>
+        <node identifier="id-as-is-purchase-3-step" elementRef="id-as-is-purchase-3" xsi:type="Element" x="492" y="103" w="188" h="72"/>
+        <node identifier="id-as-is-purchase-4-owner" elementRef="id-role-finance" xsi:type="Element" x="723" y="20" w="188" h="42"/>
+        <node identifier="id-as-is-purchase-4-step" elementRef="id-as-is-purchase-4" xsi:type="Element" x="723" y="103" w="188" h="72"/>
+        <node identifier="id-as-is-purchase-5-owner" elementRef="id-role-sales" xsi:type="Element" x="954" y="20" w="188" h="42"/>
+        <node identifier="id-as-is-purchase-5-step" elementRef="id-as-is-purchase-5" xsi:type="Element" x="954" y="103" w="188" h="72"/>
+        <node identifier="id-as-is-refund-1-owner" elementRef="id-role-sales" xsi:type="Element" x="30" y="245" w="188" h="42"/>
+        <node identifier="id-as-is-refund-1-step" elementRef="id-as-is-refund-1" xsi:type="Element" x="30" y="328" w="188" h="72"/>
+        <node identifier="id-as-is-refund-2-owner" elementRef="id-role-sales" xsi:type="Element" x="261" y="245" w="188" h="42"/>
+        <node identifier="id-as-is-refund-2-step" elementRef="id-as-is-refund-2" xsi:type="Element" x="261" y="328" w="188" h="72"/>
+        <node identifier="id-as-is-refund-3-owner" elementRef="id-role-finance" xsi:type="Element" x="492" y="245" w="188" h="42"/>
+        <node identifier="id-as-is-refund-3-step" elementRef="id-as-is-refund-3" xsi:type="Element" x="492" y="328" w="188" h="72"/>
+        <node identifier="id-as-is-refund-4-owner" elementRef="id-role-finance" xsi:type="Element" x="723" y="245" w="188" h="42"/>
+        <node identifier="id-as-is-refund-4-step" elementRef="id-as-is-refund-4" xsi:type="Element" x="723" y="328" w="188" h="72"/>
+        <node identifier="id-as-is-refund-5-owner" elementRef="id-role-sales" xsi:type="Element" x="954" y="245" w="188" h="42"/>
+        <node identifier="id-as-is-refund-5-step" elementRef="id-as-is-refund-5" xsi:type="Element" x="954" y="328" w="188" h="72"/>
+        <connection identifier="id-as-is-purchase-1-Assignment-line" relationshipRef="id-as-is-purchase-1-Assignment" source="id-as-is-purchase-1-owner" target="id-as-is-purchase-1-step" xsi:type="Relationship"/>
+        <connection identifier="id-as-is-purchase-2-Assignment-line" relationshipRef="id-as-is-purchase-2-Assignment" source="id-as-is-purchase-2-owner" target="id-as-is-purchase-2-step" xsi:type="Relationship"/>
+        <connection identifier="id-as-is-purchase-2-Triggering-line" relationshipRef="id-as-is-purchase-2-Triggering" source="id-as-is-purchase-1-step" target="id-as-is-purchase-2-step" xsi:type="Relationship"/>
+        <connection identifier="id-as-is-purchase-3-Assignment-line" relationshipRef="id-as-is-purchase-3-Assignment" source="id-as-is-purchase-3-owner" target="id-as-is-purchase-3-step" xsi:type="Relationship"/>
+        <connection identifier="id-as-is-purchase-3-Triggering-line" relationshipRef="id-as-is-purchase-3-Triggering" source="id-as-is-purchase-2-step" target="id-as-is-purchase-3-step" xsi:type="Relationship"/>
+        <connection identifier="id-as-is-purchase-4-Assignment-line" relationshipRef="id-as-is-purchase-4-Assignment" source="id-as-is-purchase-4-owner" target="id-as-is-purchase-4-step" xsi:type="Relationship"/>
+        <connection identifier="id-as-is-purchase-4-Triggering-line" relationshipRef="id-as-is-purchase-4-Triggering" source="id-as-is-purchase-3-step" target="id-as-is-purchase-4-step" xsi:type="Relationship"/>
+        <connection identifier="id-as-is-purchase-5-Assignment-line" relationshipRef="id-as-is-purchase-5-Assignment" source="id-as-is-purchase-5-owner" target="id-as-is-purchase-5-step" xsi:type="Relationship"/>
+        <connection identifier="id-as-is-purchase-5-Triggering-line" relationshipRef="id-as-is-purchase-5-Triggering" source="id-as-is-purchase-4-step" target="id-as-is-purchase-5-step" xsi:type="Relationship"/>
+        <connection identifier="id-as-is-refund-1-Assignment-line" relationshipRef="id-as-is-refund-1-Assignment" source="id-as-is-refund-1-owner" target="id-as-is-refund-1-step" xsi:type="Relationship"/>
+        <connection identifier="id-as-is-refund-2-Assignment-line" relationshipRef="id-as-is-refund-2-Assignment" source="id-as-is-refund-2-owner" target="id-as-is-refund-2-step" xsi:type="Relationship"/>
+        <connection identifier="id-as-is-refund-2-Triggering-line" relationshipRef="id-as-is-refund-2-Triggering" source="id-as-is-refund-1-step" target="id-as-is-refund-2-step" xsi:type="Relationship"/>
+        <connection identifier="id-as-is-refund-3-Assignment-line" relationshipRef="id-as-is-refund-3-Assignment" source="id-as-is-refund-3-owner" target="id-as-is-refund-3-step" xsi:type="Relationship"/>
+        <connection identifier="id-as-is-refund-3-Triggering-line" relationshipRef="id-as-is-refund-3-Triggering" source="id-as-is-refund-2-step" target="id-as-is-refund-3-step" xsi:type="Relationship"/>
+        <connection identifier="id-as-is-refund-4-Assignment-line" relationshipRef="id-as-is-refund-4-Assignment" source="id-as-is-refund-4-owner" target="id-as-is-refund-4-step" xsi:type="Relationship"/>
+        <connection identifier="id-as-is-refund-4-Triggering-line" relationshipRef="id-as-is-refund-4-Triggering" source="id-as-is-refund-3-step" target="id-as-is-refund-4-step" xsi:type="Relationship"/>
+        <connection identifier="id-as-is-refund-5-Assignment-line" relationshipRef="id-as-is-refund-5-Assignment" source="id-as-is-refund-5-owner" target="id-as-is-refund-5-step" xsi:type="Relationship"/>
+        <connection identifier="id-as-is-refund-5-Triggering-line" relationshipRef="id-as-is-refund-5-Triggering" source="id-as-is-refund-4-step" target="id-as-is-refund-5-step" xsi:type="Relationship"/>
+      </view>
+      <view identifier="id-to-be" xsi:type="Diagram">
+        <name xml:lang="en">03 - Target business processes</name>
+        <documentation xml:lang="en">Top row: ticket purchase. Bottom row: refund. Each role owns the step below it. Read successful cases left to right. The refund example exceeds €500 and receives approval. Smaller refunds skip review.</documentation>
+        <node identifier="id-to-be-purchase-1-owner" elementRef="id-role-sales" xsi:type="Element" x="30" y="20" w="188" h="42"/>
+        <node identifier="id-to-be-purchase-1-step" elementRef="id-to-be-purchase-1" xsi:type="Element" x="30" y="103" w="188" h="72"/>
+        <node identifier="id-to-be-purchase-2-owner" elementRef="id-role-sales" xsi:type="Element" x="261" y="20" w="188" h="42"/>
+        <node identifier="id-to-be-purchase-2-step" elementRef="id-to-be-purchase-2" xsi:type="Element" x="261" y="103" w="188" h="72"/>
+        <node identifier="id-to-be-purchase-3-owner" elementRef="id-role-finance" xsi:type="Element" x="492" y="20" w="188" h="42"/>
+        <node identifier="id-to-be-purchase-3-step" elementRef="id-to-be-purchase-3" xsi:type="Element" x="492" y="103" w="188" h="72"/>
+        <node identifier="id-to-be-purchase-4-owner" elementRef="id-role-finance" xsi:type="Element" x="723" y="20" w="188" h="42"/>
+        <node identifier="id-to-be-purchase-4-step" elementRef="id-to-be-purchase-4" xsi:type="Element" x="723" y="103" w="188" h="72"/>
+        <node identifier="id-to-be-purchase-5-owner" elementRef="id-role-sales" xsi:type="Element" x="954" y="20" w="188" h="42"/>
+        <node identifier="id-to-be-purchase-5-step" elementRef="id-to-be-purchase-5" xsi:type="Element" x="954" y="103" w="188" h="72"/>
+        <node identifier="id-to-be-refund-1-owner" elementRef="id-role-sales" xsi:type="Element" x="30" y="245" w="188" h="42"/>
+        <node identifier="id-to-be-refund-1-step" elementRef="id-to-be-refund-1" xsi:type="Element" x="30" y="328" w="188" h="72"/>
+        <node identifier="id-to-be-refund-2-owner" elementRef="id-role-finance" xsi:type="Element" x="261" y="245" w="188" h="42"/>
+        <node identifier="id-to-be-refund-2-step" elementRef="id-to-be-refund-2" xsi:type="Element" x="261" y="328" w="188" h="72"/>
+        <node identifier="id-to-be-refund-3-owner" elementRef="id-role-sales" xsi:type="Element" x="492" y="245" w="188" h="42"/>
+        <node identifier="id-to-be-refund-3-step" elementRef="id-to-be-refund-3" xsi:type="Element" x="492" y="328" w="188" h="72"/>
+        <node identifier="id-to-be-refund-4-owner" elementRef="id-role-finance" xsi:type="Element" x="723" y="245" w="188" h="42"/>
+        <node identifier="id-to-be-refund-4-step" elementRef="id-to-be-refund-4" xsi:type="Element" x="723" y="328" w="188" h="72"/>
+        <node identifier="id-to-be-refund-5-owner" elementRef="id-role-sales" xsi:type="Element" x="954" y="245" w="188" h="42"/>
+        <node identifier="id-to-be-refund-5-step" elementRef="id-to-be-refund-5" xsi:type="Element" x="954" y="328" w="188" h="72"/>
+        <connection identifier="id-to-be-purchase-1-Assignment-line" relationshipRef="id-to-be-purchase-1-Assignment" source="id-to-be-purchase-1-owner" target="id-to-be-purchase-1-step" xsi:type="Relationship"/>
+        <connection identifier="id-to-be-purchase-2-Assignment-line" relationshipRef="id-to-be-purchase-2-Assignment" source="id-to-be-purchase-2-owner" target="id-to-be-purchase-2-step" xsi:type="Relationship"/>
+        <connection identifier="id-to-be-purchase-2-Triggering-line" relationshipRef="id-to-be-purchase-2-Triggering" source="id-to-be-purchase-1-step" target="id-to-be-purchase-2-step" xsi:type="Relationship"/>
+        <connection identifier="id-to-be-purchase-3-Assignment-line" relationshipRef="id-to-be-purchase-3-Assignment" source="id-to-be-purchase-3-owner" target="id-to-be-purchase-3-step" xsi:type="Relationship"/>
+        <connection identifier="id-to-be-purchase-3-Triggering-line" relationshipRef="id-to-be-purchase-3-Triggering" source="id-to-be-purchase-2-step" target="id-to-be-purchase-3-step" xsi:type="Relationship"/>
+        <connection identifier="id-to-be-purchase-4-Assignment-line" relationshipRef="id-to-be-purchase-4-Assignment" source="id-to-be-purchase-4-owner" target="id-to-be-purchase-4-step" xsi:type="Relationship"/>
+        <connection identifier="id-to-be-purchase-4-Triggering-line" relationshipRef="id-to-be-purchase-4-Triggering" source="id-to-be-purchase-3-step" target="id-to-be-purchase-4-step" xsi:type="Relationship"/>
+        <connection identifier="id-to-be-purchase-5-Assignment-line" relationshipRef="id-to-be-purchase-5-Assignment" source="id-to-be-purchase-5-owner" target="id-to-be-purchase-5-step" xsi:type="Relationship"/>
+        <connection identifier="id-to-be-purchase-5-Triggering-line" relationshipRef="id-to-be-purchase-5-Triggering" source="id-to-be-purchase-4-step" target="id-to-be-purchase-5-step" xsi:type="Relationship"/>
+        <connection identifier="id-to-be-refund-1-Assignment-line" relationshipRef="id-to-be-refund-1-Assignment" source="id-to-be-refund-1-owner" target="id-to-be-refund-1-step" xsi:type="Relationship"/>
+        <connection identifier="id-to-be-refund-2-Assignment-line" relationshipRef="id-to-be-refund-2-Assignment" source="id-to-be-refund-2-owner" target="id-to-be-refund-2-step" xsi:type="Relationship"/>
+        <connection identifier="id-to-be-refund-2-Triggering-line" relationshipRef="id-to-be-refund-2-Triggering" source="id-to-be-refund-1-step" target="id-to-be-refund-2-step" xsi:type="Relationship"/>
+        <connection identifier="id-to-be-refund-3-Assignment-line" relationshipRef="id-to-be-refund-3-Assignment" source="id-to-be-refund-3-owner" target="id-to-be-refund-3-step" xsi:type="Relationship"/>
+        <connection identifier="id-to-be-refund-3-Triggering-line" relationshipRef="id-to-be-refund-3-Triggering" source="id-to-be-refund-2-step" target="id-to-be-refund-3-step" xsi:type="Relationship"/>
+        <connection identifier="id-to-be-refund-4-Assignment-line" relationshipRef="id-to-be-refund-4-Assignment" source="id-to-be-refund-4-owner" target="id-to-be-refund-4-step" xsi:type="Relationship"/>
+        <connection identifier="id-to-be-refund-4-Triggering-line" relationshipRef="id-to-be-refund-4-Triggering" source="id-to-be-refund-3-step" target="id-to-be-refund-4-step" xsi:type="Relationship"/>
+        <connection identifier="id-to-be-refund-5-Assignment-line" relationshipRef="id-to-be-refund-5-Assignment" source="id-to-be-refund-5-owner" target="id-to-be-refund-5-step" xsi:type="Relationship"/>
+        <connection identifier="id-to-be-refund-5-Triggering-line" relationshipRef="id-to-be-refund-5-Triggering" source="id-to-be-refund-4-step" target="id-to-be-refund-5-step" xsi:type="Relationship"/>
       </view>
     </diagrams>
   </views>

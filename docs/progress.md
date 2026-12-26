@@ -8,11 +8,11 @@
 - [x] Select ticket purchase and cancellation with refund as the two workflows.
 - [x] Draft [Chapter 1](report/01-introduction.md) and [Chapter 2](report/02-architecture-vision.md).
 - [x] Create the first [ArchiMate motivation view](../architecture/archimate/eventflow.xml) linking stakeholders, drivers, goals and requirements.
-- [ ] Confirm that Archi imports the first view and displays all five rows.
+- [ ] Confirm that Archi imports all three views and displays all five stakeholder rows.
 
 ## 2. Architecture and migration
 
-- [ ] Model the current and target business processes and compare the manual steps.
+- [x] Model the [current and target business processes](report/03-business-architecture.md) and compare the manual steps.
 - [ ] Map applications, data ownership and shared identifiers across both departments.
 - [ ] Select the technology stack and model the gateway, two ESBs and workflow server.
 - [ ] Document the gaps, implementation work packages, migration sequence and change process.
