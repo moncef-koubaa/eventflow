@@ -22,7 +22,7 @@ Archi 5.12.1 rendered identical images before and after export and reimport for 
 
 ## 3. Proof of concept
 
-- [ ] Implement three Sales services and two Finance services with sample data.
+- [x] Implement three Sales services and two Finance services with sample data.
 - [ ] Configure the Sales and Finance buses and verify a monetary value conversion.
 - [ ] Implement both BPMN workflows and the gateway routes.
 - [ ] Add Docker Compose, example configuration and startup instructions.

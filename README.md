@@ -4,7 +4,7 @@
 
 EventFlow is a fictional Tunisian event organizer. Today, Sales waits for an email from Finance before issuing a ticket. This project explores how the two departments can automate ticket purchases and refunds while keeping their existing applications.
 
-**Status** — Architecture planning. The first five report chapters are available for review. The services and workflows are not runnable yet.
+**Status** — Five local HTTP services and six ArchiMate views. Mule integration, Camunda workflows, Kong and Docker Compose are planned.
 
 ## Start here
 
@@ -36,4 +36,39 @@ The proof of concept will simulate payments. It will cover five services across 
 | [gateway](gateway/) | External API entry point |
 | [tests](tests/) | Repeatable demonstration requests and expected results |
 
-Empty directories reserve space for upcoming milestones. Docker Compose instructions and example environment settings will be added alongside the first runnable components.
+## Run the five services
+
+Use Node.js 24.14 or newer in the 24.x series. From the repository root run
+
+```sh
+npm ci
+npm run check
+npm test
+npm start
+```
+
+The local launcher starts five Express listeners on 127.0.0.1 in one process. Each uses its own SQLite file under data/. Stop the launcher with Ctrl+C. To run a single service in its own process use, for example, `SERVICE=tickets npm start`. The other service names are customers, reservations, payments and refunds.
+
+In another terminal try
+
+```sh
+curl http://127.0.0.1:3101/customers/C-1
+curl -H 'Content-Type: application/json' http://127.0.0.1:3102/reservations \
+  -d '{"reservationId":"R-123","customerId":"C-1","eventId":"standard"}'
+```
+
+| Port | Operations |
+| --- | --- |
+| 3101 | GET /customers/C-1 retrieves the sample customer. |
+| 3102 | POST /reservations, GET /reservations/:id and PATCH /reservations/:id/confirm or /cancel. |
+| 3103 | POST /tickets, GET /tickets/:id and PATCH /tickets/:id/{use,suspend,reactivate,refund}. |
+| 3104 | POST /payments and GET /payments/by-reservation/:reference. |
+| 3105 | POST /refunds with a stable refundId for each attempt. Reuse it after a lost response. |
+
+All services expose GET /health. Event codes standard, premium and vip cost €150, €500 and €600. The late sample starts in 24 hours. Other samples start in 96 hours. Use a new reservation ID for a new purchase.
+
+### What the tests cover
+
+[HTTP examples and assertions](tests/services.test.ts) exercise the services against temporary databases. The tests supply the data conversions, approval decisions and call order that Mule and Camunda will eventually handle. They cover duplicate ticket issuance, a refund retry after restart, the €500 approval boundary and recovery, payment decline, a late refund and simultaneous admission and suspension.
+
+These unauthenticated demo endpoints trust caller-supplied payment, ticket and manager status. Keep them local and use synthetic data only. The integration layer must fetch authoritative records and match amounts before allowing a real workflow to act.
