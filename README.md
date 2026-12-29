@@ -4,15 +4,16 @@
 
 EventFlow is a fictional Tunisian event organizer. Today, Sales waits for an email from Finance before issuing a ticket. This project explores how the two departments can automate ticket purchases and refunds while keeping their existing applications.
 
-**Status** — Architecture planning. The first four report chapters are available for review. The services and workflows are not runnable yet.
+**Status** — Architecture planning. The first five report chapters are available for review. The services and workflows are not runnable yet.
 
 ## Start here
 
 1. [Company background and problem statement](docs/report/01-introduction.md) explains where tickets and refunds get delayed.
 2. [Architecture principles and vision](docs/report/02-architecture-vision.md) connects those problems to requirements and proposed tests.
-3. [Business architecture](docs/report/03-business-architecture.md) compares the current and proposed processes. The [ArchiMate exchange file](architecture/archimate/eventflow.xml) contains all five views.
+3. [Business architecture](docs/report/03-business-architecture.md) compares the current and proposed processes. The [ArchiMate exchange file](architecture/archimate/eventflow.xml) contains all six views.
 4. [Information systems](docs/report/04-information-systems.md) maps each service to the records it owns and follows one payment across both departments.
-5. [Project checklist](docs/progress.md) tracks the remaining work against the [INSAT assignment](https://insatunisia.github.io/TP-Urbanisation/projet/).
+5. [Technology architecture](docs/report/05-technology-architecture.md) describes the deployment on one Ubuntu laptop.
+6. [Project checklist](docs/progress.md) tracks the remaining work against the [INSAT assignment](https://insatunisia.github.io/TP-Urbanisation/projet/).
 
 ## Planned demonstration
 

@@ -125,6 +125,36 @@
     <element identifier="id-financebus" xsi:type="ApplicationComponent">
       <name xml:lang="en">Finance ESB</name>
     </element>
+    <element identifier="id-tech-kong" xsi:type="Node">
+      <name xml:lang="en">Kong DB-less • Docker</name>
+    </element>
+    <element identifier="id-tech-cam" xsi:type="Node">
+      <name xml:lang="en">Camunda 8 • Docker</name>
+    </element>
+    <element identifier="id-tech-con" xsi:type="Node">
+      <name xml:lang="en">REST Connectors • Docker</name>
+    </element>
+    <element identifier="id-tech-sales" xsi:type="Node">
+      <name xml:lang="en">Mule 4 • Sales :8081</name>
+    </element>
+    <element identifier="id-tech-finance" xsi:type="Node">
+      <name xml:lang="en">Mule 4 • Finance :8082</name>
+    </element>
+    <element identifier="id-tech-0" xsi:type="Node">
+      <name xml:lang="en">Customer :3101 / Node.js + SQLite</name>
+    </element>
+    <element identifier="id-tech-1" xsi:type="Node">
+      <name xml:lang="en">Reservation :3102 / Node.js + SQLite</name>
+    </element>
+    <element identifier="id-tech-2" xsi:type="Node">
+      <name xml:lang="en">Ticket :3103 / Node.js + SQLite</name>
+    </element>
+    <element identifier="id-tech-3" xsi:type="Node">
+      <name xml:lang="en">Payment :3104 / Node.js + SQLite</name>
+    </element>
+    <element identifier="id-tech-4" xsi:type="Node">
+      <name xml:lang="en">Refund :3105 / Node.js + SQLite</name>
+    </element>
     <element identifier="id-management-stakeholder" xsi:type="Stakeholder">
       <name xml:lang="en">Management</name>
     </element>
@@ -261,6 +291,15 @@
     <relationship identifier="id-app-target-svc3-to-record3" source="id-svc3" target="id-record3" xsi:type="Access" accessType="ReadWrite" />
     <relationship identifier="id-app-target-svc4-to-financebus" source="id-svc4" target="id-financebus" xsi:type="Serving" />
     <relationship identifier="id-app-target-svc4-to-record4" source="id-svc4" target="id-record4" xsi:type="Access" accessType="ReadWrite" />
+    <relationship identifier="id-net-kong-cam" source="id-tech-kong" target="id-tech-cam" xsi:type="Flow" />
+    <relationship identifier="id-net-con-cam" source="id-tech-con" target="id-tech-cam" xsi:type="Flow" />
+    <relationship identifier="id-net-con-sales" source="id-tech-con" target="id-tech-sales" xsi:type="Flow" />
+    <relationship identifier="id-net-con-finance" source="id-tech-con" target="id-tech-finance" xsi:type="Flow" />
+    <relationship identifier="id-net-sales-0" source="id-tech-sales" target="id-tech-0" xsi:type="Flow" />
+    <relationship identifier="id-net-sales-1" source="id-tech-sales" target="id-tech-1" xsi:type="Flow" />
+    <relationship identifier="id-net-sales-2" source="id-tech-sales" target="id-tech-2" xsi:type="Flow" />
+    <relationship identifier="id-net-finance-3" source="id-tech-finance" target="id-tech-3" xsi:type="Flow" />
+    <relationship identifier="id-net-finance-4" source="id-tech-finance" target="id-tech-4" xsi:type="Flow" />
   </relationships>
   <views>
     <diagrams>
@@ -1642,6 +1681,172 @@
           </style>
         </connection>
         <connection identifier="id-app-target-svc4-to-record4-line" relationshipRef="id-app-target-svc4-to-record4" xsi:type="Relationship" source="id-app-target-svc4" target="id-app-target-record4">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+      </view>
+      <view identifier="id-tech" xsi:type="Diagram">
+        <name xml:lang="en">06 - Technology architecture</name>
+        <documentation xml:lang="en">Local deployment on Ubuntu. Each box represents a runtime node. Arrows show outbound requests. Each business container owns a SQLite file. Only Mule runs outside Compose.</documentation>
+        <node identifier="id-tech-node-kong" elementRef="id-tech-kong" xsi:type="Element" x="445" y="20" w="198" h="78">
+          <style>
+            <fillColor r="201" g="231" b="183" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-tech-node-cam" elementRef="id-tech-cam" xsi:type="Element" x="445" y="145" w="198" h="78">
+          <style>
+            <fillColor r="201" g="231" b="183" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-tech-node-con" elementRef="id-tech-con" xsi:type="Element" x="445" y="270" w="198" h="78">
+          <style>
+            <fillColor r="201" g="231" b="183" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-tech-node-sales" elementRef="id-tech-sales" xsi:type="Element" x="225" y="402" w="198" h="78">
+          <style>
+            <fillColor r="201" g="231" b="183" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-tech-node-finance" elementRef="id-tech-finance" xsi:type="Element" x="775" y="402" w="198" h="78">
+          <style>
+            <fillColor r="201" g="231" b="183" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-tech-node-0" elementRef="id-tech-0" xsi:type="Element" x="25" y="550" w="198" h="78">
+          <style>
+            <fillColor r="201" g="231" b="183" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-tech-node-1" elementRef="id-tech-1" xsi:type="Element" x="245" y="550" w="198" h="78">
+          <style>
+            <fillColor r="201" g="231" b="183" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-tech-node-2" elementRef="id-tech-2" xsi:type="Element" x="465" y="550" w="198" h="78">
+          <style>
+            <fillColor r="201" g="231" b="183" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-tech-node-3" elementRef="id-tech-3" xsi:type="Element" x="685" y="550" w="198" h="78">
+          <style>
+            <fillColor r="201" g="231" b="183" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-tech-node-4" elementRef="id-tech-4" xsi:type="Element" x="905" y="550" w="198" h="78">
+          <style>
+            <fillColor r="201" g="231" b="183" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <connection identifier="id-net-kong-cam-line" relationshipRef="id-net-kong-cam" xsi:type="Relationship" source="id-tech-node-kong" target="id-tech-node-cam">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-net-con-cam-line" relationshipRef="id-net-con-cam" xsi:type="Relationship" source="id-tech-node-con" target="id-tech-node-cam">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-net-con-sales-line" relationshipRef="id-net-con-sales" xsi:type="Relationship" source="id-tech-node-con" target="id-tech-node-sales">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-net-con-finance-line" relationshipRef="id-net-con-finance" xsi:type="Relationship" source="id-tech-node-con" target="id-tech-node-finance">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-net-sales-0-line" relationshipRef="id-net-sales-0" xsi:type="Relationship" source="id-tech-node-sales" target="id-tech-node-0">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-net-sales-1-line" relationshipRef="id-net-sales-1" xsi:type="Relationship" source="id-tech-node-sales" target="id-tech-node-1">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-net-sales-2-line" relationshipRef="id-net-sales-2" xsi:type="Relationship" source="id-tech-node-sales" target="id-tech-node-2">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-net-finance-3-line" relationshipRef="id-net-finance-3" xsi:type="Relationship" source="id-tech-node-finance" target="id-tech-node-3">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Sans" size="9">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="id-net-finance-4-line" relationshipRef="id-net-finance-4" xsi:type="Relationship" source="id-tech-node-finance" target="id-tech-node-4">
           <style>
             <lineColor r="0" g="0" b="0" />
             <font name="Sans" size="9">
