@@ -30,3 +30,6 @@ Thumbs.db
 # Local Mule runtimes, dependency cache and build outputs
 .mule/
 integration/*-esb/target/
+
+# Launcher downloads, logs and demo data
+/.eventflow/

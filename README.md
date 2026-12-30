@@ -6,6 +6,14 @@ EventFlow is a fictional Tunisian event organizer. Today, Sales waits for an ema
 
 **Status** — Five local HTTP services and six ArchiMate views. Both [Mule buses](integration/README.md) are running in local tests. [Camunda purchase and refund workflows](workflows/README.md) passed eight scenarios with both buses. Kong and Docker Compose are pending.
 
+## Run the demo on Ubuntu x86-64
+
+From the repository root, run `bash demo.sh`. You need curl, Python 3, unzip, xz-utils and util-linux. Allow about 1.5 GB of downloads and 5 GB of free disk space on first use. Node, two JDKs, Mule and Camunda are cached locally in `.eventflow/` and `.mule/`. The launcher runs npm ci to install the locked dependencies.
+
+Wait for **Ready!** and keep the terminal open. Sign in to [Tasklist](http://localhost:8080/tasklist) with username `demo` and password `demo`. Each launch creates a simulated €600 purchase and requests its refund. Select the matching ticket, claim the task and submit your decision. Follow the purchase and refund in [Operate](http://localhost:8080/operate).
+
+Press Ctrl+C in the terminal to stop. Local demo data persists between runs. Startup logs are in `.eventflow/logs/`.
+
 ## Start here
 
 1. [Company background and problem statement](docs/report/01-introduction.md) explains where tickets and refunds get delayed.

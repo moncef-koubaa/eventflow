@@ -16,6 +16,7 @@ const asyncStart = async (name, variables) => {
   if (!res.ok) throw Error(await res.text())
   const { processInstanceKey } = await res.json()
   console.log(name, processInstanceKey)
+  return processInstanceKey
 }
 await asyncStart('purchase', {
   reservationId,
@@ -35,7 +36,24 @@ while ((await status()) !== 'VALID') {
   await delay(500)
 }
 console.log('€600 ticket issued:', ticketId)
-await asyncStart('refund', { ticketId, refundId: 'F-' + reservationId })
+const refundKey = await asyncStart('refund', { ticketId, refundId: 'F-' + reservationId })
+const taskLimit = Date.now() + 90000
+while (true) {
+  const res = await fetch(root + '/user-tasks/search', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      filter: { state: 'CREATED', processInstanceKey: refundKey },
+    }),
+    signal: AbortSignal.timeout(5000),
+  })
+  if (!res.ok) throw Error(await res.text())
+  const { items } = await res.json()
+  if (items.some(task => task.elementId === 'Manager' && task.formKey)) break
+  if (Date.now() > taskLimit)
+    throw Error('Approval task missing. Check the refund in Operate.')
+  await delay(1000)
+}
 console.log('Review this ticket in http://localhost:8080/tasklist')
 console.log('Track both processes in http://localhost:8080/operate')
 console.log('After the decision, check the result with:')
