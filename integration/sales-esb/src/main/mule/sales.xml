@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:http="http://www.mulesoft.org/schema/mule/http"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+                          http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+  <http:listener-config name="salesListener">
+    <http:listener-connection host="127.0.0.1" port="8081"/>
+  </http:listener-config>
+  <http:request-config name="customersBackend">
+    <http:request-connection host="127.0.0.1" port="3101"/>
+  </http:request-config>
+  <http:request-config name="reservationsBackend">
+    <http:request-connection host="127.0.0.1" port="3102"/>
+  </http:request-config>
+  <http:request-config name="ticketsBackend">
+    <http:request-connection host="127.0.0.1" port="3103"/>
+  </http:request-config>
+
+  <flow name="customers-get-0">
+    <http:listener config-ref="salesListener" path="/customers/{id}" allowedMethods="GET">
+      <http:response statusCode="#[attributes.statusCode default 200]"/>
+      <http:error-response statusCode="502">
+        <http:body>Upstream request or mapping failed</http:body>
+      </http:error-response>
+    </http:listener>
+    <http:request config-ref="customersBackend" method="GET" path="/customers/{id}" responseTimeout="5000">
+      <http:uri-params>#[attributes.uriParams]</http:uri-params>
+      <http:response-validator>
+        <http:success-status-code-validator values="100..599"/>
+      </http:response-validator>
+    </http:request>
+  </flow>
+
+  <flow name="reservations-post-1">
+    <http:listener config-ref="salesListener" path="/reservations" allowedMethods="POST">
+      <http:response statusCode="#[attributes.statusCode default 200]"/>
+      <http:error-response statusCode="502">
+        <http:body>Upstream request or mapping failed</http:body>
+      </http:error-response>
+    </http:listener>
+    <http:request config-ref="reservationsBackend" method="POST" path="/reservations" responseTimeout="5000">
+      <http:response-validator>
+        <http:success-status-code-validator values="100..599"/>
+      </http:response-validator>
+    </http:request>
+    <choice>
+      <when expression="#[attributes.statusCode == 200]">
+        <set-payload value="#[output application/json --- {
+          reservationId: payload.reservationId,
+          customerId: payload.customerId,
+          eventId: payload.eventId,
+          eventStart: payload.eventStart,
+          amountInCents: payload.price * 100,
+          currency: payload.currency,
+          status: payload.status
+        }]"/>
+      </when>
+    </choice>
+  </flow>
+
+  <flow name="reservations-get-2">
+    <http:listener config-ref="salesListener" path="/reservations/{id}" allowedMethods="GET">
+      <http:response statusCode="#[attributes.statusCode default 200]"/>
+      <http:error-response statusCode="502">
+        <http:body>Upstream request or mapping failed</http:body>
+      </http:error-response>
+    </http:listener>
+    <http:request config-ref="reservationsBackend" method="GET" path="/reservations/{id}" responseTimeout="5000">
+      <http:uri-params>#[attributes.uriParams]</http:uri-params>
+      <http:response-validator>
+        <http:success-status-code-validator values="100..599"/>
+      </http:response-validator>
+    </http:request>
+    <choice>
+      <when expression="#[attributes.statusCode == 200]">
+        <set-payload value="#[output application/json --- {
+          reservationId: payload.reservationId,
+          customerId: payload.customerId,
+          eventId: payload.eventId,
+          eventStart: payload.eventStart,
+          amountInCents: payload.price * 100,
+          currency: payload.currency,
+          status: payload.status
+        }]"/>
+      </when>
+    </choice>
+  </flow>
+
+  <flow name="reservations-patch-3">
+    <http:listener config-ref="salesListener" path="/reservations/{id}/{action}" allowedMethods="PATCH">
+      <http:response statusCode="#[attributes.statusCode default 200]"/>
+      <http:error-response statusCode="502">
+        <http:body>Upstream request or mapping failed</http:body>
+      </http:error-response>
+    </http:listener>
+    <http:request config-ref="reservationsBackend" method="PATCH" path="/reservations/{id}/{action}" responseTimeout="5000">
+      <http:uri-params>#[attributes.uriParams]</http:uri-params>
+      <http:response-validator>
+        <http:success-status-code-validator values="100..599"/>
+      </http:response-validator>
+    </http:request>
+    <choice>
+      <when expression="#[attributes.statusCode == 200]">
+        <set-payload value="#[output application/json --- {
+          reservationId: payload.reservationId,
+          customerId: payload.customerId,
+          eventId: payload.eventId,
+          eventStart: payload.eventStart,
+          amountInCents: payload.price * 100,
+          currency: payload.currency,
+          status: payload.status
+        }]"/>
+      </when>
+    </choice>
+  </flow>
+
+  <flow name="tickets-post-4">
+    <http:listener config-ref="salesListener" path="/tickets" allowedMethods="POST">
+      <http:response statusCode="#[attributes.statusCode default 200]"/>
+      <http:error-response statusCode="502">
+        <http:body>Upstream request or mapping failed</http:body>
+      </http:error-response>
+    </http:listener>
+    <http:request config-ref="ticketsBackend" method="POST" path="/tickets" responseTimeout="5000">
+      <http:response-validator>
+        <http:success-status-code-validator values="100..599"/>
+      </http:response-validator>
+    </http:request>
+  </flow>
+
+  <flow name="tickets-get-5">
+    <http:listener config-ref="salesListener" path="/tickets/{id}" allowedMethods="GET">
+      <http:response statusCode="#[attributes.statusCode default 200]"/>
+      <http:error-response statusCode="502">
+        <http:body>Upstream request or mapping failed</http:body>
+      </http:error-response>
+    </http:listener>
+    <http:request config-ref="ticketsBackend" method="GET" path="/tickets/{id}" responseTimeout="5000">
+      <http:uri-params>#[attributes.uriParams]</http:uri-params>
+      <http:response-validator>
+        <http:success-status-code-validator values="100..599"/>
+      </http:response-validator>
+    </http:request>
+  </flow>
+
+  <flow name="tickets-patch-6">
+    <http:listener config-ref="salesListener" path="/tickets/{id}/{action}" allowedMethods="PATCH">
+      <http:response statusCode="#[attributes.statusCode default 200]"/>
+      <http:error-response statusCode="502">
+        <http:body>Upstream request or mapping failed</http:body>
+      </http:error-response>
+    </http:listener>
+    <http:request config-ref="ticketsBackend" method="PATCH" path="/tickets/{id}/{action}" responseTimeout="5000">
+      <http:uri-params>#[attributes.uriParams]</http:uri-params>
+      <http:response-validator>
+        <http:success-status-code-validator values="100..599"/>
+      </http:response-validator>
+    </http:request>
+  </flow>
+</mule>

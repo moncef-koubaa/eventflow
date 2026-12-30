@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:http="http://www.mulesoft.org/schema/mule/http"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+                          http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+  <http:listener-config name="financeListener">
+    <http:listener-connection host="127.0.0.1" port="8082"/>
+  </http:listener-config>
+  <http:request-config name="paymentsBackend">
+    <http:request-connection host="127.0.0.1" port="3104"/>
+  </http:request-config>
+  <http:request-config name="refundsBackend">
+    <http:request-connection host="127.0.0.1" port="3105"/>
+  </http:request-config>
+
+  <flow name="payments-post-0">
+    <http:listener config-ref="financeListener" path="/payments" allowedMethods="POST">
+      <http:response statusCode="#[attributes.statusCode default 200]"/>
+      <http:error-response statusCode="502">
+        <http:body>Upstream request or mapping failed</http:body>
+      </http:error-response>
+    </http:listener>
+    <set-payload value="#[output application/json --- {
+      paymentId: payload.paymentId,
+      reference: payload.reservationId,
+      amount: payload.amountInCents,
+      currencyCode: payload.currency,
+      simulateDecline: payload.simulateDecline default false
+    }]"/>
+    <http:request config-ref="paymentsBackend" method="POST" path="/payments" responseTimeout="5000">
+      <http:response-validator>
+        <http:success-status-code-validator values="100..599"/>
+      </http:response-validator>
+    </http:request>
+    <choice>
+      <when expression="#[attributes.statusCode == 200]">
+        <set-payload value="#[output application/json --- {
+          paymentId: payload.paymentId,
+          reservationId: payload.reference,
+          amountInCents: payload.amount,
+          currency: payload.currencyCode,
+          status: payload.status
+        }]"/>
+      </when>
+    </choice>
+  </flow>
+
+  <flow name="payments-get-1">
+    <http:listener config-ref="financeListener" path="/payments/by-reservation/{reference}" allowedMethods="GET">
+      <http:response statusCode="#[attributes.statusCode default 200]"/>
+      <http:error-response statusCode="502">
+        <http:body>Upstream request or mapping failed</http:body>
+      </http:error-response>
+    </http:listener>
+    <http:request config-ref="paymentsBackend" method="GET" path="/payments/by-reservation/{reference}" responseTimeout="5000">
+      <http:uri-params>#[attributes.uriParams]</http:uri-params>
+      <http:response-validator>
+        <http:success-status-code-validator values="100..599"/>
+      </http:response-validator>
+    </http:request>
+    <choice>
+      <when expression="#[attributes.statusCode == 200]">
+        <set-payload value="#[output application/json --- {
+          paymentId: payload.paymentId,
+          reservationId: payload.reference,
+          amountInCents: payload.amount,
+          currency: payload.currencyCode,
+          status: payload.status
+        }]"/>
+      </when>
+    </choice>
+  </flow>
+
+  <flow name="refunds-post-2">
+    <http:listener config-ref="financeListener" path="/refunds" allowedMethods="POST">
+      <http:response statusCode="#[attributes.statusCode default 200]"/>
+      <http:error-response statusCode="502">
+        <http:body>Upstream request or mapping failed</http:body>
+      </http:error-response>
+    </http:listener>
+    <set-payload value="#[output application/json --- {
+      refundId: payload.refundId,
+      paymentId: payload.paymentId,
+      amount: payload.amountInCents,
+      currencyCode: payload.currency,
+      ticketStatus: payload.ticketStatus,
+      managerApproved: payload.managerApproved default false,
+      simulateFailure: payload.simulateFailure default false
+    }]"/>
+    <http:request config-ref="refundsBackend" method="POST" path="/refunds" responseTimeout="5000">
+      <http:response-validator>
+        <http:success-status-code-validator values="100..599"/>
+      </http:response-validator>
+    </http:request>
+    <choice>
+      <when expression="#[attributes.statusCode == 200]">
+        <set-payload value="#[output application/json --- {
+          refundId: payload.refundId,
+          paymentId: payload.paymentId,
+          amountInCents: payload.amount,
+          currency: payload.currencyCode,
+          status: payload.status
+        }]"/>
+      </when>
+    </choice>
+  </flow>
+</mule>

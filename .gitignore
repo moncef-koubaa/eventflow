@@ -26,3 +26,7 @@ coverage/
 Thumbs.db
 *.archimate.bak
 *.archimate.lock
+
+# Local Mule runtimes, dependency cache and build outputs
+.mule/
+integration/*-esb/target/
