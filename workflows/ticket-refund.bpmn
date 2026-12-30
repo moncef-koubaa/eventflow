@@ -1,0 +1,401 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="eventflow_refundDefinitions" targetNamespace="https://eventflow.insat.tn/processes">
+  <bpmn:error id="Unavailable" errorCode="UNAVAILABLE" name="Unavailable record"/>
+  <bpmn:process id="eventflow_refund" name="EventFlow | Ticket cancellation and refund" isExecutable="true">
+    <bpmn:startEvent id="Start" name="Refund"/>
+    <bpmn:serviceTask id="Ticket" name="Read ticket">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="io.camunda:http-json:1" retries="3"/>
+        <zeebe:ioMapping>
+          <zeebe:input source="noAuth" target="authentication.type"/>
+          <zeebe:input source="GET" target="method"/>
+          <zeebe:input source="=&quot;http://127.0.0.1:8081/tickets/&quot; + ticketId + &quot;&quot;" target="url"/>
+          <zeebe:input source="20" target="readTimeoutInSeconds"/>
+          <zeebe:input source="10" target="connectionTimeoutInSeconds"/>
+        </zeebe:ioMapping>
+        <zeebe:taskHeaders>
+          <zeebe:header key="resultExpression" value="={ticket: response.body}"/>
+          <zeebe:header key="retryBackoff" value="PT3S"/>
+          <zeebe:header key="errorExpression" value="=if is defined(error) and (string(error.code) = &quot;404&quot; or string(error.code) = &quot;409&quot;) then bpmnError(&quot;UNAVAILABLE&quot;, &quot;Record unavailable&quot;) else null"/>
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+    </bpmn:serviceTask>
+    <bpmn:boundaryEvent id="TicketError" name="" attachedToRef="Ticket">
+      <bpmn:errorEventDefinition errorRef="Unavailable"/>
+    </bpmn:boundaryEvent>
+    <bpmn:endEvent id="Missing" name="Ticket missing"/>
+    <bpmn:sequenceFlow id="Flow_TicketError_Missing" sourceRef="TicketError" targetRef="Missing"/>
+    <bpmn:exclusiveGateway id="Eligible" name="Valid and at least 48h left?" default="Flow_Eligible_Invalid"/>
+    <bpmn:endEvent id="Invalid" name="Ineligible"/>
+    <bpmn:serviceTask id="Lookup" name="Find original payment">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="io.camunda:http-json:1" retries="3"/>
+        <zeebe:ioMapping>
+          <zeebe:input source="noAuth" target="authentication.type"/>
+          <zeebe:input source="GET" target="method"/>
+          <zeebe:input source="=&quot;http://127.0.0.1:8082/payments/by-reservation/&quot; + ticket.reservationId + &quot;&quot;" target="url"/>
+          <zeebe:input source="20" target="readTimeoutInSeconds"/>
+          <zeebe:input source="10" target="connectionTimeoutInSeconds"/>
+        </zeebe:ioMapping>
+        <zeebe:taskHeaders>
+          <zeebe:header key="resultExpression" value="={payment: response.body}"/>
+          <zeebe:header key="retryBackoff" value="PT3S"/>
+          <zeebe:header key="errorExpression" value="=if is defined(error) and (string(error.code) = &quot;404&quot; or string(error.code) = &quot;409&quot;) then bpmnError(&quot;UNAVAILABLE&quot;, &quot;Record unavailable&quot;) else null"/>
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+    </bpmn:serviceTask>
+    <bpmn:boundaryEvent id="LookupError" name="" attachedToRef="Lookup">
+      <bpmn:errorEventDefinition errorRef="Unavailable"/>
+    </bpmn:boundaryEvent>
+    <bpmn:endEvent id="NoPayment" name="Missing payment"/>
+    <bpmn:sequenceFlow id="Flow_LookupError_NoPayment" sourceRef="LookupError" targetRef="NoPayment"/>
+    <bpmn:exclusiveGateway id="Check" name="Confirmed payment?" default="Flow_Check_Unpaid"/>
+    <bpmn:endEvent id="Unpaid" name="Not paid"/>
+    <bpmn:exclusiveGateway id="Large" name="Above €500?" default="Flow_Large_Suspend"/>
+    <bpmn:userTask id="Manager" name="Review refund">
+      <bpmn:extensionElements>
+        <zeebe:formDefinition formId="eventflow_approval"/>
+        <zeebe:userTask/>
+      </bpmn:extensionElements>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Approved" name="Approved?" default="Flow_Approved_Denied"/>
+    <bpmn:endEvent id="Denied" name="Rejected"/>
+    <bpmn:serviceTask id="Suspend" name="Suspend ticket">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="io.camunda:http-json:1" retries="3"/>
+        <zeebe:ioMapping>
+          <zeebe:input source="noAuth" target="authentication.type"/>
+          <zeebe:input source="PATCH" target="method"/>
+          <zeebe:input source="=&quot;http://127.0.0.1:8081/tickets/&quot; + ticket.ticketId + &quot;/suspend&quot;" target="url"/>
+          <zeebe:input source="20" target="readTimeoutInSeconds"/>
+          <zeebe:input source="10" target="connectionTimeoutInSeconds"/>
+          <zeebe:input source="={refundId:refundId}" target="body"/>
+        </zeebe:ioMapping>
+        <zeebe:taskHeaders>
+          <zeebe:header key="resultExpression" value="={held: response.body}"/>
+          <zeebe:header key="retryBackoff" value="PT3S"/>
+          <zeebe:header key="errorExpression" value="=if is defined(error) and (string(error.code) = &quot;404&quot; or string(error.code) = &quot;409&quot;) then bpmnError(&quot;UNAVAILABLE&quot;, &quot;Record unavailable&quot;) else null"/>
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+    </bpmn:serviceTask>
+    <bpmn:boundaryEvent id="SuspendError" name="" attachedToRef="Suspend">
+      <bpmn:errorEventDefinition errorRef="Unavailable"/>
+    </bpmn:boundaryEvent>
+    <bpmn:endEvent id="Race" name="No longer eligible"/>
+    <bpmn:sequenceFlow id="Flow_SuspendError_Race" sourceRef="SuspendError" targetRef="Race"/>
+    <bpmn:serviceTask id="Refund" name="Refund original payment">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="io.camunda:http-json:1" retries="3"/>
+        <zeebe:ioMapping>
+          <zeebe:input source="noAuth" target="authentication.type"/>
+          <zeebe:input source="POST" target="method"/>
+          <zeebe:input source="=&quot;http://127.0.0.1:8082/refunds&quot;" target="url"/>
+          <zeebe:input source="20" target="readTimeoutInSeconds"/>
+          <zeebe:input source="10" target="connectionTimeoutInSeconds"/>
+          <zeebe:input source="={paymentId: payment.paymentId,amountInCents:payment.amountInCents,currency:payment.currency,refundId:refundId,ticketStatus:held.status,managerApproved: payment.amountInCents &gt; 50000 and decision = &quot;approve&quot;,simulateFailure: simulateFailure = true}" target="body"/>
+        </zeebe:ioMapping>
+        <zeebe:taskHeaders>
+          <zeebe:header key="resultExpression" value="={refund: response.body}"/>
+          <zeebe:header key="retryBackoff" value="PT3S"/>
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Result" name="Refund result?"/>
+    <bpmn:serviceTask id="Reopen" name="Restore ticket">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="io.camunda:http-json:1" retries="3"/>
+        <zeebe:ioMapping>
+          <zeebe:input source="noAuth" target="authentication.type"/>
+          <zeebe:input source="PATCH" target="method"/>
+          <zeebe:input source="=&quot;http://127.0.0.1:8081/tickets/&quot; + ticket.ticketId + &quot;/reactivate&quot;" target="url"/>
+          <zeebe:input source="20" target="readTimeoutInSeconds"/>
+          <zeebe:input source="10" target="connectionTimeoutInSeconds"/>
+          <zeebe:input source="={refundId:refundId}" target="body"/>
+        </zeebe:ioMapping>
+        <zeebe:taskHeaders>
+          <zeebe:header key="resultExpression" value="={restored: response.body}"/>
+          <zeebe:header key="retryBackoff" value="PT3S"/>
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Failed" name="Refund failed"/>
+    <bpmn:serviceTask id="Invalidate" name="Invalidate ticket">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="io.camunda:http-json:1" retries="3"/>
+        <zeebe:ioMapping>
+          <zeebe:input source="noAuth" target="authentication.type"/>
+          <zeebe:input source="PATCH" target="method"/>
+          <zeebe:input source="=&quot;http://127.0.0.1:8081/tickets/&quot; + ticket.ticketId + &quot;/refund&quot;" target="url"/>
+          <zeebe:input source="20" target="readTimeoutInSeconds"/>
+          <zeebe:input source="10" target="connectionTimeoutInSeconds"/>
+          <zeebe:input source="={refundId:refundId}" target="body"/>
+        </zeebe:ioMapping>
+        <zeebe:taskHeaders>
+          <zeebe:header key="resultExpression" value="={closedTicket: response.body}"/>
+          <zeebe:header key="retryBackoff" value="PT3S"/>
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Cancel" name="Cancel booking">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="io.camunda:http-json:1" retries="3"/>
+        <zeebe:ioMapping>
+          <zeebe:input source="noAuth" target="authentication.type"/>
+          <zeebe:input source="PATCH" target="method"/>
+          <zeebe:input source="=&quot;http://127.0.0.1:8081/reservations/&quot; + ticket.reservationId + &quot;/cancel&quot;" target="url"/>
+          <zeebe:input source="20" target="readTimeoutInSeconds"/>
+          <zeebe:input source="10" target="connectionTimeoutInSeconds"/>
+          <zeebe:input source="={}" target="body"/>
+        </zeebe:ioMapping>
+        <zeebe:taskHeaders>
+          <zeebe:header key="resultExpression" value="={cancelled: response.body}"/>
+          <zeebe:header key="retryBackoff" value="PT3S"/>
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Refunded" name="Refunded"/>
+    <bpmn:sequenceFlow id="Flow_Start_Ticket" sourceRef="Start" targetRef="Ticket"/>
+    <bpmn:sequenceFlow id="Flow_Ticket_Eligible" sourceRef="Ticket" targetRef="Eligible"/>
+    <bpmn:sequenceFlow id="Flow_Eligible_Lookup" sourceRef="Eligible" targetRef="Lookup" name="Yes">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=ticket.status = "VALID" and date and time(ticket.eventStart) &gt;= now() + duration("PT48H")</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Eligible_Invalid" sourceRef="Eligible" targetRef="Invalid" name="No"/>
+    <bpmn:sequenceFlow id="Flow_Lookup_Check" sourceRef="Lookup" targetRef="Check"/>
+    <bpmn:sequenceFlow id="Flow_Check_Large" sourceRef="Check" targetRef="Large" name="Yes">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=payment.status = "CONFIRMED" and payment.reservationId = ticket.reservationId and payment.currency = "EUR" and payment.amountInCents &gt; 0</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Check_Unpaid" sourceRef="Check" targetRef="Unpaid" name="No"/>
+    <bpmn:sequenceFlow id="Flow_Large_Manager" sourceRef="Large" targetRef="Manager" name="Yes">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=payment.amountInCents &gt; 50000</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Large_Suspend" sourceRef="Large" targetRef="Suspend" name="No"/>
+    <bpmn:sequenceFlow id="Flow_Manager_Approved" sourceRef="Manager" targetRef="Approved"/>
+    <bpmn:sequenceFlow id="Flow_Approved_Denied" sourceRef="Approved" targetRef="Denied" name="No"/>
+    <bpmn:sequenceFlow id="Flow_Approved_Suspend" sourceRef="Approved" targetRef="Suspend" name="Yes">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=decision = "approve"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Suspend_Refund" sourceRef="Suspend" targetRef="Refund"/>
+    <bpmn:sequenceFlow id="Flow_Refund_Result" sourceRef="Refund" targetRef="Result"/>
+    <bpmn:sequenceFlow id="Flow_Result_Reopen" sourceRef="Result" targetRef="Reopen" name="Failed">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=refund.status = "FAILED"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Reopen_Failed" sourceRef="Reopen" targetRef="Failed"/>
+    <bpmn:sequenceFlow id="Flow_Result_Invalidate" sourceRef="Result" targetRef="Invalidate" name="Success">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=refund.status = "REFUNDED" and refund.refundId = refundId</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Invalidate_Cancel" sourceRef="Invalidate" targetRef="Cancel"/>
+    <bpmn:sequenceFlow id="Flow_Cancel_Refunded" sourceRef="Cancel" targetRef="Refunded"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="eventflow_refund">
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="30" y="107" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="-5" y="148" width="106" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Ticket_di" bpmnElement="Ticket">
+        <dc:Bounds x="117" y="84" width="126" height="82"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TicketError_di" bpmnElement="TicketError">
+        <dc:Bounds x="162" y="148" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Missing_di" bpmnElement="Missing">
+        <dc:Bounds x="162" y="242" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="127" y="283" width="106" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Eligible_di" bpmnElement="Eligible">
+        <dc:Bounds x="320" y="100" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="292" y="62" width="106" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Invalid_di" bpmnElement="Invalid">
+        <dc:Bounds x="327" y="242" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="292" y="283" width="106" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lookup_di" bpmnElement="Lookup">
+        <dc:Bounds x="427" y="84" width="126" height="82"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="LookupError_di" bpmnElement="LookupError">
+        <dc:Bounds x="472" y="148" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="NoPayment_di" bpmnElement="NoPayment">
+        <dc:Bounds x="472" y="242" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="437" y="283" width="106" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Check_di" bpmnElement="Check">
+        <dc:Bounds x="617" y="100" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="589" y="62" width="106" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Unpaid_di" bpmnElement="Unpaid">
+        <dc:Bounds x="624" y="242" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="589" y="283" width="106" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Large_di" bpmnElement="Large">
+        <dc:Bounds x="775" y="100" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="747" y="62" width="106" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Manager_di" bpmnElement="Manager">
+        <dc:Bounds x="917" y="84" width="126" height="82"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Approved_di" bpmnElement="Approved">
+        <dc:Bounds x="1120" y="100" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1092" y="62" width="106" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Denied_di" bpmnElement="Denied">
+        <dc:Bounds x="1272" y="107" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1237" y="148" width="106" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Suspend_di" bpmnElement="Suspend">
+        <dc:Bounds x="917" y="309" width="126" height="82"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SuspendError_di" bpmnElement="SuspendError">
+        <dc:Bounds x="962" y="373" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Race_di" bpmnElement="Race">
+        <dc:Bounds x="962" y="492" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="927" y="533" width="106" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Refund_di" bpmnElement="Refund">
+        <dc:Bounds x="697" y="309" width="126" height="82"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Result_di" bpmnElement="Result">
+        <dc:Bounds x="560" y="325" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="532" y="287" width="106" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Reopen_di" bpmnElement="Reopen">
+        <dc:Bounds x="522" y="469" width="126" height="82"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Failed_di" bpmnElement="Failed">
+        <dc:Bounds x="742" y="492" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="707" y="533" width="106" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Invalidate_di" bpmnElement="Invalidate">
+        <dc:Bounds x="357" y="309" width="126" height="82"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Cancel_di" bpmnElement="Cancel">
+        <dc:Bounds x="172" y="309" width="126" height="82"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Refunded_di" bpmnElement="Refunded">
+        <dc:Bounds x="67" y="332" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="32" y="373" width="106" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_TicketError_Missing_di" bpmnElement="Flow_TicketError_Missing">
+        <di:waypoint x="180" y="184"/>
+        <di:waypoint x="180" y="242"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_LookupError_NoPayment_di" bpmnElement="Flow_LookupError_NoPayment">
+        <di:waypoint x="490" y="184"/>
+        <di:waypoint x="490" y="242"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SuspendError_Race_di" bpmnElement="Flow_SuspendError_Race">
+        <di:waypoint x="980" y="409"/>
+        <di:waypoint x="980" y="492"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Start_Ticket_di" bpmnElement="Flow_Start_Ticket">
+        <di:waypoint x="66" y="125"/>
+        <di:waypoint x="117" y="125"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Ticket_Eligible_di" bpmnElement="Flow_Ticket_Eligible">
+        <di:waypoint x="243" y="125"/>
+        <di:waypoint x="320" y="125"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Eligible_Lookup_di" bpmnElement="Flow_Eligible_Lookup">
+        <di:waypoint x="370" y="125"/>
+        <di:waypoint x="427" y="125"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Eligible_Invalid_di" bpmnElement="Flow_Eligible_Invalid">
+        <di:waypoint x="345" y="150"/>
+        <di:waypoint x="345" y="242"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Lookup_Check_di" bpmnElement="Flow_Lookup_Check">
+        <di:waypoint x="553" y="125"/>
+        <di:waypoint x="617" y="125"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Check_Large_di" bpmnElement="Flow_Check_Large">
+        <di:waypoint x="667" y="125"/>
+        <di:waypoint x="775" y="125"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Check_Unpaid_di" bpmnElement="Flow_Check_Unpaid">
+        <di:waypoint x="642" y="150"/>
+        <di:waypoint x="642" y="242"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Large_Manager_di" bpmnElement="Flow_Large_Manager">
+        <di:waypoint x="825" y="125"/>
+        <di:waypoint x="917" y="125"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Large_Suspend_di" bpmnElement="Flow_Large_Suspend">
+        <di:waypoint x="800" y="150"/>
+        <di:waypoint x="800" y="232"/>
+        <di:waypoint x="980" y="232"/>
+        <di:waypoint x="980" y="309"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Manager_Approved_di" bpmnElement="Flow_Manager_Approved">
+        <di:waypoint x="1043" y="125"/>
+        <di:waypoint x="1120" y="125"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Approved_Denied_di" bpmnElement="Flow_Approved_Denied">
+        <di:waypoint x="1170" y="125"/>
+        <di:waypoint x="1272" y="125"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Approved_Suspend_di" bpmnElement="Flow_Approved_Suspend">
+        <di:waypoint x="1145" y="150"/>
+        <di:waypoint x="1145" y="350"/>
+        <di:waypoint x="1043" y="350"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Suspend_Refund_di" bpmnElement="Flow_Suspend_Refund">
+        <di:waypoint x="917" y="350"/>
+        <di:waypoint x="823" y="350"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Refund_Result_di" bpmnElement="Flow_Refund_Result">
+        <di:waypoint x="697" y="350"/>
+        <di:waypoint x="610" y="350"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Result_Reopen_di" bpmnElement="Flow_Result_Reopen">
+        <di:waypoint x="585" y="375"/>
+        <di:waypoint x="585" y="469"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Reopen_Failed_di" bpmnElement="Flow_Reopen_Failed">
+        <di:waypoint x="648" y="510"/>
+        <di:waypoint x="742" y="510"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Result_Invalidate_di" bpmnElement="Flow_Result_Invalidate">
+        <di:waypoint x="560" y="350"/>
+        <di:waypoint x="483" y="350"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Invalidate_Cancel_di" bpmnElement="Flow_Invalidate_Cancel">
+        <di:waypoint x="357" y="350"/>
+        <di:waypoint x="298" y="350"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Cancel_Refunded_di" bpmnElement="Flow_Cancel_Refunded">
+        <di:waypoint x="172" y="350"/>
+        <di:waypoint x="103" y="350"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

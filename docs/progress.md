@@ -24,7 +24,7 @@ Archi 5.12.1 rendered identical images before and after export and reimport for 
 
 - [x] Implement three Sales services and two Finance services with sample data.
 - [x] Configure the [Sales and Finance buses](../integration/README.md) and verify a monetary value conversion.
-- [ ] Implement both BPMN workflows and the gateway routes.
+- [ ] Finish the gateway routes for the [two deployed BPMN workflows](../workflows/README.md). Both workflows passed eight scenarios through Mule. Kong remains pending.
 - [ ] Add Docker Compose, example configuration and startup instructions.
 - [ ] Run the scenarios in [Chapter 2](report/02-architecture-vision.md#verification-plan) and record observed results.
 

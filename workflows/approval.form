@@ -1,0 +1,11 @@
+{
+  "id": "eventflow_approval",
+  "type": "default",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.9.0",
+  "schemaVersion": 18,
+  "components": [
+    {"type":"text","id":"summary","text":"## Finance review\nTicket {{ticket.ticketId}} · Payment {{payment.paymentId}}\n\nRefund **€{{payment.amountInCents / 100}}** to the original payment method?"},
+    {"type":"radio","id":"review","key":"decision","label":"Manager decision","validate":{"required":true},"values":[{"label":"Approve refund","value":"approve"},{"label":"Reject request","value":"reject"}]}
+  ]
+}

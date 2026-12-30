@@ -4,7 +4,7 @@
 
 EventFlow is a fictional Tunisian event organizer. Today, Sales waits for an email from Finance before issuing a ticket. This project explores how the two departments can automate ticket purchases and refunds while keeping their existing applications.
 
-**Status** — Five local HTTP services and six ArchiMate views. Both [Mule buses](integration/README.md) are running in local tests. Camunda, Kong and Docker Compose are planned.
+**Status** — Five local HTTP services and six ArchiMate views. Both [Mule buses](integration/README.md) are running in local tests. [Camunda purchase and refund workflows](workflows/README.md) passed eight scenarios with both buses. Kong and Docker Compose are pending.
 
 ## Start here
 
@@ -69,6 +69,6 @@ All services expose GET /health. Event codes standard, premium and vip cost €1
 
 ### What the tests cover
 
-[HTTP examples and assertions](tests/services.test.ts) exercise the services against temporary databases. The service tests supply their own data conversions and decisions. The separate [Mule test](tests/mule.mjs) uses real integration flows and supplies the call order until Camunda is deployed. They cover duplicate ticket issuance, a refund retry after restart, the €500 approval boundary and recovery, payment decline, a late refund and simultaneous admission and suspension.
+[HTTP examples and assertions](tests/services.test.ts) exercise the services against temporary databases. The service tests supply their own data conversions and decisions. The separate [Mule test](tests/mule.mjs) uses real integration flows and supplies the call order for isolated bus testing. They cover duplicate ticket issuance, a refund retry after restart, the €500 approval boundary and recovery, payment decline, a late refund and simultaneous admission and suspension.
 
 These unauthenticated demo endpoints trust caller-supplied payment, ticket and manager status. Keep them local and use synthetic data only. The integration layer must fetch authoritative records and match amounts before allowing a real workflow to act.

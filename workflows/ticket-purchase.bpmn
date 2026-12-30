@@ -1,0 +1,239 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="eventflow_purchaseDefinitions" targetNamespace="https://eventflow.insat.tn/processes">
+  <bpmn:error id="Unavailable" errorCode="UNAVAILABLE" name="Unavailable record"/>
+  <bpmn:process id="eventflow_purchase" name="EventFlow | Ticket purchase" isExecutable="true">
+    <bpmn:startEvent id="Start" name="Purchase"/>
+    <bpmn:serviceTask id="Customer" name="Find customer">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="io.camunda:http-json:1" retries="3"/>
+        <zeebe:ioMapping>
+          <zeebe:input source="noAuth" target="authentication.type"/>
+          <zeebe:input source="GET" target="method"/>
+          <zeebe:input source="=&quot;http://127.0.0.1:8081/customers/&quot; + customerId + &quot;&quot;" target="url"/>
+          <zeebe:input source="20" target="readTimeoutInSeconds"/>
+          <zeebe:input source="10" target="connectionTimeoutInSeconds"/>
+        </zeebe:ioMapping>
+        <zeebe:taskHeaders>
+          <zeebe:header key="resultExpression" value="={customer: response.body}"/>
+          <zeebe:header key="retryBackoff" value="PT3S"/>
+          <zeebe:header key="errorExpression" value="=if is defined(error) and (string(error.code) = &quot;404&quot; or string(error.code) = &quot;409&quot;) then bpmnError(&quot;UNAVAILABLE&quot;, &quot;Record unavailable&quot;) else null"/>
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+    </bpmn:serviceTask>
+    <bpmn:boundaryEvent id="CustomerError" name="" attachedToRef="Customer">
+      <bpmn:errorEventDefinition errorRef="Unavailable"/>
+    </bpmn:boundaryEvent>
+    <bpmn:endEvent id="Unknown" name="Customer missing"/>
+    <bpmn:sequenceFlow id="Flow_CustomerError_Unknown" sourceRef="CustomerError" targetRef="Unknown"/>
+    <bpmn:serviceTask id="Reserve" name="Reserve ticket">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="io.camunda:http-json:1" retries="3"/>
+        <zeebe:ioMapping>
+          <zeebe:input source="noAuth" target="authentication.type"/>
+          <zeebe:input source="POST" target="method"/>
+          <zeebe:input source="=&quot;http://127.0.0.1:8081/reservations&quot;" target="url"/>
+          <zeebe:input source="20" target="readTimeoutInSeconds"/>
+          <zeebe:input source="10" target="connectionTimeoutInSeconds"/>
+          <zeebe:input source="={reservationId: reservationId,customerId:customer.customerId,eventId:eventId}" target="body"/>
+        </zeebe:ioMapping>
+        <zeebe:taskHeaders>
+          <zeebe:header key="resultExpression" value="={booking: response.body}"/>
+          <zeebe:header key="retryBackoff" value="PT3S"/>
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Pay" name="Process payment">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="io.camunda:http-json:1" retries="3"/>
+        <zeebe:ioMapping>
+          <zeebe:input source="noAuth" target="authentication.type"/>
+          <zeebe:input source="POST" target="method"/>
+          <zeebe:input source="=&quot;http://127.0.0.1:8082/payments&quot;" target="url"/>
+          <zeebe:input source="20" target="readTimeoutInSeconds"/>
+          <zeebe:input source="10" target="connectionTimeoutInSeconds"/>
+          <zeebe:input source="={paymentId:&quot;P-&quot;+booking.reservationId,reservationId:booking.reservationId,amountInCents:booking.amountInCents,currency:booking.currency,simulateDecline:simulateDecline = true}" target="body"/>
+        </zeebe:ioMapping>
+        <zeebe:taskHeaders>
+          <zeebe:header key="resultExpression" value="={payment: response.body}"/>
+          <zeebe:header key="retryBackoff" value="PT3S"/>
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Paid" name="Paid?" default="Flow_Paid_Review"/>
+    <bpmn:serviceTask id="Confirm" name="Confirm reservation">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="io.camunda:http-json:1" retries="3"/>
+        <zeebe:ioMapping>
+          <zeebe:input source="noAuth" target="authentication.type"/>
+          <zeebe:input source="PATCH" target="method"/>
+          <zeebe:input source="=&quot;http://127.0.0.1:8081/reservations/&quot; + booking.reservationId + &quot;/confirm&quot;" target="url"/>
+          <zeebe:input source="20" target="readTimeoutInSeconds"/>
+          <zeebe:input source="10" target="connectionTimeoutInSeconds"/>
+          <zeebe:input source="={}" target="body"/>
+        </zeebe:ioMapping>
+        <zeebe:taskHeaders>
+          <zeebe:header key="resultExpression" value="={confirmed: response.body}"/>
+          <zeebe:header key="retryBackoff" value="PT3S"/>
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Issue" name="Issue ticket">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="io.camunda:http-json:1" retries="3"/>
+        <zeebe:ioMapping>
+          <zeebe:input source="noAuth" target="authentication.type"/>
+          <zeebe:input source="POST" target="method"/>
+          <zeebe:input source="=&quot;http://127.0.0.1:8081/tickets&quot;" target="url"/>
+          <zeebe:input source="20" target="readTimeoutInSeconds"/>
+          <zeebe:input source="10" target="connectionTimeoutInSeconds"/>
+          <zeebe:input source="={reservationId:confirmed.reservationId,ticketId:&quot;T-&quot;+confirmed.reservationId,eventStart:confirmed.eventStart,paymentStatus:payment.status}" target="body"/>
+        </zeebe:ioMapping>
+        <zeebe:taskHeaders>
+          <zeebe:header key="resultExpression" value="={ticket: response.body}"/>
+          <zeebe:header key="retryBackoff" value="PT3S"/>
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Issued" name="Ticket issued"/>
+    <bpmn:serviceTask id="Cancel" name="Cancel reservation">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="io.camunda:http-json:1" retries="3"/>
+        <zeebe:ioMapping>
+          <zeebe:input source="noAuth" target="authentication.type"/>
+          <zeebe:input source="PATCH" target="method"/>
+          <zeebe:input source="=&quot;http://127.0.0.1:8081/reservations/&quot; + booking.reservationId + &quot;/cancel&quot;" target="url"/>
+          <zeebe:input source="20" target="readTimeoutInSeconds"/>
+          <zeebe:input source="10" target="connectionTimeoutInSeconds"/>
+          <zeebe:input source="={}" target="body"/>
+        </zeebe:ioMapping>
+        <zeebe:taskHeaders>
+          <zeebe:header key="resultExpression" value="={cancelled: response.body}"/>
+          <zeebe:header key="retryBackoff" value="PT3S"/>
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Declined" name="Payment declined"/>
+    <bpmn:endEvent id="Review" name="Check payment"/>
+    <bpmn:sequenceFlow id="Flow_Start_Customer" sourceRef="Start" targetRef="Customer"/>
+    <bpmn:sequenceFlow id="Flow_Customer_Reserve" sourceRef="Customer" targetRef="Reserve"/>
+    <bpmn:sequenceFlow id="Flow_Reserve_Pay" sourceRef="Reserve" targetRef="Pay"/>
+    <bpmn:sequenceFlow id="Flow_Pay_Paid" sourceRef="Pay" targetRef="Paid"/>
+    <bpmn:sequenceFlow id="Flow_Paid_Confirm" sourceRef="Paid" targetRef="Confirm" name="Yes">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=payment.status = "CONFIRMED" and payment.reservationId = booking.reservationId and payment.amountInCents = booking.amountInCents and payment.currency = booking.currency and booking.status = "PENDING"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Confirm_Issue" sourceRef="Confirm" targetRef="Issue"/>
+    <bpmn:sequenceFlow id="Flow_Issue_Issued" sourceRef="Issue" targetRef="Issued"/>
+    <bpmn:sequenceFlow id="Flow_Paid_Cancel" sourceRef="Paid" targetRef="Cancel" name="Declined">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=payment.status = "DECLINED" and payment.reservationId = booking.reservationId and booking.status = "PENDING"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Cancel_Declined" sourceRef="Cancel" targetRef="Declined"/>
+    <bpmn:sequenceFlow id="Flow_Paid_Review" sourceRef="Paid" targetRef="Review" name="Other"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="eventflow_purchase">
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="37" y="102" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2" y="143" width="106" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Customer_di" bpmnElement="Customer">
+        <dc:Bounds x="132" y="79" width="126" height="82"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CustomerError_di" bpmnElement="CustomerError">
+        <dc:Bounds x="177" y="143" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Unknown_di" bpmnElement="Unknown">
+        <dc:Bounds x="177" y="257" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="142" y="298" width="106" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Reserve_di" bpmnElement="Reserve">
+        <dc:Bounds x="322" y="79" width="126" height="82"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Pay_di" bpmnElement="Pay">
+        <dc:Bounds x="512" y="79" width="126" height="82"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Paid_di" bpmnElement="Paid">
+        <dc:Bounds x="720" y="95" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="692" y="57" width="106" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Confirm_di" bpmnElement="Confirm">
+        <dc:Bounds x="842" y="79" width="126" height="82"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Issue_di" bpmnElement="Issue">
+        <dc:Bounds x="1032" y="79" width="126" height="82"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Issued_di" bpmnElement="Issued">
+        <dc:Bounds x="1222" y="102" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1187" y="143" width="106" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Cancel_di" bpmnElement="Cancel">
+        <dc:Bounds x="682" y="234" width="126" height="82"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Declined_di" bpmnElement="Declined">
+        <dc:Bounds x="887" y="257" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="852" y="298" width="106" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Review_di" bpmnElement="Review">
+        <dc:Bounds x="1077" y="9" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1042" y="50" width="106" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_CustomerError_Unknown_di" bpmnElement="Flow_CustomerError_Unknown">
+        <di:waypoint x="195" y="179"/>
+        <di:waypoint x="195" y="257"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Start_Customer_di" bpmnElement="Flow_Start_Customer">
+        <di:waypoint x="73" y="120"/>
+        <di:waypoint x="132" y="120"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Customer_Reserve_di" bpmnElement="Flow_Customer_Reserve">
+        <di:waypoint x="258" y="120"/>
+        <di:waypoint x="322" y="120"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Reserve_Pay_di" bpmnElement="Flow_Reserve_Pay">
+        <di:waypoint x="448" y="120"/>
+        <di:waypoint x="512" y="120"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Pay_Paid_di" bpmnElement="Flow_Pay_Paid">
+        <di:waypoint x="638" y="120"/>
+        <di:waypoint x="720" y="120"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Paid_Confirm_di" bpmnElement="Flow_Paid_Confirm">
+        <di:waypoint x="770" y="120"/>
+        <di:waypoint x="842" y="120"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Confirm_Issue_di" bpmnElement="Flow_Confirm_Issue">
+        <di:waypoint x="968" y="120"/>
+        <di:waypoint x="1032" y="120"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Issue_Issued_di" bpmnElement="Flow_Issue_Issued">
+        <di:waypoint x="1158" y="120"/>
+        <di:waypoint x="1222" y="120"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Paid_Cancel_di" bpmnElement="Flow_Paid_Cancel">
+        <di:waypoint x="745" y="145"/>
+        <di:waypoint x="745" y="234"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Cancel_Declined_di" bpmnElement="Flow_Cancel_Declined">
+        <di:waypoint x="808" y="275"/>
+        <di:waypoint x="887" y="275"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Paid_Review_di" bpmnElement="Flow_Paid_Review">
+        <di:waypoint x="758" y="108"/>
+        <di:waypoint x="793" y="73"/>
+        <di:waypoint x="793" y="27"/>
+        <di:waypoint x="1077" y="27"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
